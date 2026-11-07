@@ -590,6 +590,8 @@ export class BladesHelpers {
   }
 
   static async import_pb_contacts(actor, playbook) {
+    // Blades '68 playbooks list their contacts in setup data; BitD ones use NPC docs.
+    if ((await this.generatePlaybookContacts(actor, playbook)) !== null) return;
     const pb_type = await actor.type;
     const pb_actor = await this.getPlaybookAcquaintances(pb_type, playbook);
     const LM = pb_actor.length;
@@ -639,6 +641,67 @@ export class BladesHelpers {
       return 0;
     }
 
+    return this.createSetupContacts(actor, crewSetup.contacts, {
+      associated_crew_type: crewTypeName,
+    });
+  }
+
+  /**
+   * Load Blades '68 playbook setup (cached). Returns null if unavailable.
+   * @returns {Promise<object|null>}
+   */
+  static async getPlaybookSetup() {
+    if (this._playbookSetupCache !== undefined) {
+      return this._playbookSetupCache;
+    }
+    try {
+      const setupUrl = foundry.utils.getRoute(
+        "systems/blades68/module/data/blades68-playbook-setup.json",
+      );
+      this._playbookSetupCache = await (await fetch(setupUrl)).json();
+    } catch (err) {
+      console.error("Failed to load blades68-playbook-setup.json", err);
+      this._playbookSetupCache = null;
+    }
+    return this._playbookSetupCache;
+  }
+
+  /**
+   * Create NPC actors for a Blades '68 playbook and link them as acquaintances.
+   * Only runs in Blades68 mode, since BitD playbooks like Hound share class names.
+   * Idempotent: keeps existing contacts; creates only missing names from the setup list.
+   * @param {Actor} actor - character actor
+   * @param {string} className - embedded class item name (e.g. "Demon")
+   * @returns {Promise<number|null>} number of new contacts created, or null when no setup applies
+   */
+  static async generatePlaybookContacts(actor, className) {
+    if (!actor || actor.type !== "character" || !className) {
+      return null;
+    }
+    if (game.settings.get("blades68", "Blades68Mode") !== "blades68") {
+      return null;
+    }
+
+    const allSetup = await this.getPlaybookSetup();
+    const playbookSetup = allSetup?.[className];
+    if (!playbookSetup?.contacts?.length) {
+      return null;
+    }
+
+    return this.createSetupContacts(actor, playbookSetup.contacts, {
+      associated_class: className,
+    });
+  }
+
+  /**
+   * Create NPC actors for setup contacts the actor doesn't already have, in
+   * PC_contacts/<actor name>, and link them as acquaintances.
+   * @param {Actor} actor
+   * @param {{name: string, description_short?: string}[]} contacts
+   * @param {object} systemData - extra NPC system data (e.g. associated_class)
+   * @returns {Promise<number>} number of new contacts created
+   */
+  static async createSetupContacts(actor, contacts, systemData) {
     const existing = foundry.utils.deepClone(actor.system.acquaintances ?? []);
     const existingNames = new Set(
       existing
@@ -649,7 +712,7 @@ export class BladesHelpers {
         )
         .filter(Boolean),
     );
-    const missing = crewSetup.contacts.filter((c) => {
+    const missing = contacts.filter((c) => {
       const name = String(c?.name ?? "").trim();
       return name && !existingNames.has(name.toLowerCase());
     });
@@ -665,10 +728,13 @@ export class BladesHelpers {
       folder: actorFolder.id,
       system: {
         description_short: c.description_short ?? "",
-        associated_crew_type: crewTypeName,
+        ...systemData,
       },
     }));
     const createdNpcs = await Actor.createDocuments(npcData);
+    // createDocuments doesn't promise input order; keep the setup list order on the sheet.
+    const order = new Map(npcData.map((d, i) => [d.name, i]));
+    createdNpcs.sort((a, b) => order.get(a.name) - order.get(b.name));
 
     const acquaintances = existing;
     for (const npc of createdNpcs) {

@@ -5,6 +5,7 @@ import { enrichHTML } from "./compat.js";
 import { getXpTriggerHtml } from "./xp-triggers.js";
 
 const PLAYBOOK_UNIQUE = {
+  Demon: "demon",
   Hound: "hound",
   Hull: "hull",
   Intellectual: "intellectual",

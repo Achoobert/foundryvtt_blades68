@@ -1,0 +1,14 @@
+_id: 6174afb066427ae7
+name: A pocket dimension
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: ''
+  class: Demon
+  load: '0'
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

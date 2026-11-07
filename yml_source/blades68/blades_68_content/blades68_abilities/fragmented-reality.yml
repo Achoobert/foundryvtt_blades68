@@ -1,0 +1,17 @@
+_id: 90287d119f8d4d49
+name: Fragmented Reality
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may push yourself to project or shift partially or entirely into your true form, or warp your surroundings to mimic an aspect of your home dimension. The effects are temporary, with minor effects lasting much longer than major ones, or until you choose to stop it. Humans gazing upon your true form tend to cower, beg, or flee.
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

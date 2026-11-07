@@ -304,6 +304,11 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
             bound: bool(false),
           }),
         }),
+        demon: new fields.SchemaField({
+          archetype: str(),
+          body: str(),
+          destabilizing: str(),
+        }),
         time_traveler: new fields.SchemaField({
           mission: str(),
           prevent: new fields.SchemaField({

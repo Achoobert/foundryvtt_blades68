@@ -343,6 +343,104 @@ export default function register(quench) {
             await game.settings.set("blades68", "Blades68Mode", priorMode);
           }
         });
+
+        it("Demon playbook ships its setup, starting ability and archetype/body panel", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const classPack = game.packs.get("blades68.blades68_classes");
+          const demon = (await classPack.getDocuments()).find((doc) => doc.name === "Demon");
+          assert.isOk(demon, "Demon should be in the blades68 classes pack");
+
+          const setupUrl = foundry.utils.getRoute(
+            "systems/blades68/module/data/blades68-playbook-setup.json",
+          );
+          const setup = (await (await fetch(setupUrl)).json()).Demon;
+          assert.isOk(setup, "Demon should have a playbook setup entry");
+          assert.equal(setup.contactsTitle, "Cursed Friends");
+          assert.deepEqual(
+            setup.contacts.map((c) => c.name),
+            ["Legacy", "Huxley", "Lyric", "Frankie", "Amancio"],
+          );
+
+          const abilityPack = game.packs.get("blades68.blades68_abilities");
+          const first = (await abilityPack.getDocuments()).find(
+            (doc) => doc.name === setup.firstAbilityName && doc.system.class === "Demon",
+          );
+          assert.isOk(first, `${setup.firstAbilityName} should be a Demon ability`);
+
+          const character = tracker.track(
+            await Actor.create({ name: "Quench Demon PC", type: "character" }),
+          );
+          await character.createEmbeddedDocuments("Item", [demon.toObject()]);
+          await character.update({
+            "system.unique-data.demon.archetype": "fire",
+            "system.unique-data.demon.body": "borrowed",
+            "system.unique-data.demon.destabilizing": "uncanny",
+          });
+          assert.equal(character.system["unique-data"].demon.archetype, "fire");
+          assert.equal(character.system["unique-data"].demon.body, "borrowed");
+          assert.equal(character.system["unique-data"].demon.destabilizing, "uncanny");
+
+          await character.sheet.render(true);
+          try {
+            for (let i = 0; i < 30 && !character.sheet.element; i++) {
+              await new Promise((resolve) => setTimeout(resolve, 100));
+            }
+            const root = character.sheet.element;
+            assert.isOk(root.querySelector(".unique-data.playbook-unique-demon"));
+            assert.equal(
+              root.querySelector('select[name="system.unique-data.demon.archetype"]').value,
+              "fire",
+            );
+            assert.equal(
+              root.querySelector('select[name="system.unique-data.demon.body"]').value,
+              "borrowed",
+            );
+            assert.equal(
+              root.querySelector('select[name="system.unique-data.demon.destabilizing"]').value,
+              "uncanny",
+            );
+          } finally {
+            await character.sheet.close();
+          }
+        });
+
+        it("Import Playbook Contacts adds the Demon's Cursed Friends once in Blades68 mode", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const priorMode = game.settings.get("blades68", "Blades68Mode");
+          await game.settings.set("blades68", "Blades68Mode", "blades68");
+          try {
+            const character = tracker.track(
+              await Actor.create({ name: "Quench Demon Contacts PC", type: "character" }),
+            );
+            await BladesHelpers.import_pb_contacts(character, "Demon");
+            for (const acq of character.system.acquaintances) {
+              const doc = game.actors.get(acq.id);
+              if (doc) tracker.track(doc);
+            }
+
+            assert.deepEqual(
+              character.system.acquaintances.map((a) => a.name),
+              ["Legacy", "Huxley", "Lyric", "Frankie", "Amancio"],
+            );
+            const legacy = game.actors.get(character.system.acquaintances[0].id);
+            assert.equal(legacy.type, "npc");
+            assert.equal(legacy.system.description_short, "a Reality Warden");
+            assert.equal(legacy.system.associated_class, "Demon");
+
+            await BladesHelpers.import_pb_contacts(character, "Demon");
+            assert.lengthOf(
+              character.system.acquaintances,
+              5,
+              "second import should not add duplicates",
+            );
+          } finally {
+            await game.settings.set("blades68", "Blades68Mode", priorMode);
+          }
+        });
       });
 
       describe("crew Mastery effect", function () {

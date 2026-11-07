@@ -390,6 +390,52 @@
   </div>
   {{/if}}
 
+  {{!-- Demon: archetype and body --}}
+  {{#if (eq playbookUnique "demon")}}
+  <div class="unique-card demon-card">
+    <header class="unique-card-header">
+      <span>{{localize "BITD.DemonNature"}}</span>
+    </header>
+    <div class="unique-card-body">
+      <div class="type-columns">
+        <div class="type-col">
+          <div class="type-heading">{{localize "BITD.DemonArchetype"}}</div>
+          <select name="system.unique-data.demon.archetype" data-dtype="String">
+            <option value=""></option>
+            <optgroup label="{{localize 'BITD.DemonElemental'}}">
+              <option value="fire" {{#if (eq system.unique-data.demon.archetype "fire")}}selected{{/if}}>{{localize "BITD.DemonFire"}}</option>
+              <option value="earth" {{#if (eq system.unique-data.demon.archetype "earth")}}selected{{/if}}>{{localize "BITD.DemonEarth"}}</option>
+              <option value="water" {{#if (eq system.unique-data.demon.archetype "water")}}selected{{/if}}>{{localize "BITD.DemonWater"}}</option>
+              <option value="air" {{#if (eq system.unique-data.demon.archetype "air")}}selected{{/if}}>{{localize "BITD.DemonAir"}}</option>
+            </optgroup>
+            <optgroup label="{{localize 'BITD.DemonEmpathic'}}">
+              <option value="anger" {{#if (eq system.unique-data.demon.archetype "anger")}}selected{{/if}}>{{localize "BITD.DemonAnger"}}</option>
+              <option value="sadness" {{#if (eq system.unique-data.demon.archetype "sadness")}}selected{{/if}}>{{localize "BITD.DemonSadness"}}</option>
+              <option value="desire" {{#if (eq system.unique-data.demon.archetype "desire")}}selected{{/if}}>{{localize "BITD.DemonDesire"}}</option>
+              <option value="joy" {{#if (eq system.unique-data.demon.archetype "joy")}}selected{{/if}}>{{localize "BITD.DemonJoy"}}</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="type-col">
+          <div class="type-heading">{{localize "BITD.DemonBody"}}</div>
+          <select name="system.unique-data.demon.body" data-dtype="String">
+            <option value=""></option>
+            <option value="borrowed" {{#if (eq system.unique-data.demon.body "borrowed")}}selected{{/if}}>{{localize "BITD.DemonBorrowed"}}</option>
+            <option value="adaptive" {{#if (eq system.unique-data.demon.body "adaptive")}}selected{{/if}}>{{localize "BITD.DemonAdaptive"}}</option>
+            <option value="constructed" {{#if (eq system.unique-data.demon.body "constructed")}}selected{{/if}}>{{localize "BITD.DemonConstructed"}}</option>
+          </select>
+          <div class="type-heading">{{localize "BITD.DemonDestabilizing"}}</div>
+          <select name="system.unique-data.demon.destabilizing" data-dtype="String">
+            <option value=""></option>
+            <option value="alien_reasons" {{#if (eq system.unique-data.demon.destabilizing "alien_reasons")}}selected{{/if}}>{{localize "BITD.DemonAlienReasons"}}</option>
+            <option value="uncanny" {{#if (eq system.unique-data.demon.destabilizing "uncanny")}}selected{{/if}}>{{localize "BITD.DemonUncanny"}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+
   {{!-- Time Traveler: mission --}}
   {{#if (eq playbookUnique "time_traveler")}}
   <div class="unique-card mission-card">

@@ -1,0 +1,18 @@
+_id: 0ae540dd00f47162
+name: Reality Bender
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Once per score, you may expend your special armor to bend space and time just enough to perform a superhuman parlor trick. Shed any restraints, teleport a short distance, pass through a wall or through wires.
+  class: Demon
+  class_default: Demon
+  price: "1"
+  uses: 1
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

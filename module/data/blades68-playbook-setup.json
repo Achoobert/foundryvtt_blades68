@@ -238,5 +238,32 @@
       }
     ],
     "firstAbilityName": "Military Discipline"
+  },
+  "Demon": {
+    "sheetKey": "demon",
+    "contactsTitle": "Cursed Friends",
+    "contacts": [
+      {
+        "name": "Legacy",
+        "description_short": "a Reality Warden"
+      },
+      {
+        "name": "Huxley",
+        "description_short": "an antiquarian"
+      },
+      {
+        "name": "Lyric",
+        "description_short": "a cultist"
+      },
+      {
+        "name": "Frankie",
+        "description_short": "a sparktech"
+      },
+      {
+        "name": "Amancio",
+        "description_short": "a reconciled ghost"
+      }
+    ],
+    "firstAbilityName": "Meddlesome"
   }
 }

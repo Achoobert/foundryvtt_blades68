@@ -1,0 +1,17 @@
+_id: 9c519a2fc22ff054
+name: Symbiotic
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You didn't come here alone. You have a companion that is a requirement of your existence. It takes harm as you do. If one dies, the other follows. When you use downtime to Recover with your symbiotic companion, you do not require outside help. Roll Attune to Recover. You both heal the full amount with +1 effect. Describe your alien companion or the guise it takes in this dimension.
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

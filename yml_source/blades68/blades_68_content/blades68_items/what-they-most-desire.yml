@@ -1,0 +1,14 @@
+_id: 08059f7216925cd7
+name: What they most desire
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: ''
+  class: Demon
+  load: '0'
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

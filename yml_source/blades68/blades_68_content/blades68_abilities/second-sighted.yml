@@ -1,0 +1,17 @@
+_id: 1672c9527fadb06f
+name: Second-Sighted
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can always see paranormal entities in your vicinity. You may push yourself to temporarily direct or manipulate a paranormal entity of a lower class than you (I–V). Trying this on other demons is technically possible (limited effect), though it becomes a contest of wills and tends to result in hurt feelings and long grudges.
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

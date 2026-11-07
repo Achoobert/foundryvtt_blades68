@@ -31,6 +31,23 @@ const CLASS_NAME_BY_SHEET_KEY = {
   veteran: "Veteran",
 };
 
+// Playbooks published after the Roll20 sheet, so they have no reference data.
+// Entries use the same shape as the generated ones.
+const EXTRA_SETUP = {
+  Demon: {
+    sheetKey: "demon",
+    contactsTitle: "Cursed Friends",
+    contacts: [
+      { name: "Legacy", description_short: "a Reality Warden" },
+      { name: "Huxley", description_short: "an antiquarian" },
+      { name: "Lyric", description_short: "a cultist" },
+      { name: "Frankie", description_short: "a sparktech" },
+      { name: "Amancio", description_short: "a reconciled ghost" },
+    ],
+    firstAbilityName: "Meddlesome",
+  },
+};
+
 function stripHtml(str) {
   return String(str ?? "")
     .replace(/<[^>]*>/g, "")
@@ -68,6 +85,8 @@ for (const [sheetKey, className] of Object.entries(CLASS_NAME_BY_SHEET_KEY)) {
     firstAbilityName,
   };
 }
+
+Object.assign(setup, EXTRA_SETUP);
 
 const outPath = path.join(root, "module/data/blades68-playbook-setup.json");
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
