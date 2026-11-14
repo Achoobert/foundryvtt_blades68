@@ -202,7 +202,7 @@
 }
 .blades68 .black-label {
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   font-size: 21px;
   text-align: center;
   padding: 0px 5px;
@@ -223,7 +223,7 @@
 .blades68 .label-stripe {
   text-transform: uppercase;
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   margin-top: 1px;
   position: relative;
   padding-left: 10px;
@@ -827,7 +827,7 @@
   margin-right: 0 !important;
 }
 .blades68.crew.sheet .crew-upgrade-price-pips .crew-upgrade-price-pip.unlocked {
-  color: #E2571E;
+  color: #e2571e;
 }
 .blades68.crew.sheet .name,
 .blades68.crew.sheet .lair {
@@ -1014,7 +1014,7 @@
   pointer-events: none;
 }
 .blades68.crew.sheet .crew-reputation label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
@@ -1027,7 +1027,7 @@
 .blades68.crew.sheet .crew-reputation label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.crew.sheet .crew-reputation label[for$="-0"]::before {
   content: none;
@@ -1046,7 +1046,7 @@
   --pip-color: #666;
 }
 .blades68.crew.sheet .crew-reputation input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .crew-reputation label.turf-claimed {
   opacity: 0.45;
@@ -1123,7 +1123,7 @@
   background-color: #999;
 }
 .blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-highlight {
-  box-shadow: inset 0 0 0 3px #E2571E;
+  box-shadow: inset 0 0 0 3px #e2571e;
 }
 .blades68.crew.sheet .turf-list.section-non-editable .turf-block.turf-base {
   cursor: default;
@@ -1199,7 +1199,7 @@
   background-color: #999;
 }
 .blades68.crew.sheet .turf-list.section-editable .turf-block.turf-highlight {
-  box-shadow: inset 0 0 0 3px #E2571E;
+  box-shadow: inset 0 0 0 3px #e2571e;
 }
 .blades68.crew.sheet .turf-list.section-editable .turf-block.turf-base {
   cursor: default;
@@ -1246,20 +1246,20 @@
   display: inline-block;
   width: 12px;
   height: 12px;
-  border: 2px solid #E2571E;
+  border: 2px solid #e2571e;
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
 }
 .blades68.crew.sheet .turf-header .turf-header-unlock.unlocked {
-  background: #E2571E;
+  background: #e2571e;
 }
 .blades68.crew.sheet .turf-header .turf-header-name {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #E2571E;
+  color: #e2571e;
   border: none;
   background: transparent;
   margin: 0;
@@ -1390,7 +1390,7 @@
   display: none;
 }
 .blades68.crew.sheet .crew-hold input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .crew-hold {
   width: 221px;
@@ -1431,7 +1431,7 @@
 }
 .blades68.crew.sheet .crew-tier input:checked ~ label:not([for$="-0"]) {
   border-color: gray;
-  background-color: #EEEFFF;
+  background-color: #eeefff;
 }
 .blades68.crew.sheet .crew-tier input:checked + label:not([for$="-0"]) {
   background-color: #191813;
@@ -1499,7 +1499,7 @@
   display: none;
 }
 .blades68.crew.sheet .cohorts .cohort-block-harm input[type=radio]:checked + label {
-  color: #EEEFFF;
+  color: #eeefff;
   font-weight: bold;
   background-color: #191813;
 }
@@ -1568,7 +1568,7 @@
   pointer-events: none;
 }
 .blades68.crew.sheet .big-teeth-section .big-teeth label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
@@ -1581,7 +1581,7 @@
 .blades68.crew.sheet .big-teeth-section .big-teeth label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.crew.sheet .big-teeth-section .big-teeth label[for$="-0"]::before {
   content: none;
@@ -1600,7 +1600,7 @@
   --pip-color: #666;
 }
 .blades68.crew.sheet .big-teeth-section .big-teeth input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .big-teeth-section {
   /* Trauma */
@@ -1625,7 +1625,7 @@
   pointer-events: none;
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 50px;
   width: 17px;
   margin-right: 5px;
@@ -1637,7 +1637,7 @@
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
   content: none;
@@ -1652,7 +1652,7 @@
   --pip-color: #666;
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap {
   flex-direction: column;
@@ -1797,7 +1797,7 @@
   pointer-events: none;
 }
 .blades68.actor.pc * .big-teeth-section .big-teeth label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 35px;
   width: 15px;
   margin-right: 5px;
@@ -1810,7 +1810,7 @@
 .blades68.actor.pc * .big-teeth-section .big-teeth label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .big-teeth-section .big-teeth label[for$="-0"]::before {
   content: none;
@@ -1829,7 +1829,7 @@
   --pip-color: #666;
 }
 .blades68.actor.pc * .big-teeth-section .big-teeth input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .big-teeth-section {
   /* Trauma */
@@ -1866,7 +1866,7 @@
 .blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label[for$="-0"]::before {
   content: none;
@@ -1975,7 +1975,7 @@
   pointer-events: none;
 }
 .blades68.actor.pc * .teeth-experience label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 25px;
   width: 15px;
   margin-right: 5px;
@@ -1988,7 +1988,7 @@
 .blades68.actor.pc * .teeth-experience label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .teeth-experience label[for$="-0"]::before {
   content: none;
@@ -2007,7 +2007,7 @@
   --pip-color: #666;
 }
 .blades68.actor.pc * .teeth-experience input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .teeth-experience {
   position: absolute;
@@ -2025,7 +2025,7 @@
 }
 .blades68.actor.pc * .harm-armor .character-harm table th {
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .harm-armor .character-harm table input[type=text] {
   width: 100%;
@@ -2099,7 +2099,7 @@
 }
 .blades68.actor.pc * .attributes .stripe {
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   font-size: 17px;
   padding-left: 5px;
 }
@@ -2138,7 +2138,7 @@
   pointer-events: none;
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 26px;
   width: 15px;
   margin-right: 5px;
@@ -2151,7 +2151,7 @@
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label[for$="-0"]::before {
   content: none;
@@ -2170,7 +2170,7 @@
   --pip-color: #666;
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body {
   position: absolute;
@@ -2209,7 +2209,7 @@
   display: none;
 }
 .blades68.actor.pc * .attributes .attributes-container input:checked ~ label {
-  background-color: #EEEFFF;
+  background-color: #eeefff;
 }
 .blades68.actor.pc * .attributes .attributes-container input:checked + label {
   transition: filter 0.1s;
@@ -2370,7 +2370,7 @@
 .blades68.actor.pc * .section-block .section-header {
   text-transform: uppercase;
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   position: relative;
   padding: 4px 10px;
   display: flex;
@@ -2383,7 +2383,7 @@
   flex-grow: 1;
 }
 .blades68.actor.pc * .section-block .section-header a {
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .section-block .section-body {
   padding: 4px 2px;
@@ -2505,11 +2505,11 @@
 .blades68.actor.pc * .keys-container .keys-header {
   display: flex;
   align-items: center;
-  color: #EEEFFF;
+  color: #eeefff;
   font-weight: bold;
   text-transform: uppercase;
   margin-bottom: 6px;
-  background: #DAA520;
+  background: #daa520;
   outline: 1px solid black;
 }
 .blades68.actor.pc * .keys-container .keys-header .keys-side {
@@ -2517,7 +2517,7 @@
   white-space: nowrap;
 }
 .blades68.actor.pc * .keys-container .keys-header a.add-key-popup {
-  color: #EEEFFF;
+  color: #eeefff;
   padding: 0 6px;
   cursor: pointer;
 }
@@ -2573,7 +2573,7 @@
   pointer-events: none;
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 25px;
   width: 15px;
   margin-right: 5px;
@@ -2586,7 +2586,7 @@
 .blades68.actor.pc * .keys-container .key-slot .key-marks label[for$="-0"] {
   width: auto;
   height: auto;
-  color: #EEEFFF;
+  color: #eeefff;
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks label[for$="-0"]::before {
   content: none;
@@ -2605,7 +2605,7 @@
   --pip-color: #666;
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks input:checked + label {
-  --pip-color: #E2571E;
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks.is-disabled {
   opacity: 0.45;
@@ -2633,7 +2633,7 @@
   font-size: 13px;
 }
 .blades68.actor.pc * .special-playbook-section .unique-card {
-  border: 1px solid #CCC;
+  border: 1px solid #ccc;
   border-radius: 6px;
   background: rgba(247, 247, 247, 0.0705882353);
   margin-bottom: 8px;
@@ -2713,7 +2713,7 @@
 }
 .blades68.actor.pc * .special-playbook-section .field-abilities textarea {
   width: 100%;
-  border: 1px solid #CCC;
+  border: 1px solid #ccc;
   min-height: 40px;
 }
 .blades68.actor.pc * .special-playbook-section .cohort-status-row {
@@ -2807,7 +2807,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid #CCC;
+  border: 1px solid #ccc;
   border-radius: 2px;
   padding: 8px;
   min-height: 110px;
@@ -2987,7 +2987,7 @@
   flex-direction: column;
   gap: 8px;
   padding-right: 12px;
-  border-right: 1px solid #CCC;
+  border-right: 1px solid #ccc;
 }
 .blades68.actor.pc * .special-playbook-section .bandolier-row {
   display: flex;
@@ -3050,7 +3050,7 @@
   background: #191813;
 }
 .blades68.actor.pc * .special-playbook-section .mission-block {
-  border-top: 1px solid #CCC;
+  border-top: 1px solid #ccc;
   padding-top: 8px;
   margin-top: 8px;
 }
@@ -3068,7 +3068,7 @@
   margin-top: 6px;
 }
 .blades68.actor.pc * .special-playbook-section .mission-detail {
-  border-left: 1px solid #CCC;
+  border-left: 1px solid #ccc;
   padding-left: 6px;
 }
 .blades68.actor.pc * .special-playbook-section .mission-detail:first-child {
@@ -3182,6 +3182,7 @@
 .blades68.blades68-theme {
   background-color: #e9e4ce;
   color: #220e10;
+  --b68-pill-fill: red;
 }
 .blades68.blades68-theme .window-content {
   background-color: #e9e4ce;
@@ -3226,27 +3227,6 @@
   background-color: #4c372a;
   color: #e9e4ce;
 }
-.blades68.blades68-theme table.effects-list {
-  --table-background: #ddd7be;
-  --table-header-bg-color: #dad1bc;
-  --table-header-text-color: #220e10;
-  --table-row-color-odd: #ddd7be;
-  --table-row-color-even: #e9e4ce;
-  background: #ddd7be;
-  color: #220e10;
-}
-.blades68.blades68-theme table.effects-list thead,
-.blades68.blades68-theme table.effects-list tbody,
-.blades68.blades68-theme table.effects-list tr {
-  background: transparent;
-}
-.blades68.blades68-theme table.effects-list th,
-.blades68.blades68-theme table.effects-list td,
-.blades68.blades68-theme table.effects-list a,
-.blades68.blades68-theme table.effects-list .on-black-banner {
-  color: #220e10;
-  text-shadow: none;
-}
 .blades68.blades68-theme.crew.sheet nav.tabs.folder-tabs > .item {
   background: #dad1bc;
   border-color: #795c4a;
@@ -3275,6 +3255,7 @@
 .blades68.blades68-theme-dark {
   background-color: var(--blades68-sheet-bg, rgba(34, 14, 16, 0.85));
   color: white;
+  --b68-pill-fill: yellow;
 }
 .blades68.blades68-theme-dark .window-content {
   background-color: var(--blades68-sheet-bg, rgba(34, 14, 16, 0.85));
@@ -3293,7 +3274,7 @@
 .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item {
   background: #dad1bc;
   border-color: #795c4a;
-  color: black;
+  color: yellow;
 }
 .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::before, .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::after {
   border-color: #795c4a;
@@ -3638,7 +3619,7 @@
 .chat-label {
   background-color: #191813;
   font-family: Kirsty, serif;
-  color: #EEEFFF;
+  color: #eeefff;
   font-size: 21px;
   text-align: center;
   padding: 0px 5px;
@@ -3666,7 +3647,7 @@
 .label-stripe-chat {
   text-transform: uppercase;
   background-color: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   margin-bottom: 10px;
   position: relative;
   padding-top: 3px;
@@ -3809,7 +3790,7 @@ dialog.blades68-dialog .form-footer {
 }
 .bitd-dice-row .bitd-dice-count.is-selected {
   background: #191813;
-  color: #EEEFFF;
+  color: #eeefff;
   border-color: #191813;
 }
 .bitd-dice-row .bitd-dice-count:hover {
@@ -3872,7 +3853,7 @@ dialog.blades68-dialog .form-footer {
   border-radius: 50%;
   border: 1px solid #666;
   background: #bbb;
-  color: #EEEFFF;
+  color: #eeefff;
   cursor: pointer;
   line-height: 1;
   position: relative;
@@ -3888,7 +3869,7 @@ dialog.blades68-dialog .form-footer {
   animation: bitd-roll-cell-shake 0.4s ease-in-out;
 }
 .bitd-roll-cell.bitd-roll-cell-diagonal {
-  outline: 2px solid #EEEFFF;
+  outline: 2px solid #eeefff;
   outline-offset: 1px;
   transition: outline-color 0.15s ease;
 }
@@ -3902,7 +3883,13 @@ dialog.blades68-dialog .form-footer {
   --b68-bluetime-goop: rgb(81, 148, 214);
   --b68-bluetime-blur: 3px;
   --b68-bluetime-contrast: 4;
-  --b68-pause-fade: linear-gradient(to right, transparent 0%, black 35%, black 65%, transparent 100%);
+  --b68-pause-fade: linear-gradient(
+    to right,
+    transparent 0%,
+    black 35%,
+    black 65%,
+    transparent 100%
+  );
 }
 #pause img,
 #pause #pause-icon {
@@ -3920,8 +3907,8 @@ dialog.blades68-dialog .form-footer {
 }
 #pause {
   /*
-  *  VHS tape: canvas static under scanlines, a colour tint, and a rolling tracking band
-  */
+    *  VHS tape: canvas static under scanlines, a colour tint, and a rolling tracking band
+    */
 }
 #pause[data-b68-pause-animation=vhs] canvas.blades68-vhs-static {
   position: absolute;
@@ -3969,9 +3956,9 @@ dialog.blades68-dialog .form-footer {
 }
 #pause {
   /*
-  *  Bluetime: blurred blobs rise and fall through the bar, and the parent's contrast filter
-  *  snaps their soft edges back together so they read as liquid instead of fog.
-  */
+    *  Bluetime: blurred blobs rise and fall through the bar, and the parent's contrast filter
+    *  snaps their soft edges back together so they read as liquid instead of fog.
+    */
 }
 #pause[data-b68-pause-animation=bluetime] figcaption {
   color: var(--b68-bluetime-goop);
@@ -4139,3 +4126,5 @@ dialog.blades68-dialog .form-footer {
     transform: translate(2px, 1px);
   }
 }
+
+/*# sourceMappingURL=blades.css.map */

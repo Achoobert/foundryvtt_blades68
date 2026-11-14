@@ -478,7 +478,7 @@
  * The pill pip reads its icon, angle and scale from --b68-pill-* custom
  * properties so a sheet class can swap it (see sharp-icons.scss).
  */
-$pip_filled_color: $orange;
+$pip_filled_color: var(--b68-pill-fill, #{$orange});
 $pip_empty_color: $darkgray;
 $pill_icon: var(--b68-pill-icon, url("assets/icons/pill.svg"));
 $pill_rotate: var(--b68-pill-rotate, -50deg);
