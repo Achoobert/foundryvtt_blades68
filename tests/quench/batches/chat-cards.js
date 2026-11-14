@@ -1,5 +1,6 @@
 /* global Actor, Hooks */
 import { createdDocsTracker, requireSystemActive } from "../helpers.js";
+import { bladesRoll } from "/systems/blades68/module/blades-roll.js";
 
 function waitForNextChatMessage() {
   return new Promise((resolve) => {
@@ -58,6 +59,30 @@ export default function register(quench) {
             "chat-label text should be the localized skill name",
           );
         });
+      });
+
+      describe("clock roll chat cards", function () {
+        for (const [rollName, label, clockWord] of [
+          ["BITD.LongTermProject", "Long-Term Project", "project clock"],
+          ["BITD.Healing", "Healing", "healing clock"],
+        ]) {
+          it(`${label} roll says how many clock segments to mark`, async function () {
+            this.timeout(10000);
+            requireSystemActive();
+
+            const wait = waitForNextChatMessage();
+            await bladesRoll(2, rollName, "", "", "");
+            const msg = await wait;
+            tracker.track(msg);
+
+            assert.include(msg.content, label, "expected the roll label in the chat card");
+            assert.match(
+              msg.content,
+              new RegExp(`Mark <strong>[1235]</strong> on (the|your) ${clockWord}`),
+              "expected the clock text with a 1/2/3/5 segment count",
+            );
+          });
+        }
       });
     },
     { displayName: "Chat cards" },

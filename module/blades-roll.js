@@ -323,6 +323,21 @@ async function showChatRollMessage(
       edge: edge,
     });
   }
+  // Long-term project and healing both tick a clock by the same table.
+  else if (attribute_name == "BITD.LongTermProject" || attribute_name == "BITD.Healing") {
+    result = await renderTemplate("systems/blades68/templates/chat/clock-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      clock_text:
+        attribute_name == "BITD.Healing" ? "BITD.RollHealingClock" : "BITD.RollProjectClock",
+      segments: getBladesRollClockSegments(roll_status),
+      note: note,
+      edge: edge,
+    });
+  }
   // Check for Engagement roll
   else if (attribute_name == "BITD.Engagement") {
     result = await renderTemplate("systems/blades68/templates/chat/engagement-roll.html", {
@@ -480,6 +495,23 @@ export function getBladesRollStress(rolls, zeromode = false) {
 }
 
 /**
+ * Get clock segments ticked by a long-term project or healing roll.
+ * @param {string} roll_status
+ */
+export function getBladesRollClockSegments(roll_status) {
+  switch (roll_status) {
+    case "critical-success":
+      return 5;
+    case "success":
+      return 3;
+    case "partial-success":
+      return 2;
+    default:
+      return 1;
+  }
+}
+
+/**
  * Get stress cleared with a Vice Roll.
  * @param {Array} rolls
  * @param {Boolean} zeromode
@@ -542,11 +574,18 @@ export async function simpleRollPopup() {
       <form class="bitd-simple-roll-dialog">
         ${buildDiceRowHtml({ base: 2, name: "qty" })}
         <fieldset class="form-group">
+          <legend>${game.i18n.localize("BITD.Score")}</legend>
+          <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
+            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"> ${game.i18n.localize("BITD.Engagement")}</label>
+            <span style="grid-column:2 / 4;"></span>
+          </div>
+        </fieldset>
+        <fieldset class="form-group">
           <legend>Downtime Rolls</legend>
           <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
             <label><input type="radio" id="fortune" name="rollSelection" value="fortune" checked=true> ${game.i18n.localize("BITD.Fortune")}</label>
             <span style="grid-column:2 / 4;"></span>
-            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"> ${game.i18n.localize("BITD.Engagement")}</label>
+            <label><input type="radio" id="healing" name="rollSelection" value="healing"> ${game.i18n.localize("BITD.Healing")}</label>
             <span style="grid-column:2 / 4;"></span>
           </div>
         </fieldset>
@@ -582,6 +621,9 @@ export async function simpleRollPopup() {
   switch (selection) {
     case "engagement":
       await bladesRoll(diceQty, "BITD.Engagement", "", "", note, "", undefined, target_actor);
+      break;
+    case "healing":
+      await bladesRoll(diceQty, "BITD.Healing", "", "", note, "", undefined, target_actor);
       break;
     case "acquireAsset":
       diceQty = diceQty + tier;

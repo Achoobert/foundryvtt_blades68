@@ -138,6 +138,8 @@ export class BladesActor extends Actor {
               .join("")}</select>
             <span></span>
             <button type="button" class="bitd-inline-roll" data-roll-for="reduceHeat"><i class="fa-solid fa-dice"></i> ${game.i18n.localize("BITD.ReduceHeat")}</button>
+            <span style="grid-column:2 / 5;"></span>
+            <button type="button" class="bitd-inline-roll" data-roll-for="longTermProject"><i class="fa-solid fa-dice"></i> ${game.i18n.localize("BITD.LongTermProject")}</button>
           </div>
         </fieldset>
         ${actionRollEnabled ? this._buildPositionEffectTable(rollOptionsHtml) : rollOptionsHtml}
@@ -303,6 +305,18 @@ export class BladesActor extends Actor {
         break;
       case "reduceHeat":
         await bladesRoll(actionDiceAmount, "BITD.ReduceHeat", "", "", note, "", undefined, this);
+        break;
+      case "longTermProject":
+        await bladesRoll(
+          actionDiceAmount,
+          "BITD.LongTermProject",
+          "",
+          "",
+          note,
+          "",
+          undefined,
+          this,
+        );
         break;
       case "indulgeVice":
         await bladesRoll(viceDiceAmount, "BITD.Vice", "", "", note, stress, undefined, this);

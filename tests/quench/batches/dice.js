@@ -1,4 +1,5 @@
 import {
+  getBladesRollClockSegments,
   getBladesRollStatus,
   getBladesRollStress,
   getBladesRollVice,
@@ -64,6 +65,15 @@ export default function register(quench) {
 
         it("uses the lowest die in 0d (zero mode)", function () {
           assert.equal(getBladesRollVice(dice(2, 5), true), 2);
+        });
+      });
+
+      describe("project and healing clock ticks (getBladesRollClockSegments)", function () {
+        it("ticks 5 / 3 / 2 / 1 by result", function () {
+          assert.equal(getBladesRollClockSegments("critical-success"), 5);
+          assert.equal(getBladesRollClockSegments("success"), 3);
+          assert.equal(getBladesRollClockSegments("partial-success"), 2);
+          assert.equal(getBladesRollClockSegments("failure"), 1);
         });
       });
     },
