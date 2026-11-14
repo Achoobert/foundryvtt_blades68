@@ -1,28 +1,28 @@
-
-This repo is both Foundry VTT system, and testing module 
+This repo is both Foundry VTT system, and testing module
 
 Only the system is built and distributed, but this repo also has quech and cypress - these are used for regression testing. These should be run as you make changes to the repo
 
-Watch: : **on edit → dump into Foundry userdata → Quench in world → Cypress poke Quench 
+Watch: : **on edit → dump into Foundry userdata → Quench in world → Cypress poke Quench
 
 You will need to setup your
 `fvtt.config.js`
 
-| Field | Why |
-|---|---|
-| `userDataPath` | Folder that **contains** `Data/` (Foundry → Configure Settings → User Data Path). macOS often `~/Library/Application Support/FoundryVTT` or custom `~/foundrydata`. |
-| `baseURL` | Cypress hit this (usually `http://localhost:30000`). |
-| `testWorldName` | World Cypress launch for Quench. |
-| `adminPassword` | Setup `/auth` if set. |
-| `quenchManifestUrl` | Install [Quench](https://github.com/Ethaks/FVTT-Quench) into userdata. |
-| `testSystemManifestUrl` | Game system for test world (module-only repos). System repos: often `local` / copy into `Data/systems/`. |
+| Field                   | Why                                                                                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `userDataPath`          | Folder that **contains** `Data/` (Foundry → Configure Settings → User Data Path). macOS often `~/Library/Application Support/FoundryVTT` or custom `~/foundrydata`. |
+| `baseURL`               | Cypress hit this (usually `http://localhost:30000`).                                                                                                                |
+| `testWorldName`         | World Cypress launch for Quench.                                                                                                                                    |
+| `adminPassword`         | Setup `/auth` if set.                                                                                                                                               |
+| `quenchManifestUrl`     | Install [Quench](https://github.com/Ethaks/FVTT-Quench) into userdata.                                                                                              |
+| `testSystemManifestUrl` | Game system for test world (module-only repos). System repos: often `local` / copy into `Data/systems/`.                                                            |
 
 `prewatch` / `prebuild` often sync `.env` from this file so Docker bind-mount = same `userDataPath`. Placeholder `YOUR_USERNAME` = fail.
 ---
 
-I strongly recommend using docker, it makes it easier to reset and restart foundry. 
+I strongly recommend using docker, it makes it easier to reset and restart foundry.
 
 ## manual testing
+
 The **Blades '68 Example Characters** pack gives us a played-in character and crew. Its actors compile last (`build_order: "last"` in `_pack.yml`) and list their gear, abilities and playbook as `item_refs` into the other packs, so the examples stay in sync with the real compendium content instead of holding copies of it.
 
 ```yaml

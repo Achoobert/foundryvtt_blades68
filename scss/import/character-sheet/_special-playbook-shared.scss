@@ -32,7 +32,7 @@
       .unique-card-rule {
         font-weight: normal;
         text-transform: none;
-        color: #555;
+        color: var(--b68-ink, #555);
         font-size: 11px;
       }
 
@@ -76,7 +76,7 @@
         font-size: 10px;
         font-weight: bold;
         text-transform: uppercase;
-        color: #444;
+        color: var(--b68-ink, #444);
       }
 
       &.wide {

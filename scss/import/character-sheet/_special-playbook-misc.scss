@@ -48,7 +48,6 @@
       border-radius: 2px;
       padding: 8px;
       min-height: 110px;
-      background: #fafafa;
 
       .memory-prompt {
         font-weight: bold;
@@ -73,7 +72,7 @@
       .memory-footer {
         margin: 4px 0 0;
         font-size: 10px;
-        color: #666;
+        color: var(--b68-ink, #666);
         font-style: italic;
       }
     }

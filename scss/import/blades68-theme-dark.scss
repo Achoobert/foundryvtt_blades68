@@ -18,6 +18,7 @@ $b68-border: #795c4a;
   color: white;
 
   --b68-pill-fill: #{$b68-pip};
+  --b68-ink: lightgrey;
 
   .window-content {
     background-color: var(--blades68-sheet-bg, rgba(34, 14, 16, 0.85));

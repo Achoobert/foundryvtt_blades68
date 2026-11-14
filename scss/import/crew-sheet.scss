@@ -524,7 +524,7 @@ section.tab-content.folder-tab-content {
   .big-description {
     font-size: 20px;
     font-family: "Crimson Text", serif;
-    color: $almost_black;
+    color: var(--b68-ink, #{$almost_black});
   }
 }
 
