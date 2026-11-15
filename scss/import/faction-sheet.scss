@@ -1,0 +1,142 @@
+// Faction status sheet (Actor type "factions"): one row per embedded faction
+// Item, with a status track the GM clicks and read-only tier/hold.
+
+$faction_row_height: 64px;
+$status_pip_width: 15px;
+$status_pip_height: 26px;
+
+.faction-sheet-header {
+  align-items: center;
+  gap: 6px;
+  margin: 0 5px 3px 0;
+
+  input[name="name"] {
+    flex: 1 1 auto;
+    border: 1px solid transparent;
+    font-size: 26px;
+    font-weight: normal;
+  }
+
+  .faction-sort {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+#faction-list .faction-row {
+  height: $faction_row_height;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 0 10px 0 0;
+  overflow: hidden;
+}
+
+.faction-img {
+  flex: 0 0 auto;
+
+  img {
+    display: block;
+    width: $faction_row_height;
+    height: $faction_row_height;
+    object-fit: cover;
+    border: none;
+    background-color: $almost_black;
+  }
+}
+
+// Name, tier and hold sit after the status track and take the leftover
+// width, so a long name never shifts the track.
+.faction-open {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.faction-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+
+  .faction-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.faction-status-label {
+  display: flex;
+  flex: 0 0 8em;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.status-defeated {
+  color: $almost_black;
+}
+.status-negative {
+  color: #a01010;
+}
+.status-positive {
+  color: $blue;
+}
+
+// Status track: pips on the first grid row, their -3..+3 numbers on the
+// second, so each number sits straight under its pip. Only the current
+// status is lit, like crew hold.
+.faction-status-meter {
+  @include toothradio_icon_single(
+    $status_pip_width,
+    $status_pip_height,
+    $pill_icon,
+    $pill_rotate,
+    $scale: $pill_scale
+  );
+  & {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(8, $status_pip_width);
+    grid-template-rows: $status_pip_height auto;
+    column-gap: 6px;
+    align-content: center;
+    justify-items: center;
+  }
+
+  label {
+    margin-right: 0;
+
+    // Defeated: the skull stands in for a pip.
+    &[for$="-0"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $pip_empty_color;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  input:checked + label[for$="-0"] {
+    color: $pip_filled_color;
+  }
+
+  .status-number {
+    font-size: 12px;
+    line-height: 1;
+  }
+}
+
+.faction-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}

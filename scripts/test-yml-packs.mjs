@@ -440,7 +440,7 @@ test("example actors reuse compendium documents instead of copying them", () => 
   );
   const { docs, problems } = loadPackDocuments(exampleDir);
   assert.deepEqual(problems, []);
-  assert.deepEqual(docs.map((d) => d.type).sort(), ["character", "crew"]);
+  assert.deepEqual(docs.map((d) => d.type).sort(), ["character", "crew", "factions"]);
 
   for (const doc of docs) {
     assert.ok(doc.item_refs?.length, `${doc.name} should declare item_refs`);
@@ -455,4 +455,23 @@ test("example actors reuse compendium documents instead of copying them", () => 
       assert.ok(ref.name || ref.id, `${doc.name}: ref missing name/id`);
     }
   }
+});
+
+test("example faction status actor tracks every Blades '68 faction", () => {
+  const blades68Dir = path.join(process.cwd(), "yml_source", "blades68");
+  const examples = loadPackDocuments(
+    path.join(blades68Dir, "blades_68_examples", "blades68_example_characters"),
+  );
+  const factions = loadPackDocuments(
+    path.join(blades68Dir, "blades_68_content", "blades68_factions"),
+  );
+  assert.deepEqual([...examples.problems, ...factions.problems], []);
+
+  const status = examples.docs.find((d) => d.type === "factions");
+  assert.ok(status, "missing a factions actor");
+  assert.ok(status.item_refs.every((ref) => ref.pack === "blades68_factions"));
+  assert.deepEqual(
+    status.item_refs.map((ref) => ref.id).sort(),
+    factions.docs.map((d) => d._id).sort(),
+  );
 });

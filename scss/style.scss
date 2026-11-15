@@ -31,6 +31,10 @@ $hover-brightness: 0.8;
     @import "import/character-sheet.scss";
   }
 
+  &.actor.faction {
+    @import "import/faction-sheet.scss";
+  }
+
   &.actor.clock {
   }
 

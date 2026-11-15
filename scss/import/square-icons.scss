@@ -97,6 +97,18 @@
   );
 }
 
+// Faction status sheet: one lit status pip; the skull (defeated) has no pip
+.faction-status-meter {
+  @include square_pip_single(
+    "assets/teeth/stresstooth-halfgrey.webp",
+    "assets/teeth/stresstooth-red.webp"
+  );
+  label[for$="-0"],
+  input:checked + label[for$="-0"] {
+    background-image: none !important;
+  }
+}
+
 // Crew sheet: per-member stress/trauma roster
 .big-teeth {
   @include square_pips(

@@ -1,12 +1,21 @@
 const { fields } = foundry.data;
 
+/** Sort orders for the faction list, keyed by the value stored in `sortBy`. */
+export const FACTION_SORT_CHOICES = {
+  names: "BITD.FactionSort.Names",
+  enemies: "BITD.FactionSort.Enemies",
+  allies: "BITD.FactionSort.Allies",
+  power: "BITD.FactionSort.Power",
+};
+
 /**
  * System DataModel for the Actor type "factions".
  *
  * This Actor type is a near-empty container/shell: it holds a list of
  * embedded Items of type "faction" (singular -- a different, unmigrated
  * Item type with its own sheet at templates/items/faction.html) and the
- * sheet just lists them with a status/hold tracker for each. All of the
+ * sheet just lists them with a status tracker for each (hold is edited on
+ * the faction Item sheet and only shown here). All of the
  * real faction business data (tier, goals, turf, assets, allies/enemies,
  * status/hold values, etc.) lives on those embedded Items, not here --
  * see module/blades-item.js (type === "faction") and template.json's
@@ -28,6 +37,14 @@ export class FactionData extends foundry.abstract.TypeDataModel {
         required: false,
         blank: true,
         initial: "",
+      }),
+
+      // How the sheet orders the faction list (see FACTION_SORT_CHOICES).
+      sortBy: new fields.StringField({
+        required: true,
+        blank: false,
+        initial: "names",
+        choices: FACTION_SORT_CHOICES,
       }),
     };
   }

@@ -310,19 +310,16 @@
   color: red;
 }
 .blades68 .abilities .item-name,
-.blades68 .loadout .item-name,
-.blades68 .faction-items .item-name {
+.blades68 .loadout .item-name {
   width: 100px;
   margin-left: 10px;
 }
 .blades68 .abilities .item-body,
-.blades68 .loadout .item-body,
-.blades68 .faction-items .item-body {
+.blades68 .loadout .item-body {
   width: auto;
 }
 .blades68 .abilities .item-description,
-.blades68 .loadout .item-description,
-.blades68 .faction-items .item-description {
+.blades68 .loadout .item-description {
   width: 260px;
 }
 .blades68 #loadout .item-control {
@@ -3089,6 +3086,156 @@
   border-bottom: 1px solid #999;
   background: transparent;
 }
+.blades68.actor.faction .faction-sheet-header {
+  align-items: center;
+  gap: 6px;
+  margin: 0 5px 3px 0;
+}
+.blades68.actor.faction .faction-sheet-header input[name=name] {
+  flex: 1 1 auto;
+  border: 1px solid transparent;
+  font-size: 26px;
+  font-weight: normal;
+}
+.blades68.actor.faction .faction-sheet-header .faction-sort {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+.blades68.actor.faction #faction-list .faction-row {
+  height: 64px;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 0 10px 0 0;
+  overflow: hidden;
+}
+.blades68.actor.faction .faction-img {
+  flex: 0 0 auto;
+}
+.blades68.actor.faction .faction-img img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: none;
+  background-color: #191813;
+}
+.blades68.actor.faction .faction-open {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+.blades68.actor.faction .faction-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.blades68.actor.faction .faction-info .faction-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.blades68.actor.faction .faction-status-label {
+  display: flex;
+  flex: 0 0 8em;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.blades68.actor.faction .status-defeated {
+  color: #191813;
+}
+.blades68.actor.faction .status-negative {
+  color: #a01010;
+}
+.blades68.actor.faction .status-positive {
+  color: #04578f;
+}
+.blades68.actor.faction .faction-status-meter {
+  display: flex;
+}
+.blades68.actor.faction .faction-status-meter label {
+  transition: filter 0.1s;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blades68.actor.faction .faction-status-meter label {
+    transition: none;
+  }
+}
+.blades68.actor.faction .faction-status-meter label:hover {
+  filter: brightness(0.8);
+  opacity: 0.9;
+}
+.blades68.actor.faction .faction-status-meter label {
+  position: relative;
+  background-image: none;
+}
+.blades68.actor.faction .faction-status-meter label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%) rotate(var(--b68-pill-rotate, -50deg)) scale(var(--b68-pill-scale, 1));
+  background-color: var(--pip-color);
+  mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
+  pointer-events: none;
+}
+.blades68.actor.faction .faction-status-meter label {
+  --pip-color: #666;
+  height: 26px;
+  width: 15px;
+  margin-right: 5px;
+}
+.blades68.actor.faction .faction-status-meter label:last-of-type {
+  margin-right: 0px;
+}
+.blades68.actor.faction .faction-status-meter input {
+  display: none;
+}
+.blades68.actor.faction .faction-status-meter input:checked + label {
+  --pip-color: var(--b68-pill-fill, #e2571e);
+}
+.blades68.actor.faction .faction-status-meter {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(8, 15px);
+  grid-template-rows: 26px auto;
+  column-gap: 6px;
+  align-content: center;
+  justify-items: center;
+}
+.blades68.actor.faction .faction-status-meter label {
+  margin-right: 0;
+}
+.blades68.actor.faction .faction-status-meter label[for$="-0"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+.blades68.actor.faction .faction-status-meter label[for$="-0"]::before {
+  content: none;
+}
+.blades68.actor.faction .faction-status-meter input:checked + label[for$="-0"] {
+  color: var(--b68-pill-fill, #e2571e);
+}
+.blades68.actor.faction .faction-status-meter .status-number {
+  font-size: 12px;
+  line-height: 1;
+}
+.blades68.actor.faction .faction-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
 .blades68.item.sheet .item {
   justify-content: space-between;
 }
@@ -3424,6 +3571,21 @@
 .blades68.plain-icons .crew-hold input:checked + label {
   background-image: url("assets/blades68/stresspill_filled.webp") !important;
 }
+.blades68.plain-icons .faction-status-meter label {
+  background-image: url("assets/blades68/stresspill_empty.webp") !important;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.blades68.plain-icons .faction-status-meter label::before {
+  content: none !important;
+}
+.blades68.plain-icons .faction-status-meter input:checked + label {
+  background-image: url("assets/blades68/stresspill_filled.webp") !important;
+}
+.blades68.plain-icons .faction-status-meter label[for$="-0"],
+.blades68.plain-icons .faction-status-meter input:checked + label[for$="-0"] {
+  background-image: none !important;
+}
 .blades68.plain-icons .big-teeth label {
   background-image: url("assets/blades68/stresspill_filled.webp") !important;
   background-repeat: no-repeat;
@@ -3582,6 +3744,21 @@
 }
 .blades68.square-icons .crew-hold input:checked + label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;
+}
+.blades68.square-icons .faction-status-meter label {
+  background-image: url("assets/teeth/stresstooth-halfgrey.webp") !important;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.blades68.square-icons .faction-status-meter label::before {
+  content: none !important;
+}
+.blades68.square-icons .faction-status-meter input:checked + label {
+  background-image: url("assets/teeth/stresstooth-red.webp") !important;
+}
+.blades68.square-icons .faction-status-meter label[for$="-0"],
+.blades68.square-icons .faction-status-meter input:checked + label[for$="-0"] {
+  background-image: none !important;
 }
 .blades68.square-icons .big-teeth label {
   background-image: url("assets/teeth/stresstooth-red.webp") !important;

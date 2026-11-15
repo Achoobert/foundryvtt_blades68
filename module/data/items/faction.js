@@ -2,6 +2,13 @@ import { BladesItemData } from "../item.js";
 
 const { fields } = foundry.data;
 
+// hold/status values are stored as a number, a numeric string (from the
+// sheet's radio buttons), or a one-item array (the schema default).
+function storedNumber(value, fallback) {
+  const n = Number(Array.isArray(value) ? value[0] : value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 /**
  * Item type "faction" (a faction as a loot/relationship Item owned by a
  * character/crew -- distinct from the ACTOR type "factions", which is a
@@ -13,11 +20,9 @@ const { fields } = foundry.data;
  * schema backing. A strict DataModel needs explicit fields or the value
  * would be stripped on every save; added here with NumberField defaults.
  *
- * hold/status are schema-present (matching template.json) but are DEAD data
- * on this Item type -- faction.html never renders them (0 grep hits); they
- * only matter on the separate actor-type faction sheet. Kept only so
- * existing Item-type faction documents with stored values aren't silently
- * reset by strict validation.
+ * hold is edited on faction.html; status is set from the actor-type faction
+ * status sheet (templates/faction-sheet.html), which also shows hold
+ * read-only. Read them through holdLevel/statusLevel, not .value directly.
  */
 export class FactionItemData extends BladesItemData {
   static defineSchema() {
@@ -63,6 +68,16 @@ export class FactionItemData extends BladesItemData {
         }),
       }),
     };
+  }
+
+  /** 1 = weak, 2 = strong. */
+  get holdLevel() {
+    return storedNumber(this.hold?.value, 1) >= 2 ? 2 : 1;
+  }
+
+  /** 0 = defeated, 1-3 = at war to adversaries, 4 = neutral, 5-7 = associates to allies. */
+  get statusLevel() {
+    return Math.min(Math.max(storedNumber(this.status?.value, 4), 0), 7);
   }
 
   /**

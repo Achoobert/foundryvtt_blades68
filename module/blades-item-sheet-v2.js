@@ -108,6 +108,8 @@ export class ItemSheetV2 extends HandlebarsApplicationMixin(
         .map((size) => `<option value="${size}"${size === max ? " selected" : ""}>${size}</option>`)
         .join("");
 
+    context.holdLevel = String(system.holdLevel);
+    context.holdOptions = { 1: "BITD.Weak", 2: "BITD.Strong" };
     context.size_list_1 = sizeOptions(system.goal_1_clock_max);
     context.size_list_2 = sizeOptions(system.goal_2_clock_max);
     context.goalClock1 = this._buildClockDots(

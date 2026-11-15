@@ -3,6 +3,10 @@
       <img src="{{img}}" data-edit="img" data-action="editImage" title="{{name}}"/>
       <div class="header-fields grow-one">
           <h1 class="charname"><input name="name" type="text" value="{{name}}" placeholder="{{localize 'BITD.Faction'}}"/></h1>
+          <label class="label-stripe" for="system.hold.value">{{localize "BITD.Hold"}}</label>
+          <select id="system.hold.value" name="system.hold.value" data-dtype="Number">
+            {{selectOptions holdOptions selected=holdLevel localize=true}}
+          </select>
           <label class="label-stripe">{{localize "BITD.Tier"}}</label>
           <input id="system.tier" type="text" name="system.tier" value="{{system.tier}}">
           <label class="label-stripe">{{localize "BITD.FactionType"}}</label>

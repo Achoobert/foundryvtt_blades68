@@ -82,6 +82,15 @@ $plain_filled: "assets/blades68/stresspill_filled.webp";
   @include plain_pip_single($plain_empty, $plain_filled);
 }
 
+// Faction status sheet: one lit status pip; the skull (defeated) has no pip
+.faction-status-meter {
+  @include plain_pip_single($plain_empty, $plain_filled);
+  label[for$="-0"],
+  input:checked + label[for$="-0"] {
+    background-image: none !important;
+  }
+}
+
 // Crew sheet: per-member stress/trauma roster
 .big-teeth {
   @include plain_pips($plain_empty, $plain_filled);

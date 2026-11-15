@@ -65,6 +65,13 @@
   "BITD.Enemies": "Enemies",
   "BITD.AtWar": "At War!",
   "BITD.Defeated": "Defeated",
+  "BITD.FactionSort": {
+    "Label": "Sort by",
+    "Names": "Names",
+    "Enemies": "Enemies",
+    "Allies": "Allies",
+    "Power": "Power"
+  },
   "BITD.Trauma": "Trauma",
   "BITD.TraumaCold": "Cold",
   "BITD.TraumaHaunted": "Haunted",
