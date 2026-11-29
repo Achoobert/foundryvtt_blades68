@@ -290,6 +290,46 @@ export default function register(quench) {
           }
         });
 
+        it("(H) Survivor ability adds +1 stress box", async function () {
+          requireSystemActive();
+          const pack = game.packs.get("blades68.ability");
+          const survivor = (await pack.getDocuments()).find((doc) => doc.name === "(H) Survivor");
+          assert.isOk(survivor, "(H) Survivor should be in the ability pack");
+
+          const character = tracker.track(
+            await Actor.create({ name: "Quench Survivor PC", type: "character" }),
+          );
+          await character.createEmbeddedDocuments("Item", [survivor.toObject()]);
+
+          assert.equal(
+            Number(character.system.stress.max),
+            10,
+            "Survivor should add +1 to the default 9 stress boxes",
+          );
+        });
+
+        it("Blades68 Vampire ability gives 12 stress boxes and longer xp tracks", async function () {
+          requireSystemActive();
+          const pack = game.packs.get("blades68.blades68_abilities");
+          const vampire = (await pack.getDocuments()).find((doc) => doc.name === "Vampire");
+          assert.isOk(vampire, "Vampire should be in the blades68 abilities pack");
+
+          const character = tracker.track(
+            await Actor.create({ name: "Quench Vampire PC", type: "character" }),
+          );
+          await character.createEmbeddedDocuments("Item", [vampire.toObject()]);
+
+          assert.equal(Number(character.system.stress.max), 12);
+          assert.equal(Number(character.system.experience_max), 10);
+          for (const attr of ["insight", "prowess", "resolve"]) {
+            assert.equal(
+              Number(character.system.attributes[attr].exp_max),
+              8,
+              `${attr} xp track should be 8`,
+            );
+          }
+        });
+
         it("Hull class in Blades68 mode adds On Program vice, Suspicion clock and Controller NPC", async function () {
           this.timeout(10000);
           requireSystemActive();
@@ -441,6 +481,58 @@ export default function register(quench) {
             await game.settings.set("blades68", "Blades68Mode", priorMode);
           }
         });
+      });
+
+      describe("crew stress and trauma box upgrades", function () {
+        async function upgradeFromPack(name) {
+          const pack = game.packs.get("blades68.crew_upgrade");
+          assert.isOk(pack, "blades68.crew_upgrade pack should exist");
+          const upgrade = (await pack.getDocuments()).find((doc) => doc.name === name);
+          assert.isOk(upgrade, `${name} should be in the crew upgrade pack`);
+          return upgrade;
+        }
+
+        async function linkedPcWithUpgrade(name) {
+          const upgrade = await upgradeFromPack(name);
+          const crew = tracker.track(
+            await Actor.create({ name: `Quench ${name} Crew`, type: "crew" }),
+          );
+          const upgradeData = upgrade.toObject();
+          upgradeData.system.unlocked = Number(upgradeData.system.price) || 0;
+          await crew.createEmbeddedDocuments("Item", [upgradeData]);
+
+          const character = tracker.track(
+            await Actor.create({ name: `Quench ${name} PC`, type: "character" }),
+          );
+          const base = {
+            stress: Number(character.system.stress.max),
+            trauma: Number(character.system.trauma.max),
+          };
+          await character.update({
+            "system.crew": [{ id: crew.id, name: crew.name, description: "", img: crew.img }],
+          });
+          return { crew, character, base };
+        }
+
+        it("(H) Composed gives each linked PC +1 stress box", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+          const { crew, character, base } = await linkedPcWithUpgrade("(H) Composed");
+
+          assert.equal(Number(crew.system.scoundrel.add_stress), 1);
+          assert.equal(Number(character.system.stress.max), base.stress + 1);
+        });
+
+        for (const name of ["(A) Hardened", "(B) Hardened", "(C) Ordained"]) {
+          it(`${name} gives each linked PC +1 trauma box`, async function () {
+            this.timeout(10000);
+            requireSystemActive();
+            const { crew, character, base } = await linkedPcWithUpgrade(name);
+
+            assert.equal(Number(crew.system.scoundrel.add_trauma), 1);
+            assert.equal(Number(character.system.trauma.max), base.trauma + 1);
+          });
+        }
       });
 
       describe("crew Mastery effect", function () {
