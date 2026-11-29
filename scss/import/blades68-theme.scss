@@ -52,6 +52,11 @@ $b68-border: #795c4a;
     color: $b68-accent;
     text-shadow: 1px 1px 1px $b68-gold;
   }
+  // Roll links that sit on a header bar keep the bar's text color.
+  .black-label.rollable-text:not(:hover),
+  .black-white .rollable-text:not(:hover) {
+    color: inherit;
+  }
 
   input[type="text"],
   input[type="number"],

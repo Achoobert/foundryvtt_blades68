@@ -3363,6 +3363,10 @@
   color: #eb5000;
   text-shadow: 1px 1px 1px #e8c05b;
 }
+.blades68.blades68-theme .black-label.rollable-text:not(:hover),
+.blades68.blades68-theme .black-white .rollable-text:not(:hover) {
+  color: inherit;
+}
 .blades68.blades68-theme input[type=text],
 .blades68.blades68-theme input[type=number],
 .blades68.blades68-theme textarea,

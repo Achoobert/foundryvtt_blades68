@@ -26,7 +26,7 @@
             {{#multiboxes system.stress.value}}
 
             <input type="radio" id="character-{{_id}}-stress-0" name="system.stress.value" value="0" dtype="Radio">
-            <div class="black-label">{{localize system.stress.name}}</div>
+            <div class="black-label rollable-text" data-action="bid.rollWeakestAttribute" data-tooltip="{{localize 'BITD.Roll'}}">{{localize system.stress.name}}</div>
 
             {{#times_from 1 system.stress.max}}
             <input type="radio" id="character-{{../_id}}-stress-{{this}}" name="system.stress.value" value="{{this}}"
@@ -313,7 +313,7 @@
       <table>
         <thead>
         <th class="black-white" colspan="4">{{localize "BITD.Harm"}}</th>
-        <th class="black-white"><label>{{localize "BITD.Healing"}}</label></th>
+        <th class="black-white"><a class="rollable-text" data-action="bid.rollQuickPopup" data-tooltip="{{localize 'BITD.RollSomeDice'}}">{{localize "BITD.Healing"}}</a></th>
         <th class="black-white">{{localize "B68.RESOURCES"}}</th>
         </thead>
         <tbody>

@@ -3,6 +3,7 @@ import { BladesActiveEffect } from "./blades-active-effect.js";
 import { BladesHelpers } from "./blades-helpers.js";
 import { enrichHTML } from "./compat.js";
 import { getXpTriggerHtml } from "./xp-triggers.js";
+import { simpleRollPopup } from "./blades-roll.js";
 
 const PLAYBOOK_UNIQUE = {
   Demon: "demon",
@@ -25,6 +26,8 @@ export class BladesActorSheet extends BladesSheetV2 {
     position: { width: 790, height: 890 },
     actions: {
       "bid.rollAttribute": BladesActorSheet._onRollAttribute,
+      "bid.rollQuickPopup": BladesActorSheet._onRollQuickPopup,
+      "bid.rollWeakestAttribute": BladesActorSheet._onRollWeakestAttribute,
       "bid.standingToggle": BladesActorSheet._onStandingToggle,
       "bid.openFriend": BladesActorSheet._onOpenFriend,
       "bid.acquaintanceDelete": BladesActorSheet._onAcquaintanceDelete,
@@ -331,6 +334,22 @@ export class BladesActorSheet extends BladesSheetV2 {
     if (field === "experience" && Number(value) > previous) {
       BladesHelpers.notifyXpReminder();
     }
+  }
+
+  static async _onRollQuickPopup(event) {
+    event.preventDefault();
+    await simpleRollPopup();
+  }
+
+  // Stress header: open the normal attribute roll for the lowest of
+  // insight/prowess/resolve (first one wins on a tie).
+  static async _onRollWeakestAttribute(event) {
+    event.preventDefault();
+    const dice = this.actor.getRollData()?.dice_amount ?? {};
+    const weakest = ["insight", "prowess", "resolve"].reduce((low, name) =>
+      Number(dice[name] ?? 0) < Number(dice[low] ?? 0) ? name : low,
+    );
+    await this.actor.rollAttributePopup(weakest, Number(dice[weakest] ?? 0));
   }
 
   static async _onRollAttribute(event, target) {

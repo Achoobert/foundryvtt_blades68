@@ -550,6 +550,65 @@ export default function register(quench) {
           }
         });
       });
+
+      describe("Header roll links", function () {
+        it("Stress label opens the roll for the weakest attribute", async function () {
+          requireSystemActive();
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Stress Roll PC", type: "character" }),
+          );
+          await actor.update({
+            "system.attributes.insight.skills.hunt.value": 2,
+            "system.attributes.insight.skills.study.value": 1,
+            "system.attributes.prowess.skills.prowl.value": 1,
+            "system.attributes.resolve.skills.sway.value": 2,
+            "system.attributes.resolve.skills.consort.value": 1,
+          });
+          const dice = actor.getRollData().dice_amount;
+          assert.isBelow(dice.prowess, dice.insight);
+          assert.isBelow(dice.prowess, dice.resolve);
+
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          const calls = [];
+          const original = actor.rollAttributePopup;
+          actor.rollAttributePopup = async (name, n) => calls.push([name, n]);
+          try {
+            const link = sheet.element.querySelector('[data-action="bid.rollWeakestAttribute"]');
+            assert.isOk(link, "stress label should be a roll link");
+            link.click();
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            assert.deepEqual(calls, [["prowess", dice.prowess]]);
+          } finally {
+            actor.rollAttributePopup = original;
+            await sheet.close();
+          }
+        });
+
+        it("Healing header opens the simple roll popup", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Healing Roll PC", type: "character" }),
+          );
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          try {
+            const link = sheet.element.querySelector(
+              '.character-harm [data-action="bid.rollQuickPopup"]',
+            );
+            assert.isOk(link, "Healing header should be a roll link");
+            link.click();
+            const dialogEl = await waitForOpenDialog();
+            assert.isOk(dialogEl, "the Simple Roll dialog should open");
+            assert.include(dialogEl.textContent, "Simple Roll");
+            dialogEl.querySelector('button[data-action="cancel"]')?.click();
+            await new Promise((resolve) => setTimeout(resolve, 200));
+          } finally {
+            await sheet.close();
+          }
+        });
+      });
     },
     { displayName: "Actor sheet catalogs (Keys, Special Abilities, Loadout)" },
   );
