@@ -738,16 +738,16 @@
   flex-wrap: wrap;
 }
 .blades68.crew.sheet .coins label {
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
   width: 15px;
-  background-color: transparent;
-  background-image: url("assets/blades68/stack_filled.webp");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
   vertical-align: middle;
+  background-image: none;
+  background-color: var(--pip-color);
+  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -764,10 +764,10 @@
   display: none;
 }
 .blades68.crew.sheet .coins input:checked ~ label {
-  background-image: url("assets/blades68/stack_empty.webp");
+  --pip-color: #666;
 }
 .blades68.crew.sheet .coins input:checked + label {
-  background-image: url("assets/blades68/stack_filled.webp");
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .coins.coins-hands {
   width: 36px;
@@ -917,16 +917,16 @@
   flex-wrap: wrap;
 }
 .blades68.crew.sheet .crew-coins label {
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
   width: 15px;
-  background-color: transparent;
-  background-image: url("assets/blades68/stack_filled.webp");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
   vertical-align: middle;
+  background-image: none;
+  background-color: var(--pip-color);
+  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -943,10 +943,10 @@
   display: none;
 }
 .blades68.crew.sheet .crew-coins input:checked ~ label {
-  background-image: url("assets/blades68/stack_empty.webp");
+  --pip-color: #666;
 }
 .blades68.crew.sheet .crew-coins input:checked + label {
-  background-image: url("assets/blades68/stack_filled.webp");
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .crew-coins {
   max-width: 72px;
@@ -2256,16 +2256,16 @@
   flex-wrap: wrap;
 }
 .blades68.actor.pc * .coins label {
+  --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
   width: 15px;
-  background-color: transparent;
-  background-image: url("assets/blades68/stack_filled.webp");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
   vertical-align: middle;
+  background-image: none;
+  background-color: var(--pip-color);
+  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -2282,10 +2282,10 @@
   display: none;
 }
 .blades68.actor.pc * .coins input:checked ~ label {
-  background-image: url("assets/blades68/stack_empty.webp");
+  --pip-color: #666;
 }
 .blades68.actor.pc * .coins input:checked + label {
-  background-image: url("assets/blades68/stack_filled.webp");
+  --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .coins.coins-hands {
   width: 36px;

@@ -55,6 +55,7 @@ export class ClassItemData extends BladesItemData {
         blank: true,
         initial: "Special",
       }),
+      starting_ability: new fields.StringField({ required: false, blank: true, initial: "" }),
     };
   }
 }

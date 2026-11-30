@@ -49,7 +49,9 @@ export default function register(quench) {
             );
 
             img.click();
-            await new Promise((resolve) => setTimeout(resolve, 100));
+            for (let i = 0; i < 20 && spy.calls.length === 0; i++) {
+              await new Promise((resolve) => setTimeout(resolve, 100));
+            }
 
             assert.isAbove(spy.calls.length, 0, "FilePicker.render should have been invoked");
           } finally {
@@ -78,7 +80,9 @@ export default function register(quench) {
             );
 
             img.click();
-            await new Promise((resolve) => setTimeout(resolve, 100));
+            for (let i = 0; i < 20 && spy.calls.length === 0; i++) {
+              await new Promise((resolve) => setTimeout(resolve, 100));
+            }
 
             assert.isAbove(spy.calls.length, 0, "FilePicker.render should have been invoked");
           } finally {

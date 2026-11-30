@@ -51,11 +51,19 @@ export default function register(quench) {
           assert.deepEqual(commanding.deadlockedKeys, ["deferential", "controlling"]);
         });
 
-        it("registers Blades68Mode as a string world setting with bitd/blades68/imported choices, default blades68", function () {
+        it("registers Blades68Mode as a string world setting with bitd/blades68/dogs/imported choices, default blades68", function () {
           requireSystemActive();
+          const setting = game.settings.settings.get("blades68.Blades68Mode");
+          assert.sameMembers(Object.keys(setting.choices), [
+            "bitd",
+            "blades68",
+            "dogs",
+            "imported",
+          ]);
+          assert.equal(setting.default, "blades68");
           const value = game.settings.get("blades68", "Blades68Mode");
           assert.isString(value);
-          assert.include(["bitd", "blades68", "imported"], value);
+          assert.property(setting.choices, value);
         });
 
         it("disables Foundry automatic token rotation by default", function () {

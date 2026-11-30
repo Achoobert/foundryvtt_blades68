@@ -1,15 +1,34 @@
 import { createdDocsTracker, requireSystemActive } from "../helpers.js";
 import { BladesHelpers } from "/systems/blades68/module/blades-helpers.js";
 
-async function fireChange(checkbox, until) {
+/**
+ * Click a checkbox and wait for `until()`. `target` is the element or a fn that
+ * looks it up. With a lookup fn, a click that landed on an element a pending
+ * re-render then replaced (so the change never fired) is retried once on the
+ * fresh element, after the old one has been gone long enough that a slow
+ * update from the first click would already have shown up.
+ */
+async function fireChange(target, until) {
+  const lookup = typeof target === "function" ? target : () => target;
+  let checkbox = lookup();
+  const wasChecked = checkbox.checked;
   checkbox.click();
   if (!until) {
     await new Promise((resolve) => setTimeout(resolve, 300));
     return;
   }
-  for (let attempt = 0; attempt < 20; attempt++) {
+  let retried = false;
+  let detachedPolls = 0;
+  for (let attempt = 0; attempt < 30; attempt++) {
     await new Promise((resolve) => setTimeout(resolve, 150));
     if (until()) return;
+    if (retried || checkbox.isConnected) continue;
+    const fresh = lookup();
+    if (!fresh || fresh === checkbox || fresh.checked !== wasChecked) continue;
+    if (++detachedPolls < 4) continue;
+    checkbox = fresh;
+    retried = true;
+    checkbox.click();
   }
 }
 
@@ -150,9 +169,8 @@ export default function register(quench) {
             const ownedBandoliers = () =>
               actor.items.filter((i) => i.type === "item" && i.name === "Test Bandolier");
 
-            let checkbox = slotCheckbox(1);
             await fireChange(
-              checkbox,
+              () => slotCheckbox(1),
               () => ownedBandoliers().length === 1 && slotCheckbox(1)?.checked === true,
             );
             assert.lengthOf(
@@ -170,9 +188,8 @@ export default function register(quench) {
               "checking a loadout slot should add its load to system.loadout",
             );
 
-            checkbox = slotCheckbox(2);
             await fireChange(
-              checkbox,
+              () => slotCheckbox(2),
               () => ownedBandoliers().length === 2 && slotCheckbox(2)?.checked === true,
             );
             assert.lengthOf(
@@ -181,9 +198,8 @@ export default function register(quench) {
               "checking both slots should create a second owned copy",
             );
 
-            checkbox = slotCheckbox(2);
             await fireChange(
-              checkbox,
+              () => slotCheckbox(2),
               () => ownedBandoliers().length === 1 && slotCheckbox(2)?.checked === false,
             );
             assert.lengthOf(

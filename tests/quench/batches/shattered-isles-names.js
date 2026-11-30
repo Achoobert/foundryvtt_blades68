@@ -2,8 +2,11 @@ import { requireSystemActive } from "../helpers.js";
 
 const ROLLTABLE_PACK = "blades68.shattered-isles-names";
 const MACRO_PACK = "blades68.shattered-isles-names-macro";
-const EXPECTED_TABLE_COUNT = 23;
+const EXPECTED_TABLE_COUNT = 26;
 const EXPECTED_MACRO_COUNT = 26;
+
+// Family-name tables roll 1d100; every other table rolls 1d36.
+const tableSize = (table) => (table.name.endsWith("Family Name") ? 100 : 36);
 
 function parseRollTableUuids(command) {
   const matches = command.matchAll(/Compendium\.([\w-]+)\.([\w-]+)\.RollTable\.([A-Za-z0-9]+)/g);
@@ -31,7 +34,7 @@ export default function register(quench) {
           macros = await macroPack.getDocuments();
         });
 
-        it(`ships ${EXPECTED_TABLE_COUNT} fully populated 1d36 roll tables`, function () {
+        it(`ships ${EXPECTED_TABLE_COUNT} fully populated roll tables (1d100 family names, 1d36 the rest)`, function () {
           assert.lengthOf(
             tables,
             EXPECTED_TABLE_COUNT,
@@ -39,9 +42,10 @@ export default function register(quench) {
           );
 
           for (const table of tables) {
-            assert.equal(table.formula, "1d36", `${table.name} should roll 1d36`);
+            const size = tableSize(table);
+            assert.equal(table.formula, `1d${size}`, `${table.name} should roll 1d${size}`);
             assert.isTrue(table.replacement, `${table.name} should draw with replacement`);
-            assert.lengthOf(table.results, 36, `${table.name} should have 36 results`);
+            assert.lengthOf(table.results, size, `${table.name} should have ${size} results`);
 
             const seenNumbers = new Set();
             for (const result of table.results) {
@@ -63,8 +67,8 @@ export default function register(quench) {
             }
             assert.deepEqual(
               [...seenNumbers].sort((a, b) => a - b),
-              Array.from({ length: 36 }, (_, i) => i + 1),
-              `${table.name} should cover ranges 1-36 with no gaps`,
+              Array.from({ length: size }, (_, i) => i + 1),
+              `${table.name} should cover ranges 1-${size} with no gaps`,
             );
           }
         });

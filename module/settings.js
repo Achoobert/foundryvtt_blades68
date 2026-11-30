@@ -39,7 +39,7 @@ export const registerSystemSettings = function () {
       light: game.i18n.localize("BITD.Settings.SheetTheme.Light"),
       dark: game.i18n.localize("BITD.Settings.SheetTheme.Dark"),
     },
-    default: "classic",
+    default: "dark",
     onChange: () => {
       for (const app of Object.values(ui.windows).concat(
         Array.from(foundry.applications.instances?.values?.() ?? []),
