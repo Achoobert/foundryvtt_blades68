@@ -1,0 +1,65 @@
+_id: 90f7b18ee592616d
+name: Alley-Sneak
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Streetwise Back-Alley Gutter-Runner</p><p><strong>Shady Friends</strong></p><ul><li>Telda, a human
+    beggar</li><li>Oblio, a Ratcatcher's bloodhound</li><li>Red, an owl that knows everything</li><li>Skitters, a rat
+    merchant</li><li>Mr Templeton, a thieving mutt</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Quiet paws</li><li>Climbs like a goat</li><li>Easily overlooked</li><li>Trouble-sense</li></ul>
+  experience_clues: You addressed a challenge with stealth or evasion.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 0
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 1
+    prowl:
+      - 2
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 0
+    command:
+      - 0
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: Back-alley Mutt
+effects:
+  - _id: 779a36e8cd0ecaf0
+    name: Alley-Sneak
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Shady Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

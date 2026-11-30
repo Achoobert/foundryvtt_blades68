@@ -1,0 +1,18 @@
+_id: adab9e6ec90a3a19
+name: Predator
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Take +1d to rolls against weakened or vulnerable targets. Whenever you gather information on a weakness or
+    vulnerability, the worst you can get is a 4-5 result.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

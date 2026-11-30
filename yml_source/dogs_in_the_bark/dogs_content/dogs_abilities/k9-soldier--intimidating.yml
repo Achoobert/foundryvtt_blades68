@@ -1,0 +1,16 @@
+_id: 8cf23f3478b785dc
+name: Intimidating
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: During downtime, you get +1 result level when you acquire an asset or reduce heat.
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,16 @@
+_id: 8dcb49dc7efb90e8
+name: All Muscle
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You may expend your special protection to reduce harm from an attack in combat or to push yourself during a fight.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

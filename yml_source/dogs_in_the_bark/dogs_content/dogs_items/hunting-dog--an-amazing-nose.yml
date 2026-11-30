@@ -1,0 +1,16 @@
+_id: 49591c5ab440a102
+name: An amazing nose
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Asset: check it to activate it for the score, shining a spotlight on it in the fiction and giving increased effect
+    as appropriate.
+  class: Hunting Dog
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,14 @@
+_id: 5c410ce370255818
+name: Working
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Mountain Dog</li><li>Boxer</li><li>Husky</li><li>Great Dane</li><li>St
+    Bernard</li><li>Cattle Dog</li><li>Border Collie</li><li>Corgi</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

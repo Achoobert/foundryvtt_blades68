@@ -1,0 +1,12 @@
+_id: 01ba0c27b8d08a9e
+name: Obligation
+type: vice
+img: icons/svg/item-bag.svg
+system:
+  description: <ul><li>Family</li><li>A Job</li><li>A Cause</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

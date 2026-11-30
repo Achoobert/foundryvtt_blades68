@@ -1,0 +1,18 @@
+_id: d2b0427e20b8e7c3
+name: Mind-link
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can share thoughts and senses telepathically with one other member of your pack. Choose your telepathic partner
+    at the beginning of each score.
+  class: The Enigma
+  class_default: The Enigma
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

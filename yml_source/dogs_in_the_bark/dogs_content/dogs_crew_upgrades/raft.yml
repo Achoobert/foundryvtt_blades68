@@ -1,0 +1,17 @@
+_id: 6febf993919391ca
+name: Raft
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 'Den upgrade: mobility by water.'
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

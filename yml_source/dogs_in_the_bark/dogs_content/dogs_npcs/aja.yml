@@ -1,0 +1,23 @@
+_id: ad28751764fb894d
+name: Aja
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a library's dalmatian
+  description: ''
+  associated_class: Test-Subject
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Aja
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

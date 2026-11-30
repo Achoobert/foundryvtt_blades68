@@ -1,0 +1,18 @@
+_id: 1b23263a22cc6cb2
+name: Built like a Horse
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You recover from harm faster. Permanently fill in one of your healing clock segments. Take +1d to healing treatment
+    rolls.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -390,6 +390,12 @@
   "BITD.SkillsProwlContext": "Prowl about unseen and traverse obstacles; climb, swim, run, jump, and tumble. Ambush with close violence — a backstab, throat cutting, black-jack, etc.",
   "BITD.SkillsSkirmish": "Skirmish",
   "BITD.SkillsSkirmishContext": "Skirmish with an opponent in close combat; assault or hold a position; brawl and wrestle.",
+  "DOGS.SkillsUtilize": "Utilize",
+  "DOGS.SkillsUtilizeContext": "Utilize human implements or devices. Open a door, disable an alarm or trap, turn the clockwork devices around the city to your advantage, or try to control a vehicle.",
+  "DOGS.SkillsScrap": "Scrap",
+  "DOGS.SkillsScrapContext": "Scrap with an opponent in close combat; assault or hold a position; bite, brawl, and wrestle.",
+  "DOGS.Scraps": "Scraps",
+  "DOGS.Breed": "Breed",
   "BITD.SkillsWreck": "Wreck",
   "BITD.SkillsWreckContext": "Wreck a place, item, or obstacle with savage force or carefully applied sabotage; breach defenses with force; create distractions and chaos.",
 
@@ -694,6 +700,7 @@
       "Hint": "Which compendium content populates popups. Existing items always appear.",
       "BladesInTheDark": "Blades in the Dark",
       "Blades68": "Blades '68",
+      "DogsInTheBark": "Dogs in the Bark",
       "ImportedOnly": "Imported only"
     },
     "ShowKeys": {

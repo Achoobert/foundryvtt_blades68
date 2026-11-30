@@ -1,0 +1,19 @@
+_id: 51225023244be0e0
+name: Dreamtalker
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Take 1 stress to deliver one sentence to another animal or human when you're both sleeping (you may want to do this
+    in a flashback). Take 1 stress for each extra feature: You can talk for a minute rather than one sentence—your
+    target can speak back to you.
+  class: The Enigma
+  class_default: The Enigma
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

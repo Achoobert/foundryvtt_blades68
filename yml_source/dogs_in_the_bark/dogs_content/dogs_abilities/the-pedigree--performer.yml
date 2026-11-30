@@ -1,0 +1,18 @@
+_id: 6a7121a5a465f831
+name: Performer
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you use a disguise or other form of covert misdirection, you get +1d to rolls to confuse or deflect suspicion.
+    When you throw off your disguise, the resulting surprise gives you the initiative in the situation.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

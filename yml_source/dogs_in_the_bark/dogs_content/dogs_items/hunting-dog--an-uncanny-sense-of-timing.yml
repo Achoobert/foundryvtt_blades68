@@ -1,0 +1,16 @@
+_id: f56ed84408abfb6f
+name: An uncanny sense of timing
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Asset: check it to activate it for the score, shining a spotlight on it in the fiction and giving increased effect
+    as appropriate.
+  class: Hunting Dog
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

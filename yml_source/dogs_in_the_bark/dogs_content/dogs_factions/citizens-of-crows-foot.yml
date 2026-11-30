@@ -1,0 +1,42 @@
+_id: 81c938f22c24fc88
+name: Citizens of Crow's Foot
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Humans
+  tier: '2'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 0
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    Every neighbourhood of Crow's Foot will have its own relationship to the various packs of dogs and other beasts that
+    they share the streets with.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,15 @@
+_id: 2e6893dfd4efe955
+name: Sporting
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Water Spaniel</li><li>Cocker Spaniel</li><li>German Shorthaired
+    Pointer</li><li>Golden Retriever</li><li>Red and White
+    Setter</li><li>Labrador</li><li>Pointer</li><li>Weimaraner</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

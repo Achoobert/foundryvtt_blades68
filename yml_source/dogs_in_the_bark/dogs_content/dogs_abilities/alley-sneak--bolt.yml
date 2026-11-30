@@ -1,0 +1,16 @@
+_id: 2d8b2329440cc380
+name: Bolt
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: When there's a question about who acts first, the answer is you (two characters with Bolt act simultaneously).
+  class: Alley-Sneak
+  class_default: Alley-Sneak
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

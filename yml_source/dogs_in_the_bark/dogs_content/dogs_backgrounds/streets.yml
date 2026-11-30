@@ -1,0 +1,12 @@
+_id: 6a3be342f70b8c74
+name: Streets
+type: background
+img: icons/svg/book.svg
+system:
+  description: Born and raised a stray. Gutters, alleys, scraps, and the Ratcatchers' nets.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

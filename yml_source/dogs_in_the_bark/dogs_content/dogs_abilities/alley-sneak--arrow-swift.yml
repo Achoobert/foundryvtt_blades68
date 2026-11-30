@@ -1,0 +1,18 @@
+_id: be880c122e4680ad
+name: Arrow-swift
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you push yourself, choose one of the following additional benefits: perform an incredible feat of
+    athletics—maneuver to confuse your enemies so they mistakenly attack each other.
+  class: Alley-Sneak
+  class_default: Alley-Sneak
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

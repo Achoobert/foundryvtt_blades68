@@ -1,0 +1,42 @@
+_id: 590cab507c117221
+name: The Sausage Thieves
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Dogs
+  tier: '1'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 0
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    An infamous pack of thieves who pride themselves on having stolen from every butcher in the city. Their den is in an
+    abandoned butcher's shop that went out of business from their constant thieving.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

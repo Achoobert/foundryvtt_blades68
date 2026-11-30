@@ -1,0 +1,23 @@
+_id: c4ec8faf77eab905
+name: Oblio
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a Ratcatcher's bloodhound
+  description: ''
+  associated_class: Alley-Sneak
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Oblio
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

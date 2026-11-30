@@ -1,0 +1,16 @@
+_id: 0aa47e7f64c737a0
+name: Positive Reinforcement
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: When you perform a group action, you may count multiple 6s from different rolls as a critical success.
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

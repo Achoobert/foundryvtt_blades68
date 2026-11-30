@@ -1,0 +1,23 @@
+_id: 5501b9a2e7de5359
+name: Porkchop
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a bulldog physicker
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Porkchop
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

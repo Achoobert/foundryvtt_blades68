@@ -1,0 +1,18 @@
+_id: ec44c4109db8fda6
+name: Nose to the Ground
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can push yourself to do one of the following: find a scrap of a scent in impossible conditions—follow a scent
+    over a very long distance.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

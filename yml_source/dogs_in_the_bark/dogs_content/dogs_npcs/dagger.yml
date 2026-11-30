@@ -1,0 +1,23 @@
+_id: 95182dfe54c8389d
+name: Dagger
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a great dane assassin
+  description: ''
+  associated_class: Hunting Dog
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Dagger
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

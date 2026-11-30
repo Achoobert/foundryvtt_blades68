@@ -30,14 +30,7 @@
   "flags": {
     "hotReload": {
       "extensions": ["hbs", "css", "json", "js", "html"],
-      "paths": [
-        "styles/",
-        "lang/",
-        "templates/",
-        "themes/",
-        "packs/",
-        "module/"
-      ]
+      "paths": ["styles/", "lang/", "templates/", "themes/", "packs/", "module/"]
     }
   },
   "documentTypes": {
@@ -323,6 +316,83 @@
       "system": "blades68",
       "path": "./packs/blades68_example_characters.db",
       "type": "Actor"
+    },
+    {
+      "name": "dogs_classes",
+      "label": "Dogs in the Bark Playbooks",
+      "system": "blades68",
+      "path": "./packs/dogs_classes.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_abilities",
+      "label": "Dogs in the Bark Abilities",
+      "system": "blades68",
+      "path": "./packs/dogs_abilities.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_crew_types",
+      "label": "Dogs in the Bark Pack Types",
+      "system": "blades68",
+      "path": "./packs/dogs_crew_types.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_crew_abilities",
+      "label": "Dogs in the Bark Pack Abilities",
+      "system": "blades68",
+      "path": "./packs/dogs_crew_abilities.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_crew_upgrades",
+      "label": "Dogs in the Bark Pack Upgrades",
+      "system": "blades68",
+      "path": "./packs/dogs_crew_upgrades.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_heritages",
+      "label": "Dogs in the Bark Breeds",
+      "system": "blades68",
+      "path": "./packs/dogs_heritages.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_vices",
+      "label": "Dogs in the Bark Vices",
+      "system": "blades68",
+      "path": "./packs/dogs_vices.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_backgrounds",
+      "label": "Dogs in the Bark Backgrounds",
+      "system": "blades68",
+      "path": "./packs/dogs_backgrounds.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_factions",
+      "label": "Dogs in the Bark Factions",
+      "system": "blades68",
+      "path": "./packs/dogs_factions.db",
+      "type": "Item"
+    },
+    {
+      "name": "dogs_npcs",
+      "label": "Dogs in the Bark NPCs",
+      "system": "blades68",
+      "path": "./packs/dogs_npcs.db",
+      "type": "Actor"
+    },
+    {
+      "name": "dogs_items",
+      "label": "Dogs in the Bark Items",
+      "system": "blades68",
+      "path": "./packs/dogs_items.db",
+      "type": "Item"
     }
   ],
   "packFolders": [
@@ -334,14 +404,7 @@
         {
           "name": "Character Options",
           "sorting": "m",
-          "packs": [
-            "class",
-            "ability",
-            "item",
-            "background",
-            "heritage",
-            "vice"
-          ]
+          "packs": ["class", "ability", "item", "background", "heritage", "vice"]
         },
         {
           "name": "Crew Options",
@@ -363,11 +426,7 @@
         {
           "name": "Entanglements",
           "sorting": "m",
-          "packs": [
-            "entanglements-macro",
-            "entanglements",
-            "entanglements-journals"
-          ]
+          "packs": ["entanglements-macro", "entanglements", "entanglements-journals"]
         },
         {
           "name": "Names",
@@ -397,6 +456,23 @@
           "sorting": "m",
           "packs": ["blades68_troubles", "blades68_trouble_tables"]
         }
+      ]
+    },
+    {
+      "name": "Dogs in the Bark",
+      "sorting": "m",
+      "packs": [
+        "dogs_classes",
+        "dogs_abilities",
+        "dogs_crew_types",
+        "dogs_crew_abilities",
+        "dogs_crew_upgrades",
+        "dogs_heritages",
+        "dogs_vices",
+        "dogs_backgrounds",
+        "dogs_factions",
+        "dogs_npcs",
+        "dogs_items"
       ]
     }
   ],

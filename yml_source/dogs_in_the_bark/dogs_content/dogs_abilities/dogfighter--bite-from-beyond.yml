@@ -1,0 +1,18 @@
+_id: ac46220578974c8b
+name: Bite from Beyond
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may imbue your teeth and claws with spirit energy. You gain potency in combat vs. the supernatural. You may
+    wrestle with spirits to restrain and subdue them.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

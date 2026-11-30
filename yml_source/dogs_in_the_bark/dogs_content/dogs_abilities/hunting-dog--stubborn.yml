@@ -1,0 +1,16 @@
+_id: 565a2b039ce3ce7f
+name: Stubborn
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: Penalties from harm are one level less severe (though level 4 harm is still fatal).
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

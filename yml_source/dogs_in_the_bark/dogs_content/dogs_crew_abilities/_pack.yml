@@ -1,0 +1,5 @@
+# Compendium manifest — compiled by scripts/build-yml-packs.mjs
+name: "dogs_crew_abilities"
+label: "Dogs in the Bark Pack Abilities"
+type: "Item"
+path: "./packs/dogs_crew_abilities.db"

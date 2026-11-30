@@ -1,0 +1,12 @@
+_id: 3fc6e83331079f9b
+name: Treats
+type: vice
+img: icons/svg/item-bag.svg
+system:
+  description: <ul><li>Food</li><li>Drink</li><li>Mating</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

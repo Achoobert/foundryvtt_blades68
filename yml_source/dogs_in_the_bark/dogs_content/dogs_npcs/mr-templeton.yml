@@ -1,0 +1,23 @@
+_id: 8a2cb10ae761f6a5
+name: Mr Templeton
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a thieving mutt
+  description: ''
+  associated_class: Alley-Sneak
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Mr Templeton
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

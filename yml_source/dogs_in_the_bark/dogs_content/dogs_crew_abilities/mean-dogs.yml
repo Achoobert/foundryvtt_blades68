@@ -1,0 +1,16 @@
+_id: 09901568ea3829e0
+name: Mean Dogs
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: Add the savage, unreliable, or rabid flaw to your packmates to give them +1 quality.
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,23 @@
+_id: 347164c4f44eacf6
+name: Hix
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a reclusive dog who wears a strange amulet
+  description: ''
+  associated_class: ''
+  associated_faction: The Withers
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Hix
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

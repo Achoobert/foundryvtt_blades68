@@ -1,0 +1,18 @@
+_id: fe7cd186a688a873
+name: Self-Control
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you indulge your vice, you may adjust the dice outcome by 1 or 2 (up or down). An ally who joins in your vice
+    may do the same.
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

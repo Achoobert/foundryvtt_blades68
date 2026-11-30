@@ -1,0 +1,17 @@
+_id: a4e2f0add32d0f51
+name: Insight Training
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 'Training: mark xp in Insight more easily.'
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

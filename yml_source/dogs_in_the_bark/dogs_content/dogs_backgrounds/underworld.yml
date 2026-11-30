@@ -1,0 +1,12 @@
+_id: 738e3f1432248909
+name: Underworld
+type: background
+img: icons/svg/book.svg
+system:
+  description: 'Raised by criminals: a smuggler''s lookout, a fighting-pit champion, a thieves'' dog.'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

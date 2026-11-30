@@ -1,0 +1,16 @@
+_id: 1741a3073c99d1d1
+name: Back-alley Mutt
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You are not affected by quality or Tier when you bypass security measures.
+  class: Alley-Sneak
+  class_default: Alley-Sneak
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

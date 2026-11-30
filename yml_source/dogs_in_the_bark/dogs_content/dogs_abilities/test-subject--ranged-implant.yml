@@ -1,0 +1,18 @@
+_id: 7fc472b8d8894a64
+name: Ranged Implant
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can push yourself to activate a ranged weapon integrated into your body. Examples: a pistol mounted to your
+    shoulder, an electroplasmic eye, or bees that shoot out of your mouth when you bark.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

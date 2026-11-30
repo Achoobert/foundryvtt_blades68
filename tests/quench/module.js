@@ -10,6 +10,7 @@ import registerShatteredIslesNames from "./batches/shattered-isles-names.js";
 import registerImageEdit from "./batches/image-edit.js";
 import registerTokenActionHud from "./batches/token-action-hud.js";
 import registerFactionSheet from "./batches/faction-sheet.js";
+import registerDogsInTheBark from "./batches/dogs-in-the-bark.js";
 
 const BATCH_REGISTRARS = [
   registerSystem,
@@ -23,6 +24,7 @@ const BATCH_REGISTRARS = [
   registerImageEdit,
   registerTokenActionHud,
   registerFactionSheet,
+  registerDogsInTheBark,
 ];
 
 Hooks.on("quenchReady", (quench) => {

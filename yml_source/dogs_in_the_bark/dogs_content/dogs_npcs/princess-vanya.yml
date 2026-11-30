@@ -1,0 +1,23 @@
+_id: 7df31f80f2ed71eb
+name: Princess Vanya
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a saluki spy
+  description: ''
+  associated_class: Hunting Dog
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Princess Vanya
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

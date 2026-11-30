@@ -1,0 +1,23 @@
+_id: fa8de993b4ec9de0
+name: Patches
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a dog that knows medicine
+  description: ''
+  associated_class: Dogfighter
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Patches
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

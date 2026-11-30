@@ -1,0 +1,17 @@
+_id: ae1fdefe324d7e47
+name: Prowess Training
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 'Training: mark xp in Prowess more easily.'
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

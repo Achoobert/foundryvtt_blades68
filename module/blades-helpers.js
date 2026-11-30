@@ -86,6 +86,36 @@ export class BladesHelpers {
     }[item_type];
   }
 
+  static getDogsPackName(item_type) {
+    return {
+      class: "dogs_classes",
+      ability: "dogs_abilities",
+      item: "dogs_items",
+      crew_type: "dogs_crew_types",
+      crew_ability: "dogs_crew_abilities",
+      crew_upgrade: "dogs_crew_upgrades",
+      vice: "dogs_vices",
+      heritage: "dogs_heritages",
+      background: "dogs_backgrounds",
+      faction: "dogs_factions",
+      npc: "dogs_npcs",
+    }[item_type];
+  }
+
+  /**
+   * Compendium pack that feeds the catalog for an item type under a given
+   * Blades68Mode. Troubles always come from Blades '68; other types fall back to
+   * the classic Blades in the Dark pack (named after the item type) when the
+   * mode has no pack of its own.
+   */
+  static getModePackName(item_type, mode) {
+    const blades68PackName = this.getBlades68PackName(item_type);
+    if (item_type === "trouble" && blades68PackName) return blades68PackName;
+    if (mode === "blades68" && blades68PackName) return blades68PackName;
+    if (mode === "dogs") return this.getDogsPackName(item_type) ?? item_type;
+    return item_type;
+  }
+
   static async getAllItemsByType(item_type) {
     let list_of_items = [];
     let world_items = [];
@@ -112,10 +142,7 @@ export class BladesHelpers {
       // showing only world items so users can hand-build their own catalog.
       const sourceMode = game.settings.get("blades68", "Blades68Mode");
       if (sourceMode !== "imported") {
-        const blades68PackName = this.getBlades68PackName(item_type);
-        const useBlades68Pack =
-          blades68PackName && (item_type === "trouble" || sourceMode === "blades68");
-        const packName = useBlades68Pack ? blades68PackName : item_type;
+        const packName = this.getModePackName(item_type, sourceMode);
         let packs = game.packs.filter((e) => e.metadata.name === packName);
         let compendium_contents = await Promise.all(packs.map((pack) => pack.getDocuments()));
         for (const compendium_content of compendium_contents) {

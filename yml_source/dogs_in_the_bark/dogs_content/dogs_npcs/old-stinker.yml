@@ -1,0 +1,23 @@
+_id: 768e3cca27eeb9a2
+name: Old Stinker
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a charlatan rat
+  description: ''
+  associated_class: The Pedigree
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Old Stinker
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

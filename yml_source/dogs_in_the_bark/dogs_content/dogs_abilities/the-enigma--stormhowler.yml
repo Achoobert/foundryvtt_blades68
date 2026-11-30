@@ -1,0 +1,18 @@
+_id: cd35b43cbe6eb1bf
+name: Stormhowler
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can push yourself to do one of the following: unleash a stroke of lightning as a weapon—summon a storm in your
+    immediate vicinity (torrential rain, roaring winds, heavy fog, chilling frost/snow, etc.).
+  class: The Enigma
+  class_default: The Enigma
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -14,6 +14,7 @@ import {
 } from "./settings.js";
 import { registerXpTriggerHooks } from "./xp-triggers.js";
 import { registerTokenActionHud } from "./token-action-hud.js";
+import { registerDogsLabelHooks } from "./dogs-labels.js";
 import { preloadHandlebarsTemplates } from "./blades-templates.js";
 import { bladesRoll, simpleRollPopup } from "./blades-roll.js";
 import { BladesHelpers } from "./blades-helpers.js";
@@ -178,6 +179,7 @@ Hooks.once("init", async function () {
 
   // Register System Settings
   registerSystemSettings();
+  registerDogsLabelHooks();
   applySheetBackgroundColor();
 
   // Optional: Token Action HUD Core integration (no-op without the module)

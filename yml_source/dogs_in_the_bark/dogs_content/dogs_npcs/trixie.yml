@@ -1,0 +1,23 @@
+_id: 34c7783c64abc72f
+name: Trixie
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a bounty-hunter mutt
+  description: ''
+  associated_class: Dogfighter
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Trixie
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

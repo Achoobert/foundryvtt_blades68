@@ -1,0 +1,65 @@
+_id: 60a86311cd906d18
+name: Test-Subject
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Fusion of Science and Flesh</p><p><strong>Intelligent Friends</strong></p><ul><li>Aja, a library's
+    dalmatian</li><li>Wren, a dog that speaks human</li><li>Catchweight, a scrapyard pitbull</li><li>Little Lucy, a pug
+    explosives expert</li><li>Talitha, a human sparkwright</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Rat poison</li><li>Slumber powder</li><li>Dexterous paws</li><li>A human tool</li></ul>
+  experience_clues: You addressed a challenge with violence or coercion.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 0
+    survey:
+      - 0
+    tinker:
+      - 2
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 0
+    wreck:
+      - 1
+    attune:
+      - 0
+    command:
+      - 0
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: Lab-raised
+effects:
+  - _id: a3b610ac7c1e3307
+    name: Test-Subject
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Intelligent Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

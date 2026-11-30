@@ -1,0 +1,65 @@
+_id: 6b49970a8e4e3285
+name: The Enigma
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>An Unsettling Dog with Occult Power</p><p><strong>Strange Friends</strong></p><ul><li>Handsome Jack, a ghost
+    dog</li><li>Mr Scurlock, a strange greyhound</li><li>King Buck, a sewer crocodile</li><li>Ishmael, an
+    ape</li><li>Terminus, a Deathseeker Crow</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Spiritbane charm</li><li>Sixth sense</li><li>Strange eyes</li><li>A rune-inscribed fang</li></ul>
+  experience_clues: You addressed a challenge with knowledge or arcane power.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 1
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 2
+    command:
+      - 0
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: Compel
+effects:
+  - _id: 1adb7657a7f01684
+    name: The Enigma
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Strange Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

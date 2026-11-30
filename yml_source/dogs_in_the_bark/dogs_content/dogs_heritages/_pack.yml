@@ -1,0 +1,5 @@
+# Compendium manifest — compiled by scripts/build-yml-packs.mjs
+name: "dogs_heritages"
+label: "Dogs in the Bark Breeds"
+type: "Item"
+path: "./packs/dogs_heritages.db"

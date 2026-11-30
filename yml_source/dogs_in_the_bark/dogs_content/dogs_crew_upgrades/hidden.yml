@@ -1,0 +1,17 @@
+_id: a994a6d12f7805e9
+name: Hidden
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 'Den upgrade: your den is hidden.'
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

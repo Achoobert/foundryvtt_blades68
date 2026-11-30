@@ -1,0 +1,16 @@
+_id: fe360ba2e6265357
+name: A human tool
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Asset: check it to activate it for the score, shining a spotlight on it in the fiction and giving increased effect
+    as appropriate.
+  class: Test-Subject
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

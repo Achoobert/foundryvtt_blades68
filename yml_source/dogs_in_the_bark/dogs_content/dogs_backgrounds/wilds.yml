@@ -1,0 +1,12 @@
+_id: f46e396bdd953928
+name: Wilds
+type: background
+img: icons/svg/book.svg
+system:
+  description: 'From beyond the lightning barriers: a deathlands survivor, a feral pack, a hunting hound gone wild.'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,12 @@
+_id: be9d8cab173263e1
+name: Military
+type: background
+img: icons/svg/book.svg
+system:
+  description: 'Trained for war: a messenger, a sentry, a trench ratter, a soldier''s mascot.'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

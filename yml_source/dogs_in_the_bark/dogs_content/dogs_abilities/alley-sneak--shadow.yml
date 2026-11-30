@@ -1,0 +1,18 @@
+_id: 4e79e723e975945e
+name: Shadow
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special protection to resist a consequence from detection or security measures, or to push
+    yourself for a feat of athletics or stealth.
+  class: Alley-Sneak
+  class_default: Alley-Sneak
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

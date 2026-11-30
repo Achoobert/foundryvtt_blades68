@@ -1,0 +1,23 @@
+_id: ad31817b20dbc580
+name: Lady
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: an angry pitbull
+  description: ''
+  associated_class: Dogfighter
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Lady
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

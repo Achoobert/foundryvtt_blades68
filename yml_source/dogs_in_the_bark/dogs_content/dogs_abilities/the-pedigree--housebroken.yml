@@ -1,0 +1,16 @@
+_id: d768c8d97133a7f4
+name: Housebroken
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You know how to get humans to do what you want. You gain potency when communicating with humans.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

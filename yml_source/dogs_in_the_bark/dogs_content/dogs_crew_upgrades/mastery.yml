@@ -1,0 +1,17 @@
+_id: 6015012f411b6644
+name: Mastery
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: PCs may advance action ratings to 4.
+  class: Pack of Strays
+  price: '4'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

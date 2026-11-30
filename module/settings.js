@@ -11,6 +11,7 @@ export const registerSystemSettings = function () {
     choices: {
       bitd: game.i18n.localize("BITD.Settings.Blades68.BladesInTheDark"),
       blades68: game.i18n.localize("BITD.Settings.Blades68.Blades68"),
+      dogs: game.i18n.localize("BITD.Settings.Blades68.DogsInTheBark"),
       imported: game.i18n.localize("BITD.Settings.Blades68.ImportedOnly"),
     },
     default: "blades68",

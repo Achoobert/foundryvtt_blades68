@@ -1,0 +1,14 @@
+_id: 8b952d862734e37f
+name: Fighting
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Pit Bull</li><li>Bull Terrier</li><li>Shar
+    Pei</li><li>Mastiff</li><li>Bordeauxdog</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

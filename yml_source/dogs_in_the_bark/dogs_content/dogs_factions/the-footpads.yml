@@ -1,0 +1,42 @@
+_id: 785ad49b25f488f1
+name: The Footpads
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Dogs
+  tier: '1'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 0
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    A small, elite pack of thieves who are known for stealing human wealth. Their den is rumoured to be full of jewels,
+    coins and gold.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

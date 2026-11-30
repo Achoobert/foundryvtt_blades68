@@ -1,0 +1,23 @@
+_id: 279de26e68bbdc08
+name: Duke
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: an ex-dogfighter mutt
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Duke
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

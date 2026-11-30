@@ -1,0 +1,14 @@
+_id: a4051dbc1c86e569
+name: A close call
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: 'Lucky find: you narrowly escape harm. Works like armor: check it to resist or reduce a consequence.'
+  class: ''
+  load: '2'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

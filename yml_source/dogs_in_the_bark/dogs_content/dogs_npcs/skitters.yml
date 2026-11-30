@@ -1,0 +1,23 @@
+_id: 0f2292fe05af897f
+name: Skitters
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a rat merchant
+  description: ''
+  associated_class: Alley-Sneak
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Skitters
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

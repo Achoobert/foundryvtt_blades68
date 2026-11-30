@@ -1,0 +1,23 @@
+_id: e45e3dcbfcd1e2d4
+name: Iro A534
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a Bluecoat alsatian
+  description: ''
+  associated_class: K9 Soldier
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Iro A534
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

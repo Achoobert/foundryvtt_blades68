@@ -1,0 +1,18 @@
+_id: 4ba5b8ea3c88d1f9
+name: Shake
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you agree to shake on a deal, you and your partner—dog or otherwise—both understand the oath. If either breaks
+    the contract, they take level 3 harm, "Cursed".
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

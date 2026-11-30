@@ -1,0 +1,16 @@
+_id: be7951d0792b53a2
+name: Top Dogs
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: Each PC may add +1 action rating to Scrap, Hunt, or Command (up to a max rating of 3).
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

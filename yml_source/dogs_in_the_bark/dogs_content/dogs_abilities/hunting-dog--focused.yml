@@ -1,0 +1,18 @@
+_id: b37ef1306bbd090e
+name: Focused
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special armor to resist a consequence of surprise or mental harm (fear, confusion, losing track
+    of someone) or to push yourself for an ambush or tracking.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

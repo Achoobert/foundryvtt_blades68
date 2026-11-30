@@ -1,0 +1,23 @@
+_id: 340be13c73e518f7
+name: Mr Winkle
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a house cat
+  description: ''
+  associated_class: The Pedigree
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Mr Winkle
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,23 @@
+_id: 664c6619c2b4aa97
+name: Rose
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a man-killing chihuahua
+  description: ''
+  associated_class: Dogfighter
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Rose
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

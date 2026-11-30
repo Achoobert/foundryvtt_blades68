@@ -1,0 +1,16 @@
+_id: 39f0482f8cbe4736
+name: Hackles Up
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: When you unleash physical violence, it's especially frightening. When you Command a frightened target, take +1d.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}
