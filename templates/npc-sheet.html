@@ -11,15 +11,13 @@
       />
       <section class="npc-header-lines grow-one">
         <div>
-          <label class="text-line" for="character-{{_id}}-name"
-            >{{localize 'BITD.Name'}}:</label
-          >
           <input
             type="text"
             id="character-{{_id}}-name"
             name="name"
             value="{{name}}"
             placeholder="{{localize 'BITD.Name'}}"
+            aria-label="{{localize 'BITD.Name'}}"
           />
         </div>
         <div>

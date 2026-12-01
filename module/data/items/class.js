@@ -39,14 +39,21 @@ export class ClassItemData extends BladesItemData {
       ...BladesItemData.defaultFields(),
       ...BladesItemData.logicFields(),
       ...BladesItemData.activatedEffectFields(),
-      experience_clues: new fields.HTMLField({ required: false, blank: true, initial: "" }),
+      experience_clues: new fields.HTMLField({
+        required: false,
+        blank: true,
+        initial: "",
+      }),
       base_skills: new fields.SchemaField(
         Object.fromEntries(
           ATTRIBUTES.map((attr) => [
             attr,
-            new fields.ArrayField(new fields.NumberField({ required: false, initial: 0 }), {
-              initial: [0],
-            }),
+            new fields.ArrayField(
+              new fields.NumberField({ required: false, initial: 0 }),
+              {
+                initial: [0],
+              },
+            ),
           ]),
         ),
       ),
@@ -55,7 +62,12 @@ export class ClassItemData extends BladesItemData {
         blank: true,
         initial: "Special",
       }),
-      starting_ability: new fields.StringField({ required: false, blank: true, initial: "" }),
+      // default starting ability for playbook, can be removed by users.
+      starting_ability: new fields.StringField({
+        required: false,
+        blank: true,
+        initial: "",
+      }),
     };
   }
 }

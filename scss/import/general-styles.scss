@@ -29,7 +29,8 @@ textarea {
 }
 
 label.text-line + input,
-label.text-line + textarea {
+label.text-line + textarea,
+.npc-header-lines input[name="name"] {
   display: block;
   width: 100%;
   box-sizing: border-box;

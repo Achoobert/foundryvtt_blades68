@@ -133,7 +133,8 @@
   font-weight: bold;
 }
 .blades68 label.text-line + input,
-.blades68 label.text-line + textarea {
+.blades68 label.text-line + textarea,
+.blades68 .npc-header-lines input[name=name] {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -732,6 +733,12 @@
 }
 .blades68 .clock-config .clock-config-group select {
   width: 100px;
+}
+.blades68.crew.sheet {
+  /*
+   * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
+   * from --pip-color: filled up to the checked value, empty after it.
+   */
 }
 .blades68.crew.sheet .coins {
   display: flex;
@@ -2250,6 +2257,12 @@
 .blades68.actor.pc * .lair,
 .blades68.actor.pc * .alias {
   margin-bottom: 10px;
+}
+.blades68.actor.pc * {
+  /*
+   * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
+   * from --pip-color: filled up to the checked value, empty after it.
+   */
 }
 .blades68.actor.pc * .coins {
   display: flex;
@@ -4057,6 +4070,121 @@ dialog.blades68-dialog .form-footer {
   transition: outline-color 0.15s ease;
 }
 
+@property --b68-shift {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+@property --b68-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes b68-rainbow-sweep {
+  to {
+    --b68-shift: 600px;
+  }
+}
+@keyframes b68-beam-spin {
+  to {
+    --b68-beam-angle: 360deg;
+  }
+}
+.bitd-b68-mode .bitd-roll-cell {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+  border-color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+.bitd-b68-mode .bitd-roll-cell.is-default {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+  box-shadow: 0 0 0 2px #eeefff;
+}
+.bitd-b68-mode .bitd-roll-cell:hover {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+  filter: brightness(1.2) saturate(1.3);
+}
+.bitd-b68-mode .bitd-dice-count {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #191813;
+}
+.bitd-b68-mode .bitd-dice-count.is-zero {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+}
+.bitd-b68-mode .bitd-dice-count.is-selected {
+  background: #191813;
+  color: #eeefff;
+  border-color: #191813;
+  box-shadow: 0 0 0 2px #eeefff;
+  animation: none;
+}
+.bitd-b68-mode .bitd-pos-fx-table th,
+.bitd-b68-mode .bitd-pos-fx-fieldset > p,
+.bitd-b68-mode fieldset > legend {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55);
+  background-size: 600px 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bitd-b68-mode fieldset {
+  position: relative;
+}
+.bitd-b68-mode fieldset::after {
+  content: "";
+  position: absolute;
+  inset: var(--b68-beam-top, -2px) var(--b68-beam-side, -2px) var(--b68-beam-side, -2px);
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--b68-beam-angle), transparent 0deg, transparent 250deg, #00c7be 300deg, #af52de 330deg, #ff2d55 360deg);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  clip-path: polygon(0 0, var(--b68-gap-x, 0px) 0, var(--b68-gap-x, 0px) 6px, calc(var(--b68-gap-x, 0px) + var(--b68-gap-w, 0px)) 6px, calc(var(--b68-gap-x, 0px) + var(--b68-gap-w, 0px)) 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.bitd-b68-mode fieldset:hover::after {
+  opacity: 1;
+  animation: b68-beam-spin 2.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bitd-b68-mode .bitd-roll-cell,
+  .bitd-b68-mode .bitd-dice-count,
+  .bitd-b68-mode .bitd-pos-fx-table th,
+  .bitd-b68-mode .bitd-pos-fx-fieldset > p,
+  .bitd-b68-mode fieldset > legend {
+    animation-duration: 20s;
+  }
+  .bitd-b68-mode fieldset:hover::after {
+    animation-duration: 8s;
+  }
+}
 #pause {
   --b68-vhs-width: 100%;
   --b68-scanline-color: rgba(0, 0, 0, 0.3);

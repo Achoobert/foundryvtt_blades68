@@ -8,8 +8,7 @@
 
     <div class="grow-two">
       <div id="character-{{_id}}-name-box">
-        <label for="character-{{_id}}-name"><b>{{localize "BITD.Name"}}</b></label>
-        <input type="text" id="character-{{_id}}-name" class="name" name="name" value="{{name}}">
+        <input type="text" id="character-{{_id}}-name" class="name" name="name" value="{{name}}" placeholder="{{localize 'BITD.Name'}}" aria-label="{{localize 'BITD.Name'}}">
       </div>
 
       <div id="character-{{_id}}-pronouns-line" class="pronouns-line">
@@ -44,8 +43,7 @@
 
     <div class="grow-two">
       <div id="character-{{_id}}-alias-box">
-        <label for="character-{{_id}}-alias"><b>{{localize "BITD.Alias"}}</b></label>
-        <input type="text" id="character-{{_id}}-alias" class="alias" name="system.alias" value="{{system.alias}}">
+        <input type="text" id="character-{{_id}}-alias" class="alias" name="system.alias" value="{{system.alias}}" placeholder="{{localize 'BITD.Alias'}}" aria-label="{{localize 'BITD.Alias'}}">
       </div>
 
       {{!-- Coins: inlined from templates/parts/coins.html (shared partial, not editable here)

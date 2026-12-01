@@ -73,8 +73,7 @@
 
     <div id="crew-{{_id}}-name-alias" class="crew-name-alias grow-two flex-column">
       <div id="crew-{{_id}}-name-box" class="crew-name">
-        <label for="crew-{{_id}}-name"><b>{{localize "BITD.Name"}}</b></label>
-        <input type="text" id="crew-{{_id}}-name" name="name" value="{{name}}" placeholder={{localize "BITD.CrewName"}}>
+        <input type="text" id="crew-{{_id}}-name" name="name" value="{{name}}" placeholder="{{localize 'BITD.CrewName'}}" aria-label="{{localize 'BITD.CrewName'}}">
       </div>
       <div class="flex-vertical" style="justify-content: start">
         <div class="item-crew-rep flex-horizontal">
@@ -123,8 +122,7 @@
 
     <div class="grow-two flex-vertical">
       <div id="crew-{{_id}}-lair-box" class="lair">
-        <label for="crew-{{_id}}-lair"><b>{{localize "BITD.Lair"}}</b></label>
-        <input type="text" id="crew-{{_id}}-lair" name="system.lair" value="{{system.lair}}" placeholder="{{localize "BITD.Lair"}} {{localize "BITD.Description"}}">
+        <input type="text" id="crew-{{_id}}-lair" name="system.lair" value="{{system.lair}}" placeholder="{{localize 'BITD.Lair'}} {{localize 'BITD.Description'}}" aria-label="{{localize 'BITD.Lair'}}">
       </div>
 
       <div class="flex-column">

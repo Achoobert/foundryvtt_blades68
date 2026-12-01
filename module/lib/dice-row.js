@@ -1,3 +1,5 @@
+import { applyB68DialogFx } from "./b68-dialog-fx.js";
+
 /**
  * Shared "Number of Dice" picker: a row of buttons showing the absolute dice
  * pool instead of a modifier dropdown. The starting value is underlined so it
@@ -42,6 +44,9 @@ export function buildDiceRowHtml({ base = 0, name = "qty", max } = {}) {
  * No-ops if the form has no dice row.
  */
 export function wireDiceRow(form, onChange) {
+  // Every roll dialog has a dice row, so this is where Blades '68 mode hooks in.
+  applyB68DialogFx(form);
+
   const row = form?.querySelector?.(".bitd-dice-row");
   if (!row) return { setPool: () => {}, adjustPool: () => {} };
 

@@ -243,3 +243,161 @@ dialog.blades68-dialog {
     transition: outline-color 0.15s ease;
   }
 }
+
+// Blades '68 mode: rainbow dice, rainbow labels, and a rotating conic
+// "border beam" on whichever fieldset the cursor is over. The class and the
+// measured CSS vars come from module/lib/b68-dialog-fx.js.
+//
+// The rainbow is one long strip laid across the whole dialog: each element
+// gets --b68-x (its left edge within the form) and shows its own slice of the
+// strip, so neighbors line up and the colors sweep across all of them together.
+@property --b68-shift {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+
+@property --b68-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+$b68-rainbow: #ff2d55, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55;
+$b68-strip: 600px;
+
+@keyframes b68-rainbow-sweep {
+  to {
+    --b68-shift: #{$b68-strip};
+  }
+}
+
+@keyframes b68-beam-spin {
+  to {
+    --b68-beam-angle: 360deg;
+  }
+}
+
+@mixin b68-sweep {
+  background: linear-gradient(90deg, $b68-rainbow);
+  background-size: $b68-strip 100%;
+  background-repeat: repeat-x;
+  background-position: calc(var(--b68-shift) - var(--b68-x, 0px)) 0;
+  animation: b68-rainbow-sweep 6s linear infinite;
+}
+
+.bitd-b68-mode {
+  .bitd-roll-cell {
+    @include b68-sweep;
+    border-color: rgba(255, 255, 255, 0.6);
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+
+    &.is-default {
+      @include b68-sweep;
+      box-shadow: 0 0 0 2px $almost_white;
+    }
+
+    &:hover {
+      @include b68-sweep;
+      filter: brightness(1.2) saturate(1.3);
+    }
+  }
+
+  // "Number of Dice" row: rainbow tiles with dark numbers; the picked one
+  // goes black with a white ring so it still reads as selected.
+  .bitd-dice-count {
+    @include b68-sweep;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: $almost_black;
+
+    &.is-zero {
+      @include b68-sweep;
+    }
+
+    &.is-selected {
+      background: $almost_black;
+      color: $almost_white;
+      border-color: $almost_black;
+      box-shadow: 0 0 0 2px $almost_white;
+      animation: none;
+    }
+  }
+
+  // Rainbow text for the table labels, the "Position / Effect" caption and
+  // fieldset legends.
+  .bitd-pos-fx-table th,
+  .bitd-pos-fx-fieldset > p,
+  fieldset > legend {
+    @include b68-sweep;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  fieldset {
+    position: relative;
+
+    // The ring starts at --b68-beam-top (the middle of the legend, where the
+    // fieldset border is actually drawn) and clip-path cuts a notch out of the
+    // top edge where the legend sits, so the beam passes behind the title.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: var(--b68-beam-top, -2px) var(--b68-beam-side, -2px) var(--b68-beam-side, -2px);
+      padding: 2px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--b68-beam-angle),
+        transparent 0deg,
+        transparent 250deg,
+        #00c7be 300deg,
+        #af52de 330deg,
+        #ff2d55 360deg
+      );
+      // Show only the padding ring, so the beam rides the border.
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      clip-path: polygon(
+        0 0,
+        var(--b68-gap-x, 0px) 0,
+        var(--b68-gap-x, 0px) 6px,
+        calc(var(--b68-gap-x, 0px) + var(--b68-gap-w, 0px)) 6px,
+        calc(var(--b68-gap-x, 0px) + var(--b68-gap-w, 0px)) 0,
+        100% 0,
+        100% 100%,
+        0 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      animation: b68-beam-spin 2.5s linear infinite;
+    }
+  }
+}
+
+// Reduced motion (OS setting) slows the color drift and the beam rather than
+// freezing them, same call as the pause overlay: frozen looked broken.
+@media (prefers-reduced-motion: reduce) {
+  .bitd-b68-mode {
+    .bitd-roll-cell,
+    .bitd-dice-count,
+    .bitd-pos-fx-table th,
+    .bitd-pos-fx-fieldset > p,
+    fieldset > legend {
+      animation-duration: 20s;
+    }
+
+    fieldset:hover::after {
+      animation-duration: 8s;
+    }
+  }
+}
