@@ -54,7 +54,7 @@ system:
     name: BITD.Hold
   status:
     value:
-      - 0
+      - 4
     max: 7
     max_default: 7
     name_default: BITD.Status

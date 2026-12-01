@@ -10,7 +10,7 @@
     "tests:ci": "cypress run --headless --browser chrome"
   },
   "devDependencies": {
-    "cypress": "^15.17.0",
+    "cypress": "^15.21.2",
     "cypress-if": "^1.13.2"
   }
 }
