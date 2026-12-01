@@ -1,0 +1,17 @@
+_id: 6cf4895aeab6556f
+name: Pact Binder
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can make any willing person into your pact-bound acolyte. This person becomes a second set of eyes and ears that you can see through at will. Once per score, they can channel your Demon Archetype power as if you were there, but you still pay the cost. Should your acolyte take lethal Harm, you take level 2 harm "Fragmented."
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

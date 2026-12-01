@@ -1,0 +1,43 @@
+_id: 648f9477f074d4f9
+name: Street Urchins
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Humans
+  tier: '1'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 1
+    max: 1
+    max_default: 1
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    The most common human contact that stray dogs have is with the many street urchins of Doskvol, since they often have
+    to share shelter. Sometimes this relationship can be mutually beneficial, but equally it can turn violent as they
+    compete for resources.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

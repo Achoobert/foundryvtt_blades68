@@ -1,0 +1,42 @@
+_id: 137f30c5e8c47bfc
+name: Deathseeker Crows
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Birds
+  tier: '4'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    The arcane birds who fly from Bellweather Crematorium to guide the Spirit Wardens to the recently deceased. These
+    creatures are strange and alien, and woe betide anyone who would mess with them.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

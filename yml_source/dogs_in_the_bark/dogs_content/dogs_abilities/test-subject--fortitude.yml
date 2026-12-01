@@ -1,0 +1,18 @@
+_id: 03f4e0adc96fa0c5
+name: Fortitude
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special armor to resist a consequence of fatigue, weakness, or chemical effects, or to push
+    yourself when working with technical skill or handling alchemicals.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

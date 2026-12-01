@@ -1,0 +1,18 @@
+_id: b0e2c733f566ad8f
+name: Gun Dog
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You get +1d to any action dealing with guns - for example: trying to dodge gunfire, dealing with someone holding a
+    gun, or even trying to fire a gun yourself somehow.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

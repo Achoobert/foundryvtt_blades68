@@ -1,0 +1,16 @@
+_id: 9f2e3541cb2d1962
+name: Eagle eyes
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Asset: check it to activate it for the score, shining a spotlight on it in the fiction and giving increased effect
+    as appropriate.
+  class: K9 Soldier
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

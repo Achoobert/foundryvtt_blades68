@@ -1,0 +1,38 @@
+_id: d6d14dd9454d11cd
+name: Hang In There, Baby
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: Each PC gets +1 problem box.
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects:
+  - _id: cbf15a3c73569596
+    name: +1 Problem Box
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.scoundrel.add_trauma
+          type: add
+          value: '1'
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

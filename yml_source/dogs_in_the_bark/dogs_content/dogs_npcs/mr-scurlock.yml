@@ -1,0 +1,23 @@
+_id: bef00db7619a559f
+name: Mr Scurlock
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a strange greyhound
+  description: ''
+  associated_class: The Enigma
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Mr Scurlock
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

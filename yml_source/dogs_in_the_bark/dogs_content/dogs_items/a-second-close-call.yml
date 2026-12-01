@@ -1,0 +1,16 @@
+_id: e3763dd930c23b07
+name: A second close call
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Lucky find: you narrowly escape harm a second time. Works like heavy armor: check it to resist or reduce a
+    consequence.
+  class: ''
+  load: '3'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

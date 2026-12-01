@@ -1,0 +1,12 @@
+_id: 4d9bcab4678c70f6
+name: Mongrel
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: <p><strong>Examples:</strong></p><ul><li>Mutt</li><li>Cur</li><li>Mixed-Breed</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

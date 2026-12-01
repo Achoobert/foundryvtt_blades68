@@ -1,0 +1,18 @@
+_id: be3a556a3a861f57
+name: Scout
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you gather info to locate a target, you get +1 effect. When you hide in a prepared position, you get +1d to
+    rolls to avoid detection.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

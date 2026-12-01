@@ -1,0 +1,18 @@
+_id: a91d346bdaf4f77b
+name: Warded
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special armor to resist a supernatural consequence, or to push yourself when you deal with
+    arcane forces.
+  class: The Enigma
+  class_default: The Enigma
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

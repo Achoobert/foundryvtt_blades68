@@ -1,0 +1,18 @@
+_id: 3112e9eb963ac2b5
+name: Vet
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can Utilize appropriate human tools to treat dog wounds or stabilize the dying. You may study a sickness or
+    corpse. Everyone in your pack gets +1d to their healing treatment rolls.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

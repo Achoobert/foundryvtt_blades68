@@ -1,0 +1,18 @@
+_id: c39d91752dd287aa
+name: Heart of the Pack
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special protection to protect a teammate, or to push yourself when you gather information or
+    work on a long-term project.
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

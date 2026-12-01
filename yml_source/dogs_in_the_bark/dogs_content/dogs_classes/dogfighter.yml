@@ -1,0 +1,65 @@
+_id: 634b433fbee0fa73
+name: Dogfighter
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Hard-Knock Pit-Fight Survivor</p><p><strong>Dangerous Friends</strong></p><ul><li>Hercules, a dogfighting
+    mastiff</li><li>Lady, an angry pitbull</li><li>Rose, a man-killing chihuahua</li><li>Trixie, a bounty-hunter
+    mutt</li><li>Patches, a dog that knows medicine</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Razor-sharp fangs</li><li>Vice-like jaw</li><li>Thick hide</li><li>Rage essence vial</li></ul>
+  experience_clues: You addressed a challenge with technical skill or mayhem.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 0
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 2
+    wreck:
+      - 0
+    attune:
+      - 0
+    command:
+      - 1
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: All Muscle
+effects:
+  - _id: cd75b7e3d63fe00a
+    name: Dogfighter
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Dangerous Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

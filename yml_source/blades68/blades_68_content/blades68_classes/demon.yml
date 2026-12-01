@@ -1,0 +1,41 @@
+_id: 3d0f93f5c113944a
+name: Demon
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: A Class VI Metadimensional Entity Who Plays Well With (Some) Others
+  experience_clues: |-
+    You addressed a challenge with alien logic or metadimensional power.
+    You struggled with issues stemming from a deadlock.
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 0
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 1
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 2
+    command:
+      - 0
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: Meddlesome
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

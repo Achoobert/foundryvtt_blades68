@@ -1,0 +1,23 @@
+_id: 06995d49636a1643
+name: Scratch
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a mutt that can sew wounds
+  description: ''
+  associated_class: Hunting Dog
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Scratch
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,5 +1,6 @@
 import { renderHandlebarsTemplate as renderTemplate } from "./compat.js";
 import { openFormDialog } from "./lib/dialog-compat.js";
+import { buildDiceRowHtml, wireDiceRow } from "./lib/dice-row.js";
 
 /**
  * Roll Dice.
@@ -8,24 +9,48 @@ import { openFormDialog } from "./lib/dialog-compat.js";
  * @param {string} position
  * @param {string} effect
  */
-export async function bladesRoll(dice_amount, attribute_name = "", position = "risky", effect = "standard", note = "", current_stress, current_crew_tier, actor) {
-
+export async function bladesRoll(
+  dice_amount,
+  attribute_name = "",
+  position = "risky",
+  effect = "standard",
+  note = "",
+  current_stress,
+  current_crew_tier,
+  actor,
+) {
   // ChatMessage.getSpeaker(controlledToken)
   let zeromode = false;
 
-  if ( dice_amount < 0 ) { dice_amount = 0; }
-  if ( dice_amount === 0 ) { zeromode = true; dice_amount = 2; }
+  if (dice_amount < 0) {
+    dice_amount = 0;
+  }
+  if (dice_amount === 0) {
+    zeromode = true;
+    dice_amount = 2;
+  }
 
   //if using Threat Rolls, increase dice pool by number of extra threats after establishing zeromode
-	//Threat Roll comes in as 'effect' and number of Extra dice from threats is coming in as 'current_stress'
-	if (effect === 'BITD.ThreatRoll') {dice_amount = Number(dice_amount)+Number(current_stress);}
+  //Threat Roll comes in as 'effect' and number of Extra dice from threats is coming in as 'current_stress'
+  if (effect === "BITD.ThreatRoll") {
+    dice_amount = Number(dice_amount) + Number(current_stress);
+  }
 
-	let r = new Roll( `${dice_amount}d6`, {} );
+  let r = new Roll(`${dice_amount}d6`, {});
 
-	// show 3d Dice so Nice if enabled
-	await r.evaluate();
-	await showChatRollMessage(r, zeromode, attribute_name, position, effect, note, current_stress, current_crew_tier, actor);
-
+  // show 3d Dice so Nice if enabled
+  await r.evaluate();
+  await showChatRollMessage(
+    r,
+    zeromode,
+    attribute_name,
+    position,
+    effect,
+    note,
+    current_stress,
+    current_crew_tier,
+    actor,
+  );
 }
 
 /**
@@ -37,164 +62,296 @@ export async function bladesRoll(dice_amount, attribute_name = "", position = "r
  * @param {string} position
  * @param {string} effect
  */
-async function showChatRollMessage(r, zeromode, attribute_name = "", position = "", effect = "", note = "", current_stress, current_crew_tier, actor) {
-  let speaker = ChatMessage.getSpeaker();
-  let rolls = (r.terms)[0].results;
+async function showChatRollMessage(
+  r,
+  zeromode,
+  attribute_name = "",
+  position = "",
+  effect = "",
+  note = "",
+  current_stress,
+  current_crew_tier,
+  actor,
+) {
+  let speaker = actor ? ChatMessage.implementation.getSpeaker({ actor }) : ChatMessage.getSpeaker();
+  let rolls = r.terms[0].results;
   let attribute_label = BladesHelpers.getRollLabel(attribute_name);
 
   // Retrieve Roll status.
   let roll_status = getBladesRollStatus(rolls, zeromode);
   let edge = false;
-  if (roll_status == 'critical-success') {edge = true;}
+  if (roll_status == "critical-success") {
+    edge = true;
+  }
 
   let result;
-  
+
   // Check and log if Dice Configuration is Manual
   let method = {};
-  method.type = (r.terms)[0].method;
-  if( method.type ) {
+  method.type = r.terms[0].method;
+  if (method.type) {
     method.icon = CONFIG.Dice.fulfillment.methods[method.type].icon;
     method.label = CONFIG.Dice.fulfillment.methods[method.type].label;
   }
 
   // if the roll is a Threat Roll
-  if (effect === 'BITD.ThreatRoll') {
-	let firstLoop = true; //codes for the header of the chat message
-	let r_rolls = [];
-	
-	// handle 0d
-	if (zeromode) {
-		// get the first two die results from the array for the 0d roll
-		let z_rolls = rolls.slice(0,2);
-		
-		// remove the use dice from the array
-		r_rolls = rolls.slice(2,rolls.length);
-		
-		//process the die results
-		roll_status = getBladesRollStatus(z_rolls, zeromode);
-		if (position === "desperate") {if (roll_status === "partial-success") {roll_status = "failure";} }
-		result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {rolls: z_rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, position: position, effect: effect, note: note, header: true, body: true, footer: false});
-		firstLoop = false;
-		
-		// decrement for one result output to the chat message
-		current_stress--;
-	} //end if zeromode
-	
-	// sort the roll results and remap them to have a sorted rolls array
-	let s_rolls = [];
-	if (zeromode) {s_rolls = r_rolls;} 
-		else {s_rolls = rolls.slice(0,rolls.length);}
-    let sorted_rolls = s_rolls.map(i => i.result).sort();
-	for (let k =0; k < s_rolls.length; k++) {
-		s_rolls[k].result = sorted_rolls[k];
-	}
+  if (effect === "BITD.ThreatRoll") {
+    let firstLoop = true; //codes for the header of the chat message
+    let r_rolls = [];
 
-	let use_die=[];
+    // handle 0d
+    if (zeromode) {
+      // get the first two die results from the array for the 0d roll
+      let z_rolls = rolls.slice(0, 2);
 
-	//loop through the html template for each of the extra threats
-	for (let j = current_stress; j >= 0; j--) {
-		//pull the highest result to feed into the html
-		use_die[0] = s_rolls[s_rolls.length-1];
+      // remove the use dice from the array
+      r_rolls = rolls.slice(2, rolls.length);
 
-		//shorten the array for each die used
-		s_rolls.length = s_rolls.length-1;
+      //process the die results
+      roll_status = getBladesRollStatus(z_rolls, zeromode);
+      if (position === "desperate") {
+        if (roll_status === "partial-success") {
+          roll_status = "failure";
+        }
+      }
+      result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+        rolls: z_rolls,
+        zeromode: zeromode,
+        method: method,
+        roll_status: roll_status,
+        attribute_label: attribute_label,
+        position: position,
+        effect: effect,
+        note: note,
+        header: true,
+        body: true,
+        footer: false,
+      });
+      firstLoop = false;
 
-		//get the roll status for each used die
-		let roll_status = getBladesRollStatus(use_die, false);
-		if (position === "desperate") {if (roll_status === "partial-success") {roll_status = "failure";} }
+      // decrement for one result output to the chat message
+      current_stress--;
+    } //end if zeromode
 
-		//render the html
-		if (firstLoop) {
-			result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {rolls: use_die, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, position: position, effect: effect, note: note, header: true, body: true, footer: false});
-		firstLoop = false;
-		} else {
-			result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {rolls: use_die, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, position: position, effect: effect, note: note, header: false, body: true, footer: false});
-		}
+    // sort the roll results and remap them to have a sorted rolls array
+    let s_rolls = [];
+    if (zeromode) {
+      s_rolls = r_rolls;
+    } else {
+      s_rolls = rolls.slice(0, rolls.length);
+    }
+    let sorted_rolls = s_rolls.map((i) => i.result).sort();
+    for (let k = 0; k < s_rolls.length; k++) {
+      s_rolls[k].result = sorted_rolls[k];
+    }
 
-	} //end for loop
+    let use_die = [];
 
-	// render html for the note and the remaining die results
-	result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {rolls: s_rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, position: position, effect: effect, note: note, header: false, body: false, footer: true, edge: edge});		
-  
-  }
-  
-  else if (BladesHelpers.isAttributeAction(attribute_name)) {
-    let position_localize = '';
+    //loop through the html template for each of the extra threats
+    for (let j = current_stress; j >= 0; j--) {
+      //pull the highest result to feed into the html
+      use_die[0] = s_rolls[s_rolls.length - 1];
+
+      //shorten the array for each die used
+      s_rolls.length = s_rolls.length - 1;
+
+      //get the roll status for each used die
+      let roll_status = getBladesRollStatus(use_die, false);
+      if (position === "desperate") {
+        if (roll_status === "partial-success") {
+          roll_status = "failure";
+        }
+      }
+
+      //render the html
+      if (firstLoop) {
+        result = await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+          rolls: use_die,
+          zeromode: zeromode,
+          method: method,
+          roll_status: roll_status,
+          attribute_label: attribute_label,
+          position: position,
+          effect: effect,
+          note: note,
+          header: true,
+          body: true,
+          footer: false,
+        });
+        firstLoop = false;
+      } else {
+        result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+          rolls: use_die,
+          zeromode: zeromode,
+          method: method,
+          roll_status: roll_status,
+          attribute_label: attribute_label,
+          position: position,
+          effect: effect,
+          note: note,
+          header: false,
+          body: true,
+          footer: false,
+        });
+      }
+    } //end for loop
+
+    // render html for the note and the remaining die results
+    result += await renderTemplate("systems/blades68/templates/chat/threat-roll.html", {
+      rolls: s_rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      position: position,
+      effect: effect,
+      note: note,
+      header: false,
+      body: false,
+      footer: true,
+      edge: edge,
+    });
+  } else if (BladesHelpers.isAttributeAction(attribute_name)) {
+    let position_localize = "";
     switch (position) {
-      case 'controlled':
-        position_localize = 'BITD.PositionControlled'
+      case "controlled":
+        position_localize = "BITD.PositionControlled";
         break;
-      case 'desperate':
-        position_localize = 'BITD.PositionDesperate'
+      case "desperate":
+        position_localize = "BITD.PositionDesperate";
         break;
-      case 'risky':
+      case "risky":
       default:
-        position_localize = 'BITD.PositionRisky'
+        position_localize = "BITD.PositionRisky";
     }
 
-    let effect_localize = '';
+    let effect_localize = "";
     switch (effect) {
-      case 'zero':
-        effect_localize = 'BITD.EffectZero'
+      case "zero":
+        effect_localize = "BITD.EffectZero";
         break;
-      case 'limited':
-        effect_localize = 'BITD.EffectLimited'
+      case "limited":
+        effect_localize = "BITD.EffectLimited";
         break;
-      case 'great':
-        effect_localize = 'BITD.EffectGreat'
+      case "great":
+        effect_localize = "BITD.EffectGreat";
         break;
-      case 'extreme':
-        effect_localize = 'BITD.EffectExtreme'
+      case "extreme":
+        effect_localize = "BITD.EffectExtreme";
         break;
-      case 'standard':
+      case "standard":
       default:
-        effect_localize = 'BITD.EffectStandard'
+        effect_localize = "BITD.EffectStandard";
     }
 
-    result = await renderTemplate("systems/blades68/templates/chat/action-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, position: position, position_localize: position_localize, effect: effect, effect_localize: effect_localize, note: note, edge: edge});
+    result = await renderTemplate("systems/blades68/templates/chat/action-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      position: position,
+      position_localize: position_localize,
+      effect: effect,
+      effect_localize: effect_localize,
+      note: note,
+      edge: edge,
+    });
   }
   // Check for Resistance roll
   else if (BladesHelpers.isAttributeAttribute(attribute_name)) {
     let stress = getBladesRollStress(rolls, zeromode);
-	let filepath = "systems/blades68/templates/chat/resistance-roll.html";
-	if (game.settings.get('blades68', 'PushYourself')){
-		filepath = "systems/blades68/templates/chat/push-yourself-roll.html";
-	}
-    result = await renderTemplate(filepath, {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, stress: stress, note: note, edge: edge});
+    let filepath = "systems/blades68/templates/chat/resistance-roll.html";
+    if (game.settings.get("blades68", "PushYourself")) {
+      filepath = "systems/blades68/templates/chat/push-yourself-roll.html";
+    }
+    result = await renderTemplate(filepath, {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      stress: stress,
+      note: note,
+      edge: edge,
+    });
   }
   // Check for Indugle Vice roll
-  else if (attribute_name == 'BITD.Vice') {
+  else if (attribute_name == "BITD.Vice") {
     let clear_stress = getBladesRollVice(rolls, zeromode);
-    let stress_remaining;
 
     if (current_stress - clear_stress >= 0) {
       roll_status = "success";
-      stress_remaining = current_stress - clear_stress;
     } else {
       roll_status = "failure";
       clear_stress = current_stress;
-      stress_remaining = 0;
     }
 
-    if (actor) {
-      await actor.update({"system.stress.value": stress_remaining});
-    }
+    // Don't write stress; the player updates their tracker by hand.
+    ui.notifications?.info?.(game.i18n.localize("BITD.StressReminder"));
 
-    result = await renderTemplate("systems/blades68/templates/chat/vice-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, clear_stress: clear_stress, note: note, edge: edge});
+    result = await renderTemplate("systems/blades68/templates/chat/vice-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      clear_stress: clear_stress,
+      note: note,
+      edge: edge,
+    });
   }
   // Check for Gather Information roll
-  else if (attribute_name == 'BITD.GatherInformation') {
-    result = await renderTemplate("systems/blades68/templates/chat/gather-info-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, note: note, edge: edge});
+  else if (attribute_name == "BITD.GatherInformation") {
+    result = await renderTemplate("systems/blades68/templates/chat/gather-info-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      note: note,
+      edge: edge,
+    });
+  } else if (attribute_name == "BITD.ReduceHeat") {
+    result = await renderTemplate("systems/blades68/templates/chat/heat-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      note: note,
+      edge: edge,
+    });
   }
-  else if (attribute_name == 'BITD.ReduceHeat') {
-    result = await renderTemplate("systems/blades68/templates/chat/heat-roll.html", { rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, note: note, edge: edge });
+  // Long-term project and healing both tick a clock by the same table.
+  else if (attribute_name == "BITD.LongTermProject" || attribute_name == "BITD.Healing") {
+    result = await renderTemplate("systems/blades68/templates/chat/clock-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      clock_text:
+        attribute_name == "BITD.Healing" ? "BITD.RollHealingClock" : "BITD.RollProjectClock",
+      segments: getBladesRollClockSegments(roll_status),
+      note: note,
+      edge: edge,
+    });
   }
   // Check for Engagement roll
-  else if (attribute_name == 'BITD.Engagement') {
-    result = await renderTemplate("systems/blades68/templates/chat/engagement-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, note: note, edge: edge});
+  else if (attribute_name == "BITD.Engagement") {
+    result = await renderTemplate("systems/blades68/templates/chat/engagement-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      note: note,
+      edge: edge,
+    });
   }
   // Check for Asset roll
-  else if (attribute_name == 'BITD.AcquireAsset') {
+  else if (attribute_name == "BITD.AcquireAsset") {
     let tier_quality = Number(current_crew_tier);
     let status = String(roll_status);
     switch (status) {
@@ -205,7 +362,7 @@ async function showChatRollMessage(r, zeromode, attribute_name = "", position = 
         tier_quality = tier_quality + 1;
         break;
       case "failure":
-        if (tier_quality > 0){
+        if (tier_quality > 0) {
           tier_quality = tier_quality - 1;
         }
         break;
@@ -213,30 +370,35 @@ async function showChatRollMessage(r, zeromode, attribute_name = "", position = 
         break;
     }
 
-    result = await renderTemplate("systems/blades68/templates/chat/asset-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: attribute_label, tier_quality: tier_quality, note: note,  edge: edge});
+    result = await renderTemplate("systems/blades68/templates/chat/asset-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: attribute_label,
+      tier_quality: tier_quality,
+      note: note,
+      edge: edge,
+    });
   }
   // Fortune roll if not specified
   else {
-    result = await renderTemplate("systems/blades68/templates/chat/fortune-roll.html", {rolls: rolls, zeromode: zeromode, method: method, roll_status: roll_status, attribute_label: "BITD.Fortune", note: note, edge: edge});
+    result = await renderTemplate("systems/blades68/templates/chat/fortune-roll.html", {
+      rolls: rolls,
+      zeromode: zeromode,
+      method: method,
+      roll_status: roll_status,
+      attribute_label: "BITD.Fortune",
+      note: note,
+      edge: edge,
+    });
   }
 
-  let messageData;
-  if (game.version >= 12) {
-	  messageData = {
-		speaker: speaker,
-		content: result,
-		rolls: [r]
-	}
-  } else {
-	  messageData = {
-		speaker: speaker,
-		content: result,
-		type: CONST.CHAT_MESSAGE_TYPES.ROLL,
-		rolls: [r]
-	}
-  }
-
-  ChatMessage.create(messageData);
+  ChatMessage.create({
+    speaker: speaker,
+    content: result,
+    rolls: [r],
+  });
 }
 
 /**
@@ -249,27 +411,24 @@ async function showChatRollMessage(r, zeromode, attribute_name = "", position = 
  * @param {Boolean} zeromode
  */
 export function getBladesRollStatus(rolls, zeromode = false) {
-
   // Sort roll values from lowest to highest.
-  let sorted_rolls = rolls.map(i => i.result).sort();
+  let sorted_rolls = rolls.map((i) => i.result).sort();
 
-  let roll_status = "failure"
+  let roll_status = "failure";
 
   if (sorted_rolls[0] === 6 && zeromode) {
     roll_status = "success";
-  }
-  else {
+  } else {
     let use_die;
     let prev_use_die = false;
 
     if (zeromode) {
       use_die = sorted_rolls[0];
-    }
-    else {
+    } else {
       use_die = sorted_rolls[sorted_rolls.length - 1];
 
       if (sorted_rolls.length - 2 >= 0) {
-        prev_use_die = sorted_rolls[sorted_rolls.length - 2]
+        prev_use_die = sorted_rolls[sorted_rolls.length - 2];
       }
     }
 
@@ -292,11 +451,9 @@ export function getBladesRollStatus(rolls, zeromode = false) {
     else {
       roll_status = "partial-success";
     }
-
   }
 
   return roll_status;
-
 }
 /**
  * Get stress of the Roll.
@@ -304,29 +461,26 @@ export function getBladesRollStatus(rolls, zeromode = false) {
  * @param {Boolean} zeromode
  */
 export function getBladesRollStress(rolls, zeromode = false) {
-
   var stress = 6;
 
   // Sort roll values from lowest to highest.
-  let sorted_rolls = rolls.map(i => i.result).sort();
+  let sorted_rolls = rolls.map((i) => i.result).sort();
 
-  let roll_status = "failure"
+  let roll_status = "failure";
 
   if (sorted_rolls[0] === 6 && zeromode) {
     stress = -1;
-  }
-  else {
+  } else {
     let use_die;
     let prev_use_die = false;
 
     if (zeromode) {
       use_die = sorted_rolls[0];
-    }
-    else {
+    } else {
       use_die = sorted_rolls[sorted_rolls.length - 1];
 
       if (sorted_rolls.length - 2 >= 0) {
-        prev_use_die = sorted_rolls[sorted_rolls.length - 2]
+        prev_use_die = sorted_rolls[sorted_rolls.length - 2];
       }
     }
 
@@ -335,11 +489,26 @@ export function getBladesRollStress(rolls, zeromode = false) {
     } else {
       stress = 6 - use_die;
     }
-
   }
 
   return stress;
+}
 
+/**
+ * Get clock segments ticked by a long-term project or healing roll.
+ * @param {string} roll_status
+ */
+export function getBladesRollClockSegments(roll_status) {
+  switch (roll_status) {
+    case "critical-success":
+      return 5;
+    case "success":
+      return 3;
+    case "partial-success":
+      return 2;
+    default:
+      return 1;
+  }
 }
 
 /**
@@ -349,77 +518,86 @@ export function getBladesRollStress(rolls, zeromode = false) {
  */
 export function getBladesRollVice(rolls, zeromode = false) {
   // Sort roll values from lowest to highest.
-  let sorted_rolls = rolls.map(i => i.result).sort();
+  let sorted_rolls = rolls.map((i) => i.result).sort();
   let use_die;
 
   if (zeromode) {
     use_die = sorted_rolls[0];
-  }
-  else {
+  } else {
     use_die = sorted_rolls[sorted_rolls.length - 1];
   }
 
   return use_die;
-
 }
-
 
 /**
  * Call a Roll popup.
  */
 export async function simpleRollPopup() {
-	//get stress and tier from selected token
-	let current_stress = 0;
-	let current_tier = 0;
-	let target_actor = null;
-	let selected_tokens = canvas.tokens.controlled;
-	if (selected_tokens.length >0) {
-		target_actor = game.actors.get(selected_tokens[0].document.actorId);
-		if (target_actor.type == "character") {
-			current_stress = parseInt(target_actor.system.stress.value);
-			try {
-				let current_crew = game.actors.get(target_actor.system.crew[0].id);
-				current_tier = parseInt(current_crew.system.tier);
-			}
-			catch (error) {
-				console.warn("No Crew is attached to the selected Token.");
-				console.error(error);
-			}
-		}
-		if (target_actor.type == "crew") {
-			current_tier = parseInt(target_actor.system.tier);
-		}
-		console.log("For the selected token, Stress is "+current_stress+" and Tier is "+current_tier);
-	} 
-	else {console.log("No Token is selected.");}
-	
+  //get stress and tier from selected token
+  let current_stress = 0;
+  let current_tier = 0;
+  let target_actor = null;
+  let selected_tokens = canvas.tokens.controlled;
+  if (selected_tokens.length > 0) {
+    target_actor = game.actors.get(selected_tokens[0].document.actorId);
+    if (target_actor.type == "character") {
+      current_stress = parseInt(target_actor.system.stress.value);
+      try {
+        let current_crew = game.actors.get(target_actor.system.crew[0].id);
+        current_tier = parseInt(current_crew.system.tier);
+      } catch (error) {
+        console.warn("No Crew is attached to the selected Token.");
+        console.error(error);
+      }
+    }
+    if (target_actor.type == "crew") {
+      current_tier = parseInt(target_actor.system.tier);
+    }
+    console.log(
+      "For the selected token, Stress is " + current_stress + " and Tier is " + current_tier,
+    );
+  } else {
+    console.log("No Token is selected.");
+  }
+
+  const showNotes = (() => {
+    try {
+      return Boolean(game.settings.get("blades68", "RollNotes"));
+    } catch (error) {
+      return false;
+    }
+  })();
+
   const content = `
       <h2>${game.i18n.localize("BITD.RollSomeDice")}</h2>
       <form class="bitd-simple-roll-dialog">
-        <div class="form-group">
-          <label>${game.i18n.localize("BITD.RollNumberOfDice")}:</label>
-          <select id="qty" name="qty">
-            ${Array(11).fill().map((item, i) => `<option value="${i}">${i}d</option>`).join('')}
-          </select>
-        </div>
+        ${buildDiceRowHtml({ base: 2, name: "qty" })}
+        <fieldset class="form-group">
+          <legend>${game.i18n.localize("BITD.Score")}</legend>
+          <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
+            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"> ${game.i18n.localize("BITD.Engagement")}</label>
+            <span style="grid-column:2 / 4;"></span>
+          </div>
+        </fieldset>
         <fieldset class="form-group">
           <legend>Downtime Rolls</legend>
           <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
             <label><input type="radio" id="fortune" name="rollSelection" value="fortune" checked=true> ${game.i18n.localize("BITD.Fortune")}</label>
             <span style="grid-column:2 / 4;"></span>
-            <label><input type="radio" id="gatherInfo" name="rollSelection" value="gatherInfo"> ${game.i18n.localize("BITD.GatherInformation")}</label>
+            <label><input type="radio" id="healing" name="rollSelection" value="healing"> ${game.i18n.localize("BITD.Healing")}</label>
             <span style="grid-column:2 / 4;"></span>
-            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"> ${game.i18n.localize("BITD.Engagement")}</label>
-            <span style="grid-column:2 / 4;"></span>
-            <label><input type="radio" id="indulgeVice" name="rollSelection" value="indulgeVice"> ${game.i18n.localize("BITD.IndulgeVice")}</label>
-            <label style="margin:0; justify-self:end; white-space:nowrap;">${game.i18n.localize('BITD.Stress')}:</label>
-            <select id="stress" name="stress" style="width:auto; min-width:4.5em; justify-self:start;"><option value="${current_stress}" selected disabled hidden>${current_stress}</option>${Array(11).fill().map((item, i) => `<option value="${i}">${i}</option>`).join('')}</select>
           </div>
         </fieldset>
-        <div className="form-group">
-          <label>${game.i18n.localize('BITD.Notes')}:</label>
+        ${
+          showNotes
+            ? `
+        <div class="form-group">
+          <label>${game.i18n.localize("BITD.Notes")}:</label>
           <input id="note" name="note" type="text" value="">
-        </div><br/>
+        </div><br/>`
+            : `<input id="note" name="note" type="hidden" value="">`
+        }
       </form>
     `;
 
@@ -427,7 +605,8 @@ export async function simpleRollPopup() {
     title: `Simple Roll`,
     content,
     okLabel: `Roll`,
-    cancelLabel: game.i18n.localize('Cancel'),
+    cancelLabel: game.i18n.localize("Cancel"),
+    onRender: (form) => wireDiceRow(form),
   });
 
   if (!formResult) {
@@ -435,27 +614,23 @@ export async function simpleRollPopup() {
   }
 
   let diceQty = Number(formResult.qty ?? 0) || 0;
-  const stress = Number(formResult.stress ?? current_stress) || 0;
   const tier = Number(formResult.tier ?? current_tier) || 0;
   const note = formResult.note ?? "";
   const selection = formResult.rollSelection ?? "fortune";
 
   switch (selection) {
-    case 'gatherInfo':
-      await bladesRoll(diceQty,"BITD.GatherInformation","","",note,"");
+    case "engagement":
+      await bladesRoll(diceQty, "BITD.Engagement", "", "", note, "", undefined, target_actor);
       break;
-    case 'engagement':
-      await bladesRoll(diceQty,"BITD.Engagement","","",note,"");
+    case "healing":
+      await bladesRoll(diceQty, "BITD.Healing", "", "", note, "", undefined, target_actor);
       break;
-    case 'indulgeVice':
-      await bladesRoll(diceQty,"BITD.Vice","","",note,stress,undefined,target_actor);
-      break;
-    case 'acquireAsset':
-	  diceQty = diceQty + tier;
-      await bladesRoll(diceQty,"BITD.AcquireAsset","","",note,"",tier);
+    case "acquireAsset":
+      diceQty = diceQty + tier;
+      await bladesRoll(diceQty, "BITD.AcquireAsset", "", "", note, "", tier, target_actor);
       break;
     default:
-      await bladesRoll(diceQty,"","","",note,"");
+      await bladesRoll(diceQty, "", "", "", note, "", undefined, target_actor);
       break;
   }
 }

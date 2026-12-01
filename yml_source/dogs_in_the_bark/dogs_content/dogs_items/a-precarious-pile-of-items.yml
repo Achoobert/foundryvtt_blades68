@@ -1,0 +1,14 @@
+_id: 6eb08ab840fd2e53
+name: A precarious pile of items
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: 'Lucky find: check it during a score to say it is in the scene, within reason and fictional logic.'
+  class: ''
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

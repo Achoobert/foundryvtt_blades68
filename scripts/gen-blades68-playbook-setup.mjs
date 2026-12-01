@@ -7,8 +7,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const sheetData = JSON.parse(fs.readFileSync(path.join(root, "reference/blades68-sheetdata.json"), "utf8"));
-const translation = JSON.parse(fs.readFileSync(path.join(root, "reference/blades68-translation.json"), "utf8"));
+const sheetData = JSON.parse(
+  fs.readFileSync(path.join(root, "reference/blades68-sheetdata.json"), "utf8"),
+);
+const translation = JSON.parse(
+  fs.readFileSync(path.join(root, "reference/blades68-translation.json"), "utf8"),
+);
 
 // Maps the Roll20 sheet's playbook key to this system's class Item name
 // (see packs/blades68_classes.db).
@@ -27,8 +31,27 @@ const CLASS_NAME_BY_SHEET_KEY = {
   veteran: "Veteran",
 };
 
+// Playbooks published after the Roll20 sheet, so they have no reference data.
+// Entries use the same shape as the generated ones.
+const EXTRA_SETUP = {
+  Demon: {
+    sheetKey: "demon",
+    contactsTitle: "Cursed Friends",
+    contacts: [
+      { name: "Legacy", description_short: "a Reality Warden" },
+      { name: "Huxley", description_short: "an antiquarian" },
+      { name: "Lyric", description_short: "a cultist" },
+      { name: "Frankie", description_short: "a sparktech" },
+      { name: "Amancio", description_short: "a reconciled ghost" },
+    ],
+    firstAbilityName: "Meddlesome",
+  },
+};
+
 function stripHtml(str) {
-  return String(str ?? "").replace(/<[^>]*>/g, "").trim();
+  return String(str ?? "")
+    .replace(/<[^>]*>/g, "")
+    .trim();
 }
 
 const setup = {};
@@ -63,10 +86,14 @@ for (const [sheetKey, className] of Object.entries(CLASS_NAME_BY_SHEET_KEY)) {
   };
 }
 
+Object.assign(setup, EXTRA_SETUP);
+
 const outPath = path.join(root, "module/data/blades68-playbook-setup.json");
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, JSON.stringify(setup, null, 2) + "\n");
 console.log(`Wrote ${outPath}`);
 for (const [className, data] of Object.entries(setup)) {
-  console.log(`  ${className}: firstAbility="${data.firstAbilityName}" contacts=${data.contacts.length}`);
+  console.log(
+    `  ${className}: firstAbility="${data.firstAbilityName}" contacts=${data.contacts.length}`,
+  );
 }

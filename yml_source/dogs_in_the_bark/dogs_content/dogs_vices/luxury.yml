@@ -1,0 +1,12 @@
+_id: 3d09aae26307f55a
+name: Luxury
+type: vice
+img: icons/svg/item-bag.svg
+system:
+  description: <ul><li>Ostentatious display</li><li>Fine silk pillow</li><li>Expensive collar</li><li>Grooming</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

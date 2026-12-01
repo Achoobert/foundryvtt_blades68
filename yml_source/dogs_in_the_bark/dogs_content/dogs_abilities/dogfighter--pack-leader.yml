@@ -1,0 +1,18 @@
+_id: e79d94d640c90cc0
+name: Pack Leader
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you Command a packmate in combat, they continue to fight when they would otherwise break (they're not taken out
+    when they suffer level 3 harm). They gain +1 effect and 1 hide.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

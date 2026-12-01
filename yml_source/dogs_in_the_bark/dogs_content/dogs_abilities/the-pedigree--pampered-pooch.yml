@@ -1,0 +1,16 @@
+_id: 1e403b29addfc81e
+name: Pampered Pooch
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: At the end of each downtime phase, you earn +2 stash.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

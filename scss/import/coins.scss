@@ -1,20 +1,53 @@
-$coin_width: 15px;
+$coin_width: 20px;
 $coin_height: 20px;
 $coin_margin: 3px;
+$coin_icon: url("assets/icons/money-stack.svg");
 
+/*
+ * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
+ * from --pip-color: filled up to the checked value, empty after it.
+ */
 @mixin coin_stacks {
-  @include image_multibox($coin_width, $coin_height, "assets/blades68/stack_filled.webp", "assets/blades68/stack_empty.webp", $coin_margin);
+  display: flex;
+  flex-wrap: wrap;
+
+  label {
+    --pip-color: #{$pip_filled_color};
+    height: $coin_height;
+    width: $coin_width;
+    border: none;
+    margin-right: $coin_margin;
+    margin-bottom: $coin_margin;
+    vertical-align: middle;
+    background-image: none;
+    background-color: var(--pip-color);
+    mask: $coin_icon no-repeat center / contain;
+    @include changeable($transition-period, $hover-brightness, $hover-opacity);
+  }
+
+  input {
+    display: none;
+
+    &:checked {
+      & ~ label {
+        --pip-color: #{$pip_empty_color};
+      }
+
+      & + label {
+        --pip-color: #{$pip_filled_color};
+      }
+    }
+  }
 }
 
 .coins {
   @include coin_stacks;
 
   &.coins-hands {
-    width: 36px;
+    width: 2 * ($coin_width + $coin_margin);
   }
 
   &.coins-stashed {
-    width: 190px;
-  
-}
+    width: 10 * ($coin_width + $coin_margin);
+  }
 }

@@ -1,0 +1,23 @@
+_id: 4a2775db919d128c
+name: King Buck
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a sewer crocodile
+  description: ''
+  associated_class: The Enigma
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: King Buck
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

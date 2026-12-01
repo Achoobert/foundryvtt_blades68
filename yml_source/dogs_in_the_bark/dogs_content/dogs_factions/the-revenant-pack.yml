@@ -1,0 +1,40 @@
+_id: 5f64a8701f2f528c
+name: The Revenant Pack
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Dogs
+  tier: '2'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: Five years ago a large pack fled into the Deathlands. A dozen returned, their eyes glowing with a strange fire.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

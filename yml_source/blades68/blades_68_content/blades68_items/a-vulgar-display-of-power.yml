@@ -1,0 +1,14 @@
+_id: 1802830b647bad37
+name: A vulgar display of power
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: ''
+  class: Demon
+  load: '0'
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

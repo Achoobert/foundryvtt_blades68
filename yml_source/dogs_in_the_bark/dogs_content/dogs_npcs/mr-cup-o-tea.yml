@@ -1,0 +1,23 @@
+_id: c1e6f089eb3fdebf
+name: Mr Cup-o-Tea
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: an albino gorilla
+  description: ''
+  associated_class: ''
+  associated_faction: The White Hand
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Mr Cup-o-Tea
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

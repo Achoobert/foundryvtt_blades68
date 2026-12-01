@@ -1,0 +1,18 @@
+_id: c8f63439ddbb54f9
+name: Venomous
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Choose a drug or poison to which you have become immune. You can push yourself to secrete it through your skin or
+    saliva or exhale it as a vapor.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

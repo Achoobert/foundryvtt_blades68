@@ -1,0 +1,5 @@
+# Compendium manifest — compiled by scripts/build-yml-packs.mjs
+name: "dogs_items"
+label: "Dogs in the Bark Items"
+type: "Item"
+path: "./packs/dogs_items.db"

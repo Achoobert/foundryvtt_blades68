@@ -1,0 +1,18 @@
+_id: cd6431a6f756f099
+name: Sparkcraft Eye
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you push yourself, choose one of the following additional benefits: see something very small or very far
+    away—see in difficult conditions such as fog or darkness.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

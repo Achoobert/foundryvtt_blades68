@@ -1,0 +1,23 @@
+_id: 07a7317980269bdd
+name: Old Mate
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a large mutt who leads the Black Hackle Gang
+  description: ''
+  associated_class: ''
+  associated_faction: The Black Hackle Gang
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Old Mate
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,16 @@
+_id: e6b543d83aea9336
+name: Veterans of the Streets
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: Each PC has been toughened by cruel experience. You get +1d to resistance rolls.
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

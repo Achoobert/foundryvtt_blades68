@@ -1,0 +1,457 @@
+# Example actor, compiled last so item_refs can pull from the other packs.
+# Tracks the crew's status with every Blades '68 faction. Each ref embeds the
+# compendium faction; `overrides` starts every faction at Neutral (status 4).
+_id: 654be668dd0bd296
+name: Faction Status
+type: factions
+img: icons/svg/city.svg
+system:
+  name: ''
+prototypeToken:
+  actorLink: true
+  name: Faction Status
+item_refs:
+  - pack: blades68_factions
+    id: eed4a69fdae04d77 # Anixis Field Unit
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 557d1078790bdf79 # Barrowcleft
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 90fc6f4a0ec1e908 # Blackthorn Park
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: a894b04452636573 # Bluecoats
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 954a22f663ad7945 # Bowmore Fields
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: d53a4abce910dc23 # Brightstone
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 2aeb0c69453bc253 # Burning Orange
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 46c6f43bcf0968a4 # Cabbies
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 499dad122b4e2632 # Captain Laudius Blanchet
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 564cbb1b9b028936 # Carousel
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 6cfc4125f134aa84 # Charhollow
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 0ab9610b8664a33e # Charterhall
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 3d74b3bc9ce153db # City Council
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 7a5b52b4b69f2de3 # Coalridge
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 6fa5237c4b543716 # Crowfoot
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: d0e135b44112af81 # D-13
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: db5d6d19a9eb822c # Dagger Isles Consulate
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 91446e619cd32790 # Deathsteaders
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: cfa4a008d38e5f2e # Dunslough
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: b5fb2800a5b316b9 # Gondoliers
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: bd1e5673eef9e362 # Imperial Military
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 5deb23a17d893eda # Ink Lane Tabloids
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 15af4e7b0ae30743 # Inspectors
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: b4bc35ce7a00c876 # Ironhook Prison
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 1e2b7fee89b1037e # Iruvian Consulate
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 3910eaa7da1bfe25 # Laborers
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: f897cc4321eba4a3 # Leatherbacks
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 2f9e3fede5143eec # Lord Scurlock
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 0ef4b6b12ccf9356 # Lusk Reform Clinic
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 0454f7b09c4ae8ca # Ministry of Discovery
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: a8ff2face121528d # Ministry of Stability
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 0f2caeb96cedc7ed # Mirror House
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 0999c6fc3538eaf3 # New Dawn
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 1c912d9aaacb5234 # New Horizon
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 842ddc8f946dcb6e # Nightmarket
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: dc0e1e825814a5a1 # Old North Port Preservation Society
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 79916c0b84427134 # Paxton
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 6eba5592744813a1 # Plasmovision Social Club
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 2a46298522c42351 # Radiance
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 8318ba17993b0793 # Red Torque
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 1b6279f3bcf3172f # Saltfords Banking Group
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 9e2f4604876a4fec # SCORPION Syndicate
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: eb451614390be0e3 # Section 6
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 27ea35913bdb9beb # Severosi Consulate
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: edf3f471c126ed58 # Shattered Isles Congress of Unions (SICU)
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 57320ef8e3d90a7e # Silk
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 6b7d4d3a88bca277 # Silkshore
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 413397b7b2458c36 # Six Towers
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: b84920f081db0817 # Strangford-Michter Financial
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 31f7bb416655b13e # The Ankhayat Consortium
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 247b5f0ae3526c70 # The Blackjacks
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 4c2402f93ec569dc # The Burn Corps
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 122214b0191c34de # The Church
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 92d0a5c11b4fb6eb # The Dirt Barons
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 90708bdf1653f173 # The Docks
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: be9f0329b7bf38e6 # The Fighting Goats
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: d2d83c12dca5428a # The Foundation
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 2e89ccb8cfaaaadd # The Gallo Family
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: f59239c4176da98d # The Golden Hand
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 21b5f94959186df6 # The Keel Twins
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: f3ac8fb2f9078d4a # The Kethrys Lodge
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 3d2ce9aaa00285d1 # The Lagoon Knights
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: ce4b7877e33a97d0 # The Limmerfield Gang
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 8d3d4ba38c1fc102 # The Lounge Rats
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 5246d28c7f8c2797 # The Palace
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: bbcc2f76a56088f3 # The Silver Echoes
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 1f6e5609d711a8a7 # The Strelai
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 87d9e613e6d32f61 # The Tomorrow Program
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: f3bbcf1119efea60 # The Unseen
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: f438fe237dd70473 # The Yammies
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: bd4a61c8031bc27e # Tottle Orlov Arran
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 389d1a9c299799a2 # USC Consulate
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 7cdd3b7b5c114a32 # Whitecrown
+    overrides:
+      system:
+        status:
+          value: 4
+  - pack: blades68_factions
+    id: 6a72af738a30da34 # Xantara Pharm
+    overrides:
+      system:
+        status:
+          value: 4

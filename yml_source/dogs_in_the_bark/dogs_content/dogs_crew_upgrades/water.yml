@@ -1,0 +1,17 @@
+_id: 27429e3db011ac29
+name: Water
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 'Pack luck: water is always close at hand.'
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,17 @@
+_id: 96bbc0abe1fed4bf
+name: Meddlesome
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can always sense when someone or something is Attuning near you. You may push yourself to uncover their intentions and then alter the intended outcome of their efforts, distort the information they're gathering, redirect their mojo, or otherwise sabotage their efforts.
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

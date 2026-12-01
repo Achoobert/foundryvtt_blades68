@@ -1,0 +1,12 @@
+_id: 4aa19db7c641f4de
+name: Family
+type: background
+img: icons/svg/book.svg
+system:
+  description: Born to a litter on the streets, or raised in a family of strays. Kin, pups, and old debts.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

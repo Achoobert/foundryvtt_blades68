@@ -1,0 +1,12 @@
+_id: a514f133bff7bdf5
+name: Labor
+type: background
+img: icons/svg/book.svg
+system:
+  description: 'A working dog: herding, hauling, ratting, turning a spit, guarding a yard. Calloused paws.'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

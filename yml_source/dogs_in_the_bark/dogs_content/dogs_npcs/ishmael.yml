@@ -1,0 +1,23 @@
+_id: d94ce2325b4eb268
+name: Ishmael
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: an ape
+  description: ''
+  associated_class: The Enigma
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Ishmael
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

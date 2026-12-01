@@ -13,7 +13,48 @@ system:
   class_default: Vampire
   price: '1'
   purchased: false
-effects: []
+effects:
+  - _id: 80b7b35fb3f7cd46
+    name: Vampire
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.experience_max
+          type: override
+          value: '10'
+          priority: null
+          phase: initial
+        - key: system.attributes.insight.exp_max
+          type: override
+          value: '8'
+          priority: null
+          phase: initial
+        - key: system.attributes.prowess.exp_max
+          type: override
+          value: '8'
+          priority: null
+          phase: initial
+        - key: system.attributes.resolve.exp_max
+          type: override
+          value: '8'
+          priority: null
+          phase: initial
+        - key: system.stress.max
+          type: override
+          value: '12'
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
 folder: null
 sort: 0
 permission:

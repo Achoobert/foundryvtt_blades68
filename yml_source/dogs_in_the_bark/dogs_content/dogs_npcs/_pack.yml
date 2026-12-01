@@ -1,0 +1,5 @@
+# Compendium manifest — compiled by scripts/build-yml-packs.mjs
+name: "dogs_npcs"
+label: "Dogs in the Bark NPCs"
+type: "Actor"
+path: "./packs/dogs_npcs.db"

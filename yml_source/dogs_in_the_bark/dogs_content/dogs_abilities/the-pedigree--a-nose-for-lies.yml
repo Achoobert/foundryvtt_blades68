@@ -1,0 +1,16 @@
+_id: efbf70f812c3e8d3
+name: A Nose for Lies
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You can always tell when someone is lying to you.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

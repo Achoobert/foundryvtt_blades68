@@ -1,0 +1,65 @@
+_id: 4e2bc1aac6af4610
+name: The Pedigree
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Scheming Charismatic House Dog</p><p><strong>Sly Friends</strong></p><ul><li>Trusty, a vice-dealer
+    rottweiler</li><li>Bazso Baz, a human gang leader</li><li>Klyra, a human tavern owner</li><li>Mr Winkle, a house
+    cat</li><li>Old Stinker, a charlatan rat</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Catnip</li><li>Whiskey</li><li>A stolen dog tag</li><li>A friendly wagging tail</li></ul>
+  experience_clues: You addressed a challenge with deception or influence.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 0
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 0
+    command:
+      - 0
+    consort:
+      - 1
+    sway:
+      - 2
+  starting_ability: Best in Show
+effects:
+  - _id: 5b06cc3af7e4f81a
+    name: The Pedigree
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Sly Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

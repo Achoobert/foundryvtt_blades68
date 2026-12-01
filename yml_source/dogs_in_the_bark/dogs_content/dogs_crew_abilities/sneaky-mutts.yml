@@ -1,0 +1,16 @@
+_id: dd1dd39093dfe4e6
+name: Sneaky Mutts
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: When you execute a clandestine infiltration, you get +1d to the engagement roll.
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

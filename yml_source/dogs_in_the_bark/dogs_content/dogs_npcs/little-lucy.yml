@@ -1,0 +1,23 @@
+_id: ad5d132c21eaa35d
+name: Little Lucy
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a pug explosives expert
+  description: ''
+  associated_class: Test-Subject
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Little Lucy
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

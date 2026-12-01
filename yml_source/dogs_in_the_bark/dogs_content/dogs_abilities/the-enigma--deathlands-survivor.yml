@@ -1,0 +1,18 @@
+_id: 66b85f2646dae71d
+name: Deathlands Survivor
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You're immune to the terror that some supernatural entities inflict on sight. Take +1d to resistance rolls with
+    Resolve.
+  class: The Enigma
+  class_default: The Enigma
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,12 @@
+_id: 2fe305061a0f29cb
+name: Exercise
+type: vice
+img: icons/svg/item-bag.svg
+system:
+  description: <ul><li>Walks</li><li>Runs</li><li>Fighting</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

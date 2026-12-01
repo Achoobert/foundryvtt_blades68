@@ -1,0 +1,37 @@
+_id: 2dc7f0787c22c5ee
+name: Implacable
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You get +1 stress box.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '1'
+  purchased: false
+effects:
+  - _id: 619e1be643261e02
+    name: +1 Stress Box
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.stress.max
+          type: add
+          value: '1'
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

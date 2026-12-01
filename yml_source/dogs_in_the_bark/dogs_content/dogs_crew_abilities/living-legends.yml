@@ -1,0 +1,16 @@
+_id: a48062154a7fd668
+name: Living Legends
+type: crew_ability
+img: icons/svg/item-bag.svg
+system:
+  description: Respect is as good as turf. You may count each wanted level as if it was turf.
+  class: Pack of Strays
+  class_default: Pack of Strays
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -12,6 +12,28 @@ system:
   price: '3'
   logic: ''
   crew_type: ''
+effects:
+  - _id: 13e227c113ae55e6
+    name: +1 Trauma Box
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.scoundrel.add_trauma
+          type: add
+          value: '1'
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
 folder: null
 sort: 1500000
 flags: {}

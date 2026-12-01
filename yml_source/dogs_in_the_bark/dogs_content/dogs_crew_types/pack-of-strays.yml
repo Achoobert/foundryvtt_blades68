@@ -1,0 +1,131 @@
+_id: efedae72da1cc952
+name: Pack of Strays
+type: crew_type
+img: icons/svg/city.svg
+system:
+  description: Strays Scrapping for Survival on the Streets of Crow's Foot
+  experience_clues: |-
+    - Execute a successful robbery, murder, smash & grab or ransom operation.
+    - Contend with challenges above your current station.
+    - Bolster your pack's reputation or develop a new one.
+    - Express the goals, drives, inner conflict, or essential nature of the pack.
+  turfs:
+    '1':
+      name: Kennels
+      value: false
+      description: +1 scale for your Thug packmates
+      connects:
+        - right
+        - bottom
+    '2':
+      name: BITD.Turf
+      value: false
+      description: ''
+      connects:
+        - left
+        - right
+    '3':
+      name: Terrorized Pets
+      value: false
+      description: +2 scraps for battle or extortion
+      connects:
+        - left
+        - bottom
+    '4':
+      name: Informants
+      value: false
+      description: +1d gather info for scores
+      connects:
+        - right
+        - bottom
+    '5':
+      name: Friendly Humans
+      value: false
+      description: (Tier roll) - Heat = scraps in downtime
+      connects:
+        - left
+        - bottom
+    '6':
+      name: Good Trashcan
+      value: false
+      description: (Tier roll) - Heat = scraps in downtime
+      connects:
+        - top
+        - right
+        - bottom
+    '7':
+      name: BITD.Turf
+      value: false
+      description: ''
+      connects:
+        - left
+        - right
+        - bottom
+    '8':
+      name: Den
+      value: 1
+      description: ''
+      connects:
+        - left
+        - top
+        - right
+        - bottom
+    '9':
+      name: BITD.Turf
+      value: false
+      description: ''
+      connects:
+        - left
+        - top
+        - right
+        - bottom
+    '10':
+      name: BITD.Turf
+      value: false
+      description: ''
+      connects:
+        - left
+        - top
+        - bottom
+    '11':
+      name: Warm Dry Place
+      value: false
+      description: +1d to healing rolls
+      connects:
+        - top
+        - right
+    '12':
+      name: Ratcatcher Intimidation
+      value: false
+      description: '-2 heat per score'
+      connects:
+        - left
+        - top
+    '13':
+      name: Rat Friends
+      value: false
+      description: +2 scraps for non-rat targets
+      connects:
+        - top
+        - right
+    '14':
+      name: Burial Spots
+      value: false
+      description: Stockpiles give you +1d to acquire assets
+      connects:
+        - left
+        - top
+        - right
+    '15':
+      name: Avian Confederates
+      value: false
+      description: +1d engagement for assault plans
+      connects:
+        - left
+        - top
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

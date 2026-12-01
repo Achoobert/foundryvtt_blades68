@@ -1,0 +1,12 @@
+_id: 690bd8b0e266121f
+name: Trade
+type: background
+img: icons/svg/book.svg
+system:
+  description: 'Kept by a merchant, a shop, or a market: a butcher''s dog, a fishmonger''s mutt, a show dog.'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

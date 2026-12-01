@@ -1,0 +1,42 @@
+_id: 051dcab188bb3ddd
+name: Stew-house Cooks
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Humans
+  tier: '2'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    Many of the less reputable stew-houses and taverns of Doskvol prefer to cut out the middleman, and will try to put
+    any animal they can get their hands on into their stew-pots directly.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

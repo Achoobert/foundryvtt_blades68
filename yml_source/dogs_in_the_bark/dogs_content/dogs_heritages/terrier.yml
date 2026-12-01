@@ -1,0 +1,15 @@
+_id: c803131fa6bc6440
+name: Terrier
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Staffordshire Terrier</li><li>Scottish Terrier</li><li>Wire Fox
+    Terrier</li><li>Yorkshire Terrier</li><li>Boston Terrier</li><li>Airedale Terrier</li><li>Jack Russell
+    Terrier</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

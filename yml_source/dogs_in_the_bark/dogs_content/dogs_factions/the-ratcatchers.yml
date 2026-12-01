@@ -1,0 +1,44 @@
+_id: 36cf0b0f88b29875
+name: The Ratcatchers
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Humans
+  tier: '3'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: ''
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: >-
+    Formally the Department of Extermination, a sub-branch of the Ministry of Preservation. Their job is to control
+    animal populations across Doskvol, and to send the bodies to the Ministry of Preservation cannery for processing
+    (every rat, cat, dog and bird is vital foodstuff). By far the most numerous animals in Doskvol are rats, hence the
+    exterminators are colloquially known as Ratcatchers.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

@@ -1,0 +1,19 @@
+_id: c83fd22b260119d0
+name: Explosives Implant
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You're rigged with a quantity of explosives. Take 2 stress to come up with enough explosives for a small explosion.
+    If you die, it causes a massive explosion. Examples: explosives in your teeth, claws, or perhaps small bombs that
+    you can cough up, etc.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,40 @@
+_id: e26ff329977641cc
+name: The Soaring Wing
+type: faction
+img: icons/svg/city.svg
+system:
+  description: ''
+  type: Birds
+  tier: '3'
+  goal_1: ''
+  goal_1_clock_max: 0
+  goal_2: ''
+  goal_2_clock_max: 0
+  turf: ''
+  assets: ''
+  quirks: ''
+  notables: Kotara, once a falcon of an I'Yalim investigator-executioner in U'Duasha
+  allies: ''
+  enemies: ''
+  situation: ''
+  goal_clock: 0
+  hold:
+    value: 2
+    max: 2
+    max_default: 2
+    name_default: BITD.Hold
+    name: BITD.Hold
+  status:
+    value:
+      - 4
+    max: 7
+    max_default: 7
+    name_default: BITD.Status
+    name: BITD.Status
+  notes: A powerful faction of birds-of-prey who range across Doskvol.
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

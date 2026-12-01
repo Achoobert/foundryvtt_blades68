@@ -1,0 +1,17 @@
+_id: 88d7df6082394d70
+name: Lucky Exit
+type: crew_upgrade
+img: icons/svg/item-bag.svg
+system:
+  description: 2 free luck for windows and canals.
+  class: Pack of Strays
+  price: '1'
+  purchased: false
+  logic: ''
+  crew_type: Pack of Strays
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,12 @@
+_id: 6e1551606127d6b6
+name: Weird
+type: vice
+img: icons/svg/item-bag.svg
+system:
+  description: <ul><li>Going to strange places</li><li>Consorting with spirits</li><li>Talking to ravens</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

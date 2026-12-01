@@ -1,0 +1,18 @@
+_id: d3e1b2bf3384c95c
+name: Sick Balls
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You can push yourself to do one of the following: perform a feat of physical force that verges on the
+    superhuman—engage a small gang on equal footing in close combat.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

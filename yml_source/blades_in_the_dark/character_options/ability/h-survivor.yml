@@ -8,7 +8,29 @@ system:
     From  hard  won  experience  or  occult  ritual,  you  are  immune to the poisonous miasma of the deathlands and are
     able to subsist on the strange flora and fauna there. You get +1 stress box.
   class: Hound
-  price: '1'
+  price: "1"
 folder: PaUiEAoDgddaXGEi
 sort: 500001
 flags: {}
+effects:
+  - _id: d5ee9d3989a90cdf
+    name: +1 Stress Box
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.stress.max
+          type: add
+          value: "1"
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ""
+    tint: "#ffffff"
+    statuses: []
+    showIcon: 1
+    flags: {}

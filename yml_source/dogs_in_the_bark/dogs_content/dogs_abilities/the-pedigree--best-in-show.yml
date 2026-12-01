@@ -1,0 +1,18 @@
+_id: dcec4761a8871f6c
+name: Best in Show
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    Take 2 stress to roll your best action rating while performing a different action. Say how you adapt your skill to
+    this use.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

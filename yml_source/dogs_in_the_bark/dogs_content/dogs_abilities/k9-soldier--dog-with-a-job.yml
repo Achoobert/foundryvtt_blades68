@@ -1,0 +1,18 @@
+_id: ba13c986f9c81d60
+name: Dog With a Job
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may spend a downtime activity working a job for humans. Gain 1 scrap. If there are rumors floating about, the GM
+    will tell you of them.
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

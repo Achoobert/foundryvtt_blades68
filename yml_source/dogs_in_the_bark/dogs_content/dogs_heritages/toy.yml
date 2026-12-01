@@ -1,0 +1,14 @@
+_id: 25c923e4a97cd011
+name: Toy
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Lapdog</li><li>Pekingese</li><li>Pug</li><li>Chihuahua</li><li>Pomeranian</li><li>Shih
+    Tzu</li><li>Miniature Pinscher</li><li>Bichon</li><li>Poodle</li><li>Spaniel</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

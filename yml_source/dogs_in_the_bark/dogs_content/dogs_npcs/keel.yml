@@ -1,0 +1,23 @@
+_id: 6e3a608d94f0a1c3
+name: Keel
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a human Ratcatcher
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Keel
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

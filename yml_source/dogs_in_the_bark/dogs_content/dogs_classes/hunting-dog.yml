@@ -1,0 +1,65 @@
+_id: 40bc9c426e58c396
+name: Hunting Dog
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Relentless Tracker and Killer</p><p><strong>Deadly Friends</strong></p><ul><li>Dagger, a great dane
+    assassin</li><li>Jackal, a doberman vigilante</li><li>Scratch, a mutt that can sew wounds</li><li>Princess Vanya, a
+    saluki spy</li><li>Casta, a human Hound</li></ul><p><strong>Assets</strong> (activated by luck)</p><ul><li>An
+    amazing nose</li><li>A distinctive howl</li><li>An uncanny sense of timing</li><li>Killer instinct</li></ul>
+  experience_clues: You addressed a challenge with tracking or violence.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 2
+    study:
+      - 0
+    survey:
+      - 1
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 0
+    command:
+      - 0
+    consort:
+      - 0
+    sway:
+      - 0
+  starting_ability: Nose to the Ground
+effects:
+  - _id: 23c27bf510a2eaa3
+    name: Hunting Dog
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Deadly Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

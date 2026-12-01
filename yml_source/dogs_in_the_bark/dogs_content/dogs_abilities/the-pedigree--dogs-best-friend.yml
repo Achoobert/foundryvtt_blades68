@@ -1,0 +1,16 @@
+_id: 18afbfb852c8c5ff
+name: Dog's Best Friend
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: You get +1d vs. a target with whom you have an intimate relationship.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

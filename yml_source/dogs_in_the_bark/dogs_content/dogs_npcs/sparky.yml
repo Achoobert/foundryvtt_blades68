@@ -1,0 +1,23 @@
+_id: 5120c3c11774207e
+name: Sparky
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a corgi tinkerer
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Sparky
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

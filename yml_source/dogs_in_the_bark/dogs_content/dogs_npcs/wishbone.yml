@@ -1,0 +1,23 @@
+_id: e5660c71e6a077d9
+name: Wishbone
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a very clever mutt
+  description: ''
+  associated_class: K9 Soldier
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Wishbone
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

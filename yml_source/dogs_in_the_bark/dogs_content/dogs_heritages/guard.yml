@@ -1,0 +1,14 @@
+_id: 7304ab72e8d49ea2
+name: Guard
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Doberman Pinscher</li><li>German Shepherd /
+    Alsatian</li><li>Rottweiler</li><li>Bulldog</li><li>Bullmastiff</li><li>Mastiff</li><li>Tosa Inu</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

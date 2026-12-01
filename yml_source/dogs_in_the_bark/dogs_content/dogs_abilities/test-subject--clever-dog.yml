@@ -1,0 +1,16 @@
+_id: 283b4f52fb052b28
+name: Clever Dog
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: Choose a special ability from another playbook.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '3'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

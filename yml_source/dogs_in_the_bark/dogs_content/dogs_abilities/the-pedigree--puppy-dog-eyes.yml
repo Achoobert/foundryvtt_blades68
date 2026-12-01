@@ -1,0 +1,18 @@
+_id: 1fcc7742c0aaf07d
+name: Puppy Dog Eyes
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You may expend your special armor to resist a consequence from suspicion or persuasion, or to push yourself for
+    subterfuge.
+  class: The Pedigree
+  class_default: The Pedigree
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

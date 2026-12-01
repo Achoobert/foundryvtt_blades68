@@ -1,0 +1,10 @@
+{
+  "ignorePatterns": [
+    "yml_source/**",
+    "templates/**",
+    "styles/**",
+    "css/**",
+    "themes/**",
+    "module/vendor/**"
+  ]
+}

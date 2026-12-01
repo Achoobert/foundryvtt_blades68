@@ -1,0 +1,23 @@
+_id: 706c4d0086755d50
+name: Syra
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a human Whisper that can speak to dogs
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Syra
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

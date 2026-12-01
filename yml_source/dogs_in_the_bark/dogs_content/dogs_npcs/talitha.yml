@@ -1,0 +1,23 @@
+_id: 6272590fcecf62d6
+name: Talitha
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a human sparkwright
+  description: ''
+  associated_class: Test-Subject
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Talitha
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

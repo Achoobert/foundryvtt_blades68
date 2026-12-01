@@ -1,0 +1,23 @@
+_id: c8ea10de6ee9d7ae
+name: Wren
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a dog that speaks human
+  description: ''
+  associated_class: Test-Subject
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Wren
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

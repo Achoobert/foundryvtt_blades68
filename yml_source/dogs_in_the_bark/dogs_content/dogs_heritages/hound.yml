@@ -1,0 +1,14 @@
+_id: f08785a1c56e9409
+name: Hound
+type: heritage
+img: icons/svg/village.svg
+system:
+  description: >-
+    <p><strong>Examples:</strong></p><ul><li>Foxhound</li><li>Beagle</li><li>Basset
+    Hound</li><li>Basenji</li><li>Coonhound</li><li>Bloodhound</li><li>Dachshund</li><li>Deerhound</li><li>Wolfhound</li><li>Saluki</li><li>Greyhound</li></ul>
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,18 @@
+_id: d90571584e509898
+name: Lab-raised
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    During downtime, you get two ticks to distribute among any long term project clocks that involve investigation or
+    finding a new scavenging source.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,23 @@
+_id: 54721a66e3fc18ab
+name: Kotara
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a falcon who leads the Soaring Wing
+  description: ''
+  associated_class: ''
+  associated_faction: The Soaring Wing
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Kotara
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

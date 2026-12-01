@@ -1,0 +1,17 @@
+_id: 2abdb16ae015efe2
+name: Hard Bargainer
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    If there is a question of whether a contract to which you are a party contains a loophole, the answer is yes and you know what it is. When someone makes a bargain with you, they must hold up their end of the deal or take level 2 harm of a type associated with your Demon Archetype.
+  class: Demon
+  class_default: Demon
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

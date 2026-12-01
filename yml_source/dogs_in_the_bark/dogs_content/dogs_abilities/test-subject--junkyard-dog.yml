@@ -1,0 +1,18 @@
+_id: a1e09c83a873b3cb
+name: Junkyard Dog
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    When you source or scavenge a sparkcraft creation, take +1 result level. You begin with one special source already
+    known.
+  class: Test-Subject
+  class_default: Test-Subject
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

@@ -1,0 +1,23 @@
+_id: 7902999ef9469c4e
+name: Bron
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: a boxer ward boss
+  description: ''
+  associated_class: ''
+  associated_faction: ''
+  associated_crew_type: Pack of Strays
+  notes: ''
+prototypeToken:
+  name: Bron
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

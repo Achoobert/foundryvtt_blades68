@@ -1,0 +1,14 @@
+_id: 89f97694550867c0
+name: An open flame
+type: item
+img: icons/svg/item-bag.svg
+system:
+  description: 'Lucky find: check it during a score to say it is in the scene, within reason and fictional logic.'
+  class: ''
+  load: '1'
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

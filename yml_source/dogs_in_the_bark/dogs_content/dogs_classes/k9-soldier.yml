@@ -1,0 +1,65 @@
+_id: 0ef505bec56f5675
+name: K9 Soldier
+type: class
+img: icons/svg/upgrade.svg
+system:
+  description: >-
+    <p>A Military-Trained Team Player</p><p><strong>Shrewd Friends</strong></p><ul><li>Strelka, an information-broker
+    cat</li><li>Wishbone, a very clever mutt</li><li>Iro A534, a Bluecoat alsatian</li><li>Bessie, a beagle
+    mastermind</li><li>The Emperor, a very old st bernard</li></ul><p><strong>Assets</strong> (activated by
+    luck)</p><ul><li>Eagle eyes</li><li>Alert ears</li><li>Agility training</li><li>A scary bark</li></ul>
+  experience_clues: You addressed a challenge with calculation or discipline.
+  special_resource: ''
+  base_skills:
+    hunt:
+      - 0
+    study:
+      - 1
+    survey:
+      - 0
+    tinker:
+      - 0
+    finesse:
+      - 0
+    prowl:
+      - 0
+    skirmish:
+      - 0
+    wreck:
+      - 0
+    attune:
+      - 0
+    command:
+      - 0
+    consort:
+      - 2
+    sway:
+      - 0
+  starting_ability: Tactical Training
+effects:
+  - _id: d2b47fda2bf09186
+    name: K9 Soldier
+    img: systems/blades68/styles/assets/icons/Icon.3_13.webp
+    type: base
+    origin: null
+    disabled: false
+    transfer: true
+    system:
+      changes:
+        - key: system.acquaintances_label
+          type: override
+          value: Shrewd Friends
+          priority: null
+          phase: initial
+    duration:
+      startTime: null
+    description: ''
+    tint: '#ffffff'
+    statuses: []
+    showIcon: 1
+    flags: {}
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

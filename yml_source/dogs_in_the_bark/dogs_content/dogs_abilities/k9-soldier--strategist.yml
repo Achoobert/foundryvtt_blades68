@@ -1,0 +1,18 @@
+_id: ef433dd11dab5a3e
+name: Strategist
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You gain +1d to Consort when you gather information on a target for a score. You get +1d to the engagement roll for
+    that operation.
+  class: K9 Soldier
+  class_default: K9 Soldier
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

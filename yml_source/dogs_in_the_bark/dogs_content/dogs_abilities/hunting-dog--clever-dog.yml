@@ -1,0 +1,16 @@
+_id: 833299d18e8dd3c5
+name: Clever Dog
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: Choose a special ability from another playbook.
+  class: Hunting Dog
+  class_default: Hunting Dog
+  price: '3'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}

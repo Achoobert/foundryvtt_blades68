@@ -1,0 +1,23 @@
+_id: 5bebfe4a4c1dee79
+name: Strelka
+type: npc
+img: icons/svg/mystery-man.svg
+system:
+  name: ''
+  description_short: an information-broker cat
+  description: ''
+  associated_class: K9 Soldier
+  associated_faction: ''
+  associated_crew_type: ''
+  notes: ''
+prototypeToken:
+  name: Strelka
+  actorLink: false
+  disposition: -1
+items: []
+effects: []
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

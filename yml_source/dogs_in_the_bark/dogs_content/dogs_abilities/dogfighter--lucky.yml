@@ -1,0 +1,18 @@
+_id: ede04139d216cbc7
+name: Lucky
+type: ability
+img: icons/svg/item-bag.svg
+system:
+  description: >-
+    You were bloody lucky to escape the pits with your life, and your luck limits are higher. Light: 5. Normal: 7.
+    Heavy: 8.
+  class: Dogfighter
+  class_default: Dogfighter
+  price: '1'
+  purchased: false
+effects: []
+folder: null
+sort: 0
+permission:
+  default: 0
+flags: {}
