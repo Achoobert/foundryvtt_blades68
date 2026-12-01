@@ -1,4 +1,4 @@
-$coin_width: 15px;
+$coin_width: 20px;
 $coin_height: 20px;
 $coin_margin: 3px;
 $coin_icon: url("assets/icons/money-stack.svg");
@@ -44,10 +44,10 @@ $coin_icon: url("assets/icons/money-stack.svg");
   @include coin_stacks;
 
   &.coins-hands {
-    width: 36px;
+    width: 2 * ($coin_width + $coin_margin);
   }
 
   &.coins-stashed {
-    width: 190px;
+    width: 10 * ($coin_width + $coin_margin);
   }
 }

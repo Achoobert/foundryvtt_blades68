@@ -64,6 +64,17 @@
     }
   }
 
+  // Pronoun/Look, Stacks beside them,
+  .header-identity {
+    align-items: flex-start;
+    gap: 6px;
+
+    .header-identity-text {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
   .pronouns-line,
   .look-line {
     margin-bottom: 4px;

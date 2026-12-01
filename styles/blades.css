@@ -118,6 +118,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: var(--spacer-4);
 }
 .blades68 .window-content > [data-application-part] {
   flex: 1;
@@ -747,7 +748,7 @@
 .blades68.crew.sheet .coins label {
   --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
-  width: 15px;
+  width: 20px;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
@@ -777,10 +778,10 @@
   --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .coins.coins-hands {
-  width: 36px;
+  width: 46px;
 }
 .blades68.crew.sheet .coins.coins-stashed {
-  width: 190px;
+  width: 230px;
 }
 .blades68.crew.sheet .item {
   justify-content: space-between;
@@ -926,7 +927,7 @@
 .blades68.crew.sheet .crew-coins label {
   --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
-  width: 15px;
+  width: 20px;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
@@ -956,7 +957,7 @@
   --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.crew.sheet .crew-coins {
-  max-width: 72px;
+  max-width: 92px;
 }
 .blades68.crew.sheet .crew-gambits {
   display: flex;
@@ -2271,7 +2272,7 @@
 .blades68.actor.pc * .coins label {
   --pip-color: var(--b68-pill-fill, #e2571e);
   height: 20px;
-  width: 15px;
+  width: 20px;
   border: none;
   margin-right: 3px;
   margin-bottom: 3px;
@@ -2301,10 +2302,10 @@
   --pip-color: var(--b68-pill-fill, #e2571e);
 }
 .blades68.actor.pc * .coins.coins-hands {
-  width: 36px;
+  width: 46px;
 }
 .blades68.actor.pc * .coins.coins-stashed {
-  width: 190px;
+  width: 230px;
 }
 .blades68.actor.pc * .header_subline .trait-line {
   flex-wrap: wrap;
@@ -2350,6 +2351,14 @@
 }
 .blades68.actor.pc * .header_subline .trait-line img {
   display: block;
+}
+.blades68.actor.pc * .header-identity {
+  align-items: flex-start;
+  gap: 6px;
+}
+.blades68.actor.pc * .header-identity .header-identity-text {
+  flex: 1;
+  min-width: 0;
 }
 .blades68.actor.pc * .pronouns-line,
 .blades68.actor.pc * .look-line {
@@ -3440,7 +3449,7 @@
 .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item {
   background: #dad1bc;
   border-color: #795c4a;
-  color: yellow;
+  color: black;
 }
 .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::before, .blades68.blades68-theme-dark.crew.sheet nav.tabs.folder-tabs > .item::after {
   border-color: #795c4a;
@@ -4437,3 +4446,5 @@ dialog.blades68-dialog .form-footer {
     transform: translate(2px, 1px);
   }
 }
+
+/*# sourceMappingURL=blades.css.map */

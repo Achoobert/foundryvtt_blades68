@@ -11,12 +11,31 @@
         <input type="text" id="character-{{_id}}-name" class="name" name="name" value="{{name}}" placeholder="{{localize 'BITD.Name'}}" aria-label="{{localize 'BITD.Name'}}">
       </div>
 
-      <div id="character-{{_id}}-pronouns-line" class="pronouns-line">
-        <input type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize 'BITD.Pronouns'}}">
-      </div>
+      <div class="flex-horizontal header-identity">
+        <div class="header-identity-text">
+          <div id="character-{{_id}}-pronouns-line" class="pronouns-line">
+            <input type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize 'BITD.Pronouns'}}">
+          </div>
 
-      <div id="character-{{_id}}-look-line" class="look-line">
-        <input type="text" name="system.look" value="{{system.look}}" placeholder="{{localize 'BITD.Look'}}">
+          <div id="character-{{_id}}-look-line" class="look-line">
+            <input type="text" name="system.look" value="{{system.look}}" placeholder="{{localize 'BITD.Look'}}">
+          </div>
+        </div>
+
+        <div id="character-{{_id}}-coins-hands">
+          <div class="stripe">
+            <b>{{#if blades68}}{{localize "B68.Stacks"}}{{else}}{{localize "BITD.Coin"}}{{/if}}</b>
+          </div>
+          <div class="coins coins-hands">
+            {{#multiboxes system.coins}}
+            <input type="radio" id="coins-{{_id}}-hands-0" name="system.coins" value="0" checked="checked">
+            {{#times_from 1 system.coins_max.hand}}
+            <input type="radio" id="coins-{{../_id}}-hands-{{this}}" name="system.coins" value="{{this}}">
+            <label class="radio-toggle" data-action="bid.radioToggle" for="coins-{{../_id}}-hands-{{this}}"></label>
+            {{/times_from}}
+            {{/multiboxes}}
+          </div>
+        </div>
       </div>
 
       <div id="character-{{_id}}-ability-short-list" class="ability-short-list">
@@ -49,21 +68,6 @@
       {{!-- Coins: inlined from templates/parts/coins.html (shared partial, not editable here)
             with bid.radioToggle wired onto the dot labels. --}}
       <div id="character-{{_id}}-coins" class="flex-horizontal">
-
-        <div id="character-{{_id}}-coins-hands">
-          <div class="stripe">
-            <b>{{#if blades68}}{{localize "B68.Stacks"}}{{else}}{{localize "BITD.Coin"}}{{/if}}</b>
-          </div>
-          <div class="coins coins-hands">
-            {{#multiboxes system.coins}}
-            <input type="radio" id="coins-{{_id}}-hands-0" name="system.coins" value="0" checked="checked">
-            {{#times_from 1 system.coins_max.hand}}
-            <input type="radio" id="coins-{{../_id}}-hands-{{this}}" name="system.coins" value="{{this}}">
-            <label class="radio-toggle" data-action="bid.radioToggle" for="coins-{{../_id}}-hands-{{this}}"></label>
-            {{/times_from}}
-            {{/multiboxes}}
-          </div>
-        </div>
 
         <div id="coins-{{_id}}-coins-stashed">
           <div class="stripe">
