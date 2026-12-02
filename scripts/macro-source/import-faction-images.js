@@ -196,5 +196,12 @@
     if (wasLocked) await pack.configure({ locked: true });
   }
 
+  // The example "Faction Status" actor embeds its own faction copies; keep their art in step.
+  if (updated) {
+    const { syncExampleFactionStatusImages } = await import(
+      foundry.utils.getRoute(`systems/${SYSTEM_ID}/module/pdf-import/attach-existing-images.js`)
+    );
+    await syncExampleFactionStatusImages();
+  }
   ui.notifications.info(`Updated ${updated} faction image${updated === 1 ? "" : "s"}.`);
 })();

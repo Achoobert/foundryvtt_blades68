@@ -57,7 +57,7 @@ export const registerSystemSettings = function () {
     hint: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Hint"),
     config: true,
     scope: "world",
-    type: new foundry.data.fields.ColorField({ initial: "#e9e4ce" }),
+    type: new foundry.data.fields.ColorField({ initial: "#3b3b3b" }),
     onChange: applySheetBackgroundColor,
   });
 
@@ -68,7 +68,7 @@ export const registerSystemSettings = function () {
     scope: "world",
     type: Number,
     range: { min: 0, max: 1, step: 0.05 },
-    default: 0.75,
+    default: 0.65,
     onChange: applySheetBackgroundColor,
   });
 
@@ -253,8 +253,8 @@ export const registerSystemSettings = function () {
 };
 
 export function applySheetBackgroundColor() {
-  const hex = game.settings.get("blades68", "SheetBackgroundColor") || "#382c93";
-  const opacity = game.settings.get("blades68", "SheetBackgroundOpacity") ?? 0.9;
+  const hex = game.settings.get("blades68", "SheetBackgroundColor") || "#3b3b3b";
+  const opacity = game.settings.get("blades68", "SheetBackgroundOpacity") ?? 0.65;
   const rgba = foundry.utils.Color.from(hex).toRGBA(opacity);
   document.documentElement.style.setProperty("--blades68-sheet-bg", rgba);
 }
