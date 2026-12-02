@@ -12,9 +12,16 @@ export class BladesSheet extends BaseActorSheet {
     this.element.toggleClass("blades68-theme", sheetTheme === "classic");
     this.element.toggleClass("blades68-theme-light", sheetTheme === "light");
     this.element.toggleClass("blades68-theme-dark", sheetTheme === "dark");
+    const rulesMode = game.settings.get("blades68", "Blades68Mode");
+    this.element.toggleClass("dogs-mode", rulesMode === "dogs");
+    this.element.toggleClass("bitd-mode", rulesMode === "bitd");
     this.element.toggleClass(
       "sharp-icons",
       game.settings.get("blades68", "PipIconStyle") === "sharp",
+    );
+    this.element.toggleClass(
+      "meat-icons",
+      game.settings.get("blades68", "PipIconStyle") === "meat",
     );
     this.element.toggleClass(
       "plain-icons",

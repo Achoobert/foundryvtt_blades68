@@ -81,6 +81,7 @@ export const registerSystemSettings = function () {
     choices: {
       pill: game.i18n.localize("BITD.Settings.PipIconStyle.Pill"),
       sharp: game.i18n.localize("BITD.Settings.PipIconStyle.Sharp"),
+      meat: game.i18n.localize("BITD.Settings.PipIconStyle.Meat"),
       plain: game.i18n.localize("BITD.Settings.PipIconStyle.Plain"),
       square: game.i18n.localize("BITD.Settings.PipIconStyle.Square"),
     },

@@ -54,8 +54,14 @@ $hover-brightness: 0.8;
     @import "import/blades68-theme-dark.scss";
   }
 
+  @import "import/coin-icons.scss";
+
   &.sharp-icons {
     @import "import/sharp-icons.scss";
+  }
+
+  &.meat-icons {
+    @import "import/meat-icons.scss";
   }
 
   &.plain-icons {
