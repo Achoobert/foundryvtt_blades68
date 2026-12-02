@@ -2338,6 +2338,7 @@
   display: flex;
   align-items: center;
   margin-bottom: 0;
+  width: auto;
 }
 .blades68.actor.pc * .header_subline .trait-line .item-control,
 .blades68.actor.pc * .header_subline .trait-line .crew-delete {
