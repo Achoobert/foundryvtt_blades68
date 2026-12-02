@@ -11,6 +11,7 @@
 
 const SYSTEM_ID = "blades68";
 const PACK_ID = `${SYSTEM_ID}.blades68_factions`;
+const EXAMPLE_PACK_ID = `${SYSTEM_ID}.blades68_example_characters`;
 const UPLOAD_DIR = "blades68";
 const MAP_SUBDIR = "maps";
 const SCENE_NAME = "Doskvol City Map";
@@ -81,6 +82,52 @@ export async function attachExistingFactionImages() {
   } finally {
     if (wasLocked) await pack.configure({ locked: true });
   }
+  await syncExampleFactionStatusImages();
+  return updated;
+}
+
+async function withUnlockedPack(pack, fn) {
+  const wasLocked = pack.locked;
+  if (wasLocked) await pack.configure({ locked: false });
+  try {
+    return await fn();
+  } finally {
+    if (wasLocked) await pack.configure({ locked: true });
+  }
+}
+
+/**
+ * The example "Faction Status" actor embeds copies of the compendium
+ * factions, taken when the packs were built - so they keep the placeholder
+ * art after an import updates the Factions compendium. Copy each faction's
+ * current compendium img onto its embedded twin, matched by name.
+ * Returns how many embedded items changed.
+ */
+export async function syncExampleFactionStatusImages() {
+  const factionPack = game.packs.get(PACK_ID);
+  const examplePack = game.packs.get(EXAMPLE_PACK_ID);
+  if (!factionPack || !examplePack) return 0;
+
+  const imgByName = new Map(
+    (await factionPack.getDocuments())
+      .filter((item) => item.type === "faction")
+      .map((item) => [normalize(item.name), item.img]),
+  );
+  const actors = (await examplePack.getDocuments()).filter((actor) => actor.type === "factions");
+
+  let updated = 0;
+  await withUnlockedPack(examplePack, async () => {
+    for (const actor of actors) {
+      const updates = actor.items
+        .filter((item) => item.type === "faction")
+        .map((item) => ({ item, img: imgByName.get(normalize(item.name)) }))
+        .filter(({ item, img }) => img && item.img !== img)
+        .map(({ item, img }) => ({ _id: item.id, img }));
+      if (!updates.length) continue;
+      await actor.updateEmbeddedDocuments("Item", updates);
+      updated += updates.length;
+    }
+  });
   return updated;
 }
 
