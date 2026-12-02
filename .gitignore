@@ -10,3 +10,7 @@ tests/e2e/cypress/screenshots/
 tests/e2e/cypress/downloads/
 # Generated Foundry compendium packs (built from yml_source/ for dist only)
 /packs/
+# my local scripts
+convert_image.sh
+*.kra
+

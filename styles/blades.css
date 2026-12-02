@@ -739,6 +739,8 @@
   /*
    * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
    * from --pip-color: filled up to the checked value, empty after it.
+   * The icon follows the Blades68Mode setting via --b68-coin-icon (see
+   * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
    */
 }
 .blades68.crew.sheet .coins {
@@ -755,7 +757,7 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
+  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -934,7 +936,7 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
+  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -2263,6 +2265,8 @@
   /*
    * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
    * from --pip-color: filled up to the checked value, empty after it.
+   * The icon follows the Blades68Mode setting via --b68-coin-icon (see
+   * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
    */
 }
 .blades68.actor.pc * .coins {
@@ -2279,7 +2283,7 @@
   vertical-align: middle;
   background-image: none;
   background-color: var(--pip-color);
-  mask: url("assets/icons/money-stack.svg") no-repeat center/contain;
+  mask: var(--b68-coin-icon, url("assets/icons/money-stack.svg")) no-repeat center/contain;
   transition: filter 0.2s;
   cursor: pointer;
 }
@@ -3461,6 +3465,19 @@
   background: #e9e4ce;
   border-color: #795c4a;
 }
+.blades68 {
+  /*
+   * Coin / stash pip icon per rules mode (Blades68Mode setting, toggled as a
+   * class on the sheet root in module/blades-sheet.js and module/compat.js).
+   * Blades '68 and Imported keep the default money stack from coins.scss.
+   */
+}
+.blades68.dogs-mode {
+  --b68-coin-icon: url("assets/icons/meat.svg");
+}
+.blades68.bitd-mode {
+  --b68-coin-icon: url("assets/icons/gold-bar.svg");
+}
 .blades68.sharp-icons {
   /*
    * Sharp pip icon style: knives instead of pills.
@@ -3474,6 +3491,20 @@
   --b68-pill-icon: url("assets/icons/bowie-knife_blade.svg");
   --b68-pill-rotate: -35deg;
   --b68-pill-scale: 0.75;
+}
+.blades68.meat-icons {
+  /*
+   * Meat pip icon style: meat on the bone instead of pills.
+   * Applied only when the sheet root also carries .meat-icons
+   * (toggled via the "PipIconStyle" world setting, see module/blades-sheet.js).
+   * Swaps the icon used by the toothradio_icon mixins (see mixin.scss). Key pips
+   * keep their key icon.
+   */
+}
+.blades68.meat-icons {
+  --b68-pill-icon: url("assets/icons/meat.svg");
+  --b68-pill-rotate: -45deg;
+  --b68-pill-scale: 0.9;
 }
 .blades68.plain-icons {
   /*
@@ -4446,5 +4477,3 @@ dialog.blades68-dialog .form-footer {
     transform: translate(2px, 1px);
   }
 }
-
-/*# sourceMappingURL=blades.css.map */

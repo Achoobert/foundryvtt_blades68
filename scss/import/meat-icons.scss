@@ -1,0 +1,15 @@
+/*
+ * Meat pip icon style: meat on the bone instead of pills.
+ * Applied only when the sheet root also carries .meat-icons
+ * (toggled via the "PipIconStyle" world setting, see module/blades-sheet.js).
+ * Swaps the icon used by the toothradio_icon mixins (see mixin.scss). Key pips
+ * keep their key icon.
+ */
+
+& {
+  --b68-pill-icon: url("assets/icons/meat.svg");
+  // The bone runs corner to corner at 45 degrees; stand it up so the long
+  // axis fills the tall pip slot.
+  --b68-pill-rotate: -45deg;
+  --b68-pill-scale: 0.9;
+}

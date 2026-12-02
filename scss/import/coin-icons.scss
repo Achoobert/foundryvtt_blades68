@@ -1,0 +1,13 @@
+/*
+ * Coin / stash pip icon per rules mode (Blades68Mode setting, toggled as a
+ * class on the sheet root in module/blades-sheet.js and module/compat.js).
+ * Blades '68 and Imported keep the default money stack from coins.scss.
+ */
+
+&.dogs-mode {
+  --b68-coin-icon: url("assets/icons/meat.svg");
+}
+
+&.bitd-mode {
+  --b68-coin-icon: url("assets/icons/gold-bar.svg");
+}

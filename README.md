@@ -50,19 +50,38 @@ Local `npm run watch` / `npm run dev` rebuild packs from YAML before syncing int
 
 ## Screenshots
 
-### Character Sheet, Crew Sheet and Clock
+### Character Sheet
 
-![alt screen][screenshot_all]
-![alt screen][industrial_clock]
+![alt screen][character_sheet]
 
-### Compendium
+### Crew Sheet
 
-![alt screen][screenshot_compendium]
+![alt screen][crew_sheet]
+![alt screen][crew_abilities]
+![alt screen][hull_special]
+
+### NPCs and Factions
+
+![alt screen][npc_sheet]
+![alt screen][faction_relationships]
 
 ### Rolls
 
 ![alt screen][screenshot_roll_1]
 ![alt screen][screenshot_roll_2]
+![alt screen][chat_cards_3]
+
+### Clocks
+
+![alt screen][industrial_clock]
+
+### Pause Screen
+
+![alt screen][pause_screen]
+
+### Compendium
+
+![alt screen][screenshot_compendium]
 
 ### PDF import
 
@@ -91,10 +110,20 @@ Local `npm run watch` / `npm run dev` rebuild packs from YAML before syncing int
 - Some assets were taken from here (thank you timdenee and joesinghaus): <https://github.com/joesinghaus/Blades-in-the-Dark>
 - Some icons are from <https://game-icons.net/>, licensed under CC BY 3.0 (<https://creativecommons.org/licenses/by/3.0/>):
   - [Bowie knife](https://game-icons.net/1x1/skoll/bowie-knife.html) by Skoll (modified)
+  - [Gold bar](https://game-icons.net/1x1/willdabeast/gold-bar.html) by Willdabeast
   - [Key](https://game-icons.net/1x1/sbed/key.html) by sbed
+  - [Meat](https://game-icons.net/1x1/lorc/meat.html) by Lorc
+  - [Money stack](https://game-icons.net/1x1/delapouite/money-stack.html) by Delapouite
   - [Pill](https://game-icons.net/1x1/lorc/pill.html) by Lorc
 
-[screenshot_all]: ./info_images/screenshot_all.webp "screenshot_all"
+[character_sheet]: ./info_images/character_sheet.webp "character sheet"
+[crew_sheet]: ./info_images/crew_sheet.webp "crew sheet"
+[crew_abilities]: ./info_images/crew_abilities.webp "crew abilities"
+[hull_special]: ./info_images/hull_special.webp "hull special abilities"
+[npc_sheet]: ./info_images/npc_sheet.webp "NPC sheet"
+[faction_relationships]: ./info_images/faction_relationships.webp "faction relationships"
+[chat_cards_3]: ./info_images/chat_cards_3.webp "roll chat cards"
+[pause_screen]: ./info_images/pause_screen.webp "pause screen"
 [industrial_clock]: ./info_images/industrial_clocks.webp "industrial clocks from old dog games"
 [screenshot_compendium]: ./info_images/screenshot_compendium.webp "screenshot_compendium"
 [screenshot_roll_1]: ./info_images/screenshot_roll_1.webp "screenshot_roll_1"
