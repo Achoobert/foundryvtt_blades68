@@ -1,4 +1,10 @@
 import { BladesItemData } from "../item.js";
+import {
+  b68EdgesList,
+  b68FlawsList,
+  isBlades68Mode,
+  mergeCohortList,
+} from "../../blades68-cohort.js";
 
 const { fields } = foundry.data;
 
@@ -161,5 +167,12 @@ export class CohortItemData extends BladesItemData {
 
     if (!this.scale_override) this.scale = scale;
     if (!this.quality_override) this.quality = quality;
+
+    // Blades '68 has its own edge and flaw list (p.94). Swap it in at display
+    // time so stored cohorts keep their picks and other modes are untouched.
+    if (isBlades68Mode()) {
+      this.edges_list = mergeCohortList(b68EdgesList(), this.edges_list);
+      this.flaws_list = mergeCohortList(b68FlawsList(), this.flaws_list);
+    }
   }
 }

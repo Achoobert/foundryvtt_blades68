@@ -5,7 +5,7 @@
       <div class="item-sheet-open">
 		{{name}}, 
         {{#if (eq system.cohort "Gang")}}
-          Gang of {{#each system.gang_type as |gang_type key|}}{{gang_type}} {{/each}}
+          Gang of {{#each system.gang_type as |gang_type key|}}{{#with (lookup ../system.gang_type_list gang_type)}}{{localize label}}{{else}}{{gang_type}}{{/with}} {{/each}}
         {{else if (eq system.cohort "Expert")}}
           {{system.cohort}} {{system.expert_type}}
         {{/if}}

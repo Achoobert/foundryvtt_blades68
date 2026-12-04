@@ -129,6 +129,12 @@ command: |
       }
     }
 
+    // Embed the class item itself so its active effects (e.g. Hull's Drain
+    // label and +1 box) apply. Replace any class the actor already has.
+    const oldClassIds = actor.items.filter(i => i.type === "class").map(i => i.id);
+    if (oldClassIds.length) await actor.deleteEmbeddedDocuments("Item", oldClassIds);
+    itemsToCreate.unshift(classItem.toObject());
+
     if (itemsToCreate.length) await actor.createEmbeddedDocuments("Item", itemsToCreate);
 
     // --- Contacts: create NPC actors in PC_contacts/<actor name>, link as acquaintances ---

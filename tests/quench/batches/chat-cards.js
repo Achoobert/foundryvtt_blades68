@@ -16,6 +16,12 @@ export default function register(quench) {
       const tracker = createdDocsTracker();
 
       after(async () => {
+        // Foundry animates each new chat message into the notification pane
+        // (~350ms) and then looks the card up again by id. Deleting the message
+        // mid-animation makes that lookup return null and throws an unhandled
+        // "Cannot set properties of null (setting 'hidden')" in core, which
+        // fails the whole Cypress run. Let the animation finish first.
+        await new Promise((resolve) => setTimeout(resolve, 1000));
         await tracker.cleanup();
       });
 

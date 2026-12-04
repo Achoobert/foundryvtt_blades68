@@ -149,6 +149,7 @@ export async function createScenesFromExistingMaps() {
 
   const SceneClass = foundry.documents?.Scene ?? Scene;
   const gridless = CONST?.GRID_TYPES?.GRIDLESS ?? 0;
+  const levelId = SceneClass.metadata?.defaultLevelId ?? "defaultLevel0000";
 
   const sceneData = [];
   for (const page of pages) {
@@ -163,11 +164,12 @@ export async function createScenesFromExistingMaps() {
     }
     sceneData.push({
       name,
-      background: { src: page.path },
+      // Foundry v14 keeps scene art on a Level; a top-level `background` is dropped.
+      initialLevel: levelId,
+      levels: [{ _id: levelId, name: "Level", background: { src: page.path, color: "#000000" } }],
       width: size.width,
       height: size.height,
       padding: 0,
-      backgroundColor: "#000000",
       grid: { type: gridless, size: 100 },
       tokenVision: false,
       fog: { exploration: false },

@@ -96,7 +96,8 @@ export default function register(quench) {
             );
             for (const scene of newScenes) {
               assert.isTrue(scene.name.startsWith(SCENE_PREFIX), `unexpected scene ${scene.name}`);
-              assert.include(mapFiles, scene.background.src);
+              // Foundry v14 keeps scene art on the scene's first level, not scene.background.
+              assert.include(mapFiles, scene.initialLevel?.background?.src);
             }
           } finally {
             for (const id of createdSceneIds.splice(0)) await game.scenes.get(id)?.delete();
