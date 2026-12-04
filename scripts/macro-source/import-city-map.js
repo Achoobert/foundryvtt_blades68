@@ -62,6 +62,7 @@
 
   const SceneClass = foundry.documents?.Scene ?? Scene;
   const gridless = CONST?.GRID_TYPES?.GRIDLESS ?? 0;
+  const levelId = SceneClass.metadata?.defaultLevelId ?? "defaultLevel0000";
   const pages = [];
 
   for (let pageNumber = 1; pageNumber <= pdfDoc.numPages; pageNumber++) {
@@ -91,11 +92,12 @@
   const sceneData = pages
     .map((page) => ({
       name: pages.length > 1 ? `${SCENE_NAME} (${page.pageNumber})` : SCENE_NAME,
-      background: { src: page.path },
+      // Foundry v14 keeps scene art on a Level; a top-level `background` is dropped.
+      initialLevel: levelId,
+      levels: [{ _id: levelId, name: "Level", background: { src: page.path, color: "#000000" } }],
       width: page.width,
       height: page.height,
       padding: 0,
-      backgroundColor: "#000000",
       grid: { type: gridless, size: 100 },
       tokenVision: false,
       fog: { exploration: false },
