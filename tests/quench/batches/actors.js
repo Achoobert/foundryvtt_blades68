@@ -267,6 +267,34 @@ export default function register(quench) {
           }
         });
 
+        it("syncClassEffectsFromCompendium restores Drain on an old Hull class item", async function () {
+          requireSystemActive();
+          const pack = game.packs.get("blades68.blades68_classes");
+          const hull = (await pack.getDocuments()).find((doc) => doc.name === "Hull");
+          assert.isOk(hull, "Hull should be in the blades68 classes pack");
+
+          const character = tracker.track(
+            await Actor.create({ name: "Quench Old Hull PC", type: "character" }),
+          );
+          // Simulate a Hull embedded before the class had its Drain effects.
+          const stale = hull.toObject();
+          stale.effects = [];
+          await character.createEmbeddedDocuments("Item", [stale]);
+          if (game.settings.get("blades68", "Blades68Mode") === "blades68") {
+            await trackHullContacts(character);
+          }
+          assert.equal(character.system.stress.name, "BITD.Stress");
+          assert.equal(Number(character.system.stress.max), 9);
+
+          const added = await BladesHelpers.syncClassEffectsFromCompendium(character);
+          assert.equal(added, hull.effects.size, "should add every missing class effect");
+          assert.equal(character.system.stress.name, "BITD.Drain");
+          assert.equal(Number(character.system.stress.max), 10);
+
+          const again = await BladesHelpers.syncClassEffectsFromCompendium(character);
+          assert.equal(again, 0, "rerun should add nothing");
+        });
+
         it("Hull class renames stress to Drain and adds +1 stress box", async function () {
           requireSystemActive();
           const pack = game.packs.get("blades68.blades68_classes");

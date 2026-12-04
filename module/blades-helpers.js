@@ -804,6 +804,56 @@ export class BladesHelpers {
    * Idempotent: reuses an existing vice/contacts by name and only appends links once.
    * @param {Actor} actor - character actor that just gained the Hull class
    */
+  /**
+   * Load every class from the system's class packs, current mode's pack first,
+   * so a name lookup prefers the class the world is actually using.
+   */
+  static async loadCompendiumClasses() {
+    const mode = game.settings.get("blades68", "Blades68Mode");
+    const packNames = [
+      this.getModePackName("class", mode),
+      "blades68_classes",
+      "dogs_classes",
+      "class",
+    ];
+    const classes = [];
+    for (const name of new Set(packNames)) {
+      const pack = game.packs.get(`blades68.${name}`);
+      if (!pack) continue;
+      classes.push(...(await pack.getDocuments()));
+    }
+    return classes;
+  }
+
+  /**
+   * Add any active effects the compendium class has that the actor's embedded
+   * class item is missing (e.g. a Hull embedded before its Drain effects
+   * existed). Existing effects are never changed or removed.
+   * @returns {Promise<number>} how many effects were added
+   */
+  static async syncClassEffectsFromCompendium(actor, compendiumClasses = null) {
+    if (actor?.type !== "character") return 0;
+    const owned = actor.items.filter((i) => i.type === "class");
+    if (!owned.length) return 0;
+    compendiumClasses ??= await this.loadCompendiumClasses();
+
+    let added = 0;
+    for (const item of owned) {
+      const sourceUuid = item._stats?.compendiumSource;
+      const source =
+        (sourceUuid && compendiumClasses.find((c) => c.uuid === sourceUuid)) ||
+        compendiumClasses.find((c) => c.name === item.name);
+      if (!source) continue;
+      const missing = source.effects
+        .filter((effect) => !item.effects.has(effect.id))
+        .map((effect) => effect.toObject());
+      if (!missing.length) continue;
+      await item.createEmbeddedDocuments("ActiveEffect", missing, { keepId: true });
+      added += missing.length;
+    }
+    return added;
+  }
+
   static async setupHullOnProgram(actor) {
     if (!actor || actor.type !== "character") {
       return;

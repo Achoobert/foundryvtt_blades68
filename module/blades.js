@@ -506,6 +506,20 @@ Hooks.once("ready", async function () {
     }
   }
 
+  // Class items embedded before a class gained new effects (e.g. Hull's Drain
+  // label and +1 box) keep their old copy; fill in what's missing.
+  if (game.user.isActiveGM) {
+    const characters = game.actors.filter(
+      (a) => a.type === "character" && a.items.some((i) => i.type === "class"),
+    );
+    if (characters.length) {
+      const classes = await BladesHelpers.loadCompendiumClasses();
+      for (const actor of characters) {
+        await BladesHelpers.syncClassEffectsFromCompendium(actor, classes);
+      }
+    }
+  }
+
   await preloadHandlebarsTemplates();
   await applyTokenAutoRotateDefault();
   await importExistingImagesOnce();
