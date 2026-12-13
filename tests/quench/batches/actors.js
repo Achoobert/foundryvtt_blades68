@@ -832,6 +832,35 @@ export default function register(quench) {
           assert.isFalse(actor.system.over_load);
         });
 
+        it("drops coin load to 0 while an Unsafe Stash is checked", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+          for (const packName of ["blades68.item", "blades68.blades68_items"]) {
+            const pack = game.packs.get(packName);
+            assert.isOk(pack, `${packName} pack should exist`);
+            const stash = (await pack.getDocuments()).find((doc) => doc.name === "Unsafe Stash");
+            assert.isOk(stash, `Unsafe Stash should be in ${packName}`);
+            assert.isTrue(stash.system.no_coin_load);
+            assert.equal(stash.system.class, "", "listed under General");
+          }
+
+          const pack = game.packs.get("blades68.blades68_items");
+          const stash = (await pack.getDocuments()).find((doc) => doc.name === "Unsafe Stash");
+          const actor = await gearActor("Quench Unsafe Stash PC", 1, 2);
+          await actor.update({ "system.coins": [3] });
+          assert.equal(actor.system.coin_load, 3);
+
+          const [owned] = await actor.createEmbeddedDocuments("Item", [stash.toObject()]);
+          assert.equal(actor.system.coin_load, 3, "unchecked stash does nothing");
+
+          await owned.update({ "system.equipped": true });
+          assert.equal(actor.system.coin_load, 0);
+          assert.equal(actor.system.loadout, 2, "gear only, coin is stashed");
+
+          await owned.update({ "system.equipped": false });
+          assert.equal(actor.system.coin_load, 3, "coin weight returns when unchecked");
+        });
+
         it("names the crew upgrade behind an add_load bonus", async function () {
           this.timeout(10000);
           requireSystemActive();

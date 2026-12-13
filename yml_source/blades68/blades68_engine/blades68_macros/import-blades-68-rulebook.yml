@@ -1,0 +1,18 @@
+_id: 19c95dc80e8fd61c
+name: Import Blades '68 Rulebook
+type: script
+author: ''
+img: icons/sundries/books/book-red-exclamation.webp
+scope: global
+command: |
+  // Import Blades '68 Rulebook
+  // This system does not ship the Blades '68 books. A GM who owns them picks
+  // their own PDFs; they are read in the browser and turned into world
+  // content: the People roll tables (rulebook) and the BLUE Files factions
+  // with their art. Code: module/pdf-import/rulebook-import.js
+  await game.blades.rulebook.importRulebook();
+folder: null
+sort: 0
+ownership:
+  default: 0
+flags: {}

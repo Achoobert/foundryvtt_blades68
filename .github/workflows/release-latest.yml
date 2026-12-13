@@ -1,24 +1,25 @@
-# Builds a rolling "latest" GitHub Release on every push to the default
-# branch. The packaged system.json is the repo file with a single field
-# changed: version, whose patch segment continues from the previously
-# released artifact. The repo file is not committed back.
+# Publishes a new GitHub Release on every push to the default branch. Each
+# release is tagged with its version (e.g. 7.0.4) and old releases are kept.
+# The packaged system.json is the repo file with its version changed (patch
+# continues from the previously released artifact), and its manifest/download
+# URLs pointed at the new release. The repo file is not committed back.
 #
-# This complements main.yml (which packages a specific, manually-published
-# GitHub Release). This workflow instead gives players a stable
-# "Install Module" URL that always points at the newest build off the
-# default branch:
+# Each new release is marked "latest", so players get a stable "Install
+# Module" URL that always points at the newest build off the default branch:
 #   https://github.com/<repo>/releases/latest/download/system.json
 
-name: Build Rolling Latest Release
+name: Build Latest Release
 
 on:
   push:
     branches:
       - main
 
+# Queue runs instead of cancelling them. Each run reads the previous release
+# to pick its version number, so two runs must not overlap.
 concurrency:
   group: release-latest
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -84,13 +85,20 @@ jobs:
           echo "released=${released_version}" >> "$GITHUB_OUTPUT"
           echo "next=${next}" >> "$GITHUB_OUTPUT"
 
-      # Stamp version onto the working-tree system.json *before* zip so both
-      # the standalone artifact and the copy inside system.zip match.
-      # Manifest/download and all other fields stay as committed.
+      # Stamp version and the versioned download URL onto the working-tree
+      # system.json *before* zip so both the standalone artifact and the copy
+      # inside system.zip match. The manifest stays on releases/latest so
+      # installed copies can check for updates; download points at this
+      # exact release so it always fetches the matching zip.
       - name: Update system.json and Create Module Archive
         run: |
-          jq --arg version "${{ steps.bump_version.outputs.next }}" \
-             '.version = $version' \
+          version="${{ steps.bump_version.outputs.next }}"
+          repo="https://github.com/${{ github.repository }}"
+
+          jq --arg version "$version" \
+             --arg manifest "$repo/releases/latest/download/system.json" \
+             --arg download "$repo/releases/download/$version/system.zip" \
+             '.version = $version | .manifest = $manifest | .download = $download' \
              system.json > system.json.tmp
           mv system.json.tmp system.json
 
@@ -112,18 +120,17 @@ jobs:
             images/                              \
             lang/
 
-          unzip -p ./system.zip system.json | jq -e --arg version "${{ steps.bump_version.outputs.next }}" \
+          unzip -p ./system.zip system.json | jq -e --arg version "$version" \
             '.version == $version'
 
-      - name: Update Rolling "latest" Release
+      - name: Create Release
         uses: ncipollo/release-action@v1
         with:
           allowUpdates: true
-          replacesArtifacts: true
           makeLatest: true
-          tag: latest
           commit: ${{ github.sha }}
-          name: "Latest (${{ steps.bump_version.outputs.next }})"
-          body: "Automated rolling build from ${{ github.repository }}@${{ github.sha }}."
+          name: ${{ steps.bump_version.outputs.next }}
+          tag: ${{ steps.bump_version.outputs.next }}
+          body: "Automated build from ${{ github.repository }}@${{ github.sha }}."
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: './system.json, ./system.zip'
+          artifacts: "./system.json, ./system.zip"

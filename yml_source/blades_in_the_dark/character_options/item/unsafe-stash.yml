@@ -1,0 +1,14 @@
+_id: UnsafeStash0001x
+name: Unsafe Stash
+permission:
+  default: 0
+type: item
+img: icons/commodities/currency/coins-plain-stack-gold-yellow.webp
+system:
+  class: ''
+  load: '0'
+  no_coin_load: true
+  description: >-
+    You are keeping your coin in an unsafe location. Tell your GM where it is. It might still be there when you finish the score. This removes carried coin weight from your load. And likely your character. Why aren't you using a vault?
+sort: 0
+flags: {}

@@ -7,6 +7,8 @@ import registerCrewTypes from "./batches/crew-types.js";
 import registerPrison from "./batches/prison.js";
 import registerChatCards from "./batches/chat-cards.js";
 import registerShatteredIslesNames from "./batches/shattered-isles-names.js";
+import registerShatteredIslesNpc from "./batches/shattered-isles-npc.js";
+import registerRulebookImport from "./batches/rulebook-import.js";
 import registerImageEdit from "./batches/image-edit.js";
 import registerTokenActionHud from "./batches/token-action-hud.js";
 import registerFactionSheet from "./batches/faction-sheet.js";
@@ -23,6 +25,8 @@ const BATCH_REGISTRARS = [
   registerPrison,
   registerChatCards,
   registerShatteredIslesNames,
+  registerShatteredIslesNpc,
+  registerRulebookImport,
   registerImageEdit,
   registerTokenActionHud,
   registerFactionSheet,

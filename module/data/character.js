@@ -381,9 +381,19 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
    * Coin on your person is 1 load each. Only the Coin track counts -- Stash
    * (system.coins_stashed) is money at the lair and has no weight. system.coins
    * is an ArrayField driven by the `multiboxes` radio helper, so the marked
-   * amount is the largest entry rather than a plain number.
+   * amount is the largest entry rather than a plain number. A checked
+   * (equipped) item with system.no_coin_load (Unsafe Stash) drops coin load to
+   * 0: the coin is hidden somewhere, not on your person.
    */
   _computeCoinLoad() {
+    const items = this.parent?.items;
+    const stashed = items?.some(
+      (i) =>
+        i.type === "item" &&
+        i.system?.no_coin_load &&
+        (i.system?.equipped || i.system?.bonus_equipped),
+    );
+    if (stashed) return 0;
     const coins = this.coins;
     const values = Array.isArray(coins) ? coins : [coins];
     let marked = 0;

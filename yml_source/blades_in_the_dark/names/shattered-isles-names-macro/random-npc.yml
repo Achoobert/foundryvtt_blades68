@@ -1,0 +1,7 @@
+_id: rNdNpcMacroSi68x
+name: 'Random NPC'
+type: script
+scope: global
+img: icons/environment/people/commoner.webp
+command: await game.blades.names.createRandomNpc();
+flags: {}

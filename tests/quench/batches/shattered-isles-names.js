@@ -3,15 +3,17 @@ import { requireSystemActive } from "../helpers.js";
 const ROLLTABLE_PACK = "blades68.shattered-isles-names";
 const MACRO_PACK = "blades68.shattered-isles-names-macro";
 const EXPECTED_TABLE_COUNT = 26;
-const EXPECTED_MACRO_COUNT = 26;
+const EXPECTED_MACRO_COUNT = 27;
 
 // Family-name tables roll 1d100; every other table rolls 1d36.
 const tableSize = (table) => (table.name.endsWith("Family Name") ? 100 : 36);
 
-function parseRollTableUuids(command) {
-  const matches = command.matchAll(/Compendium\.([\w-]+)\.([\w-]+)\.RollTable\.([A-Za-z0-9]+)/g);
-  return Array.from(matches, ([, system, pack, id]) => ({ pack: `${system}.${pack}`, id }));
-}
+const NAMER_CALL = /applyRandomName\("([\w-]+)", "(male|female)", "(actor|token)"\)/;
+const NON_NAMERS = new Set([
+  "Reset Token Name",
+  "NPC Flavor Assigner: Trait/Interest/Goal/Look/Method",
+  "Random NPC",
+]);
 
 export default function register(quench) {
   quench.registerBatch(
@@ -73,7 +75,7 @@ export default function register(quench) {
           }
         });
 
-        it(`ships ${EXPECTED_MACRO_COUNT} macros (24 namers + reset)`, function () {
+        it(`ships ${EXPECTED_MACRO_COUNT} macros (24 namers + reset + flavor + random NPC)`, function () {
           assert.lengthOf(
             macros,
             EXPECTED_MACRO_COUNT,
@@ -86,30 +88,32 @@ export default function register(quench) {
           }
         });
 
-        it("every namer macro points at tables that actually exist in the roll table pack", function () {
-          const tableIds = new Set(tables.map((t) => t.id));
-          const namers = macros.filter(
-            (m) =>
-              m.name !== "Reset Token Name" &&
-              m.name !== "NPC Flavor Assigner: Trait/Interest/Goal/Look/Method",
-          );
-          assert.lengthOf(namers, EXPECTED_MACRO_COUNT - 2, "expected 24 actor/token namer macros");
+        it("every namer macro calls applyRandomName with a known culture", function () {
+          const { CULTURES } = game.blades.names;
+          const namers = macros.filter((m) => !NON_NAMERS.has(m.name));
+          assert.lengthOf(namers, 24, "expected 24 actor/token namer macros");
 
           for (const macro of namers) {
-            const refs = parseRollTableUuids(macro.command);
-            assert.isAbove(
-              refs.length,
-              0,
-              `${macro.name} should reference at least one roll table`,
-            );
+            const match = macro.command.match(NAMER_CALL);
+            assert.isOk(match, `${macro.name} should call game.blades.names.applyRandomName`);
+            const [, culture, gender, target] = match;
+            assert.property(CULTURES, culture, `${macro.name} uses unknown culture "${culture}"`);
+            const kind = macro.name.startsWith("Actor Namer") ? "actor" : "token";
+            assert.equal(target, kind, `${macro.name} should target ${kind}`);
+            const label = gender === "female" ? "Female" : "Male";
+            assert.include(macro.name, `: ${label} `, `${macro.name} should roll ${gender} names`);
+          }
+        });
 
-            for (const { pack, id } of refs) {
-              assert.equal(pack, ROLLTABLE_PACK, `${macro.name} should target ${ROLLTABLE_PACK}`);
-              assert.isTrue(
-                tableIds.has(id),
-                `${macro.name} references RollTable "${id}" which is missing from ${ROLLTABLE_PACK}`,
-              );
-            }
+        it("every table the namer API uses exists in the roll table pack", function () {
+          const { CULTURES, FLAVOR_TABLES } = game.blades.names;
+          const tableIds = new Set(tables.map((t) => t.id));
+          const ids = [
+            ...Object.values(CULTURES).flatMap((c) => [c.male, c.female, c.family]),
+            ...FLAVOR_TABLES.map((f) => f.id),
+          ];
+          for (const id of ids) {
+            assert.isTrue(tableIds.has(id), `RollTable "${id}" is missing from ${ROLLTABLE_PACK}`);
           }
         });
 
