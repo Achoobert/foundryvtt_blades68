@@ -315,7 +315,7 @@
       <table>
         <thead>
         <th class="black-white" colspan="4">{{localize "BITD.Harm"}}</th>
-        <th class="black-white"><a class="rollable-text" data-action="bid.rollQuickPopup" data-tooltip="{{localize 'BITD.RollSomeDice'}}">{{localize "BITD.Healing"}}</a></th>
+        <th class="black-white"><a class="rollable-text" data-action="bid.rollQuickPopup" data-roll-selection="healing" data-tooltip="{{localize 'BITD.RollSomeDice'}}">{{localize "BITD.Healing"}}</a></th>
         <th class="black-white">{{localize "B68.RESOURCES"}}</th>
         </thead>
         <tbody>
@@ -479,7 +479,7 @@
             <div class="item flex-horizontal compact" data-item-id="{{item._id}}">
               <div class="item-body flex-vertical" data-action="bid.itemOpen">
                 <div class="item-name-row">
-                  <b class="item-name">{{item.name}}{{#if item.usesMax}}:{{/if}}</b>
+                  <b class="item-name{{#if item.struck}} struck{{/if}}" data-strike-target>{{item.name}}{{#if item.usesMax}}:{{/if}}</b>
                   {{#if item.usesMax}}
                   {{#if item.usesText}}<span class="ability-uses-text">{{item.usesText}}</span>{{/if}}
                   <span class="ability-uses">
@@ -492,10 +492,13 @@
                 </div>
                 <div class="item-description">{{{item.system.description}}}</div>
               </div>
-              <a class="item-control item-delete" data-action="bid.itemDelete" style="max-width: 10px !important;"
-                data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
-              <a class="item-control item-post" data-action="bid.itemPost" style="max-width: 10px !important;"
-                data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
+              <div class="item-controls-stack">
+                <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="b68-drag-icon"></i></a>
+                <a class="item-control item-post" data-action="bid.itemPost"
+                  data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
+                <a class="item-control item-delete" data-action="bid.itemDelete"
+                  data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
+              </div>
             </div>
             {{/each}}
           </div>
@@ -1063,7 +1066,7 @@
                 <input type="checkbox" class="catalog-toggle" data-action="bid.catalogToggle" id="character-{{../../_id}}-item-catalog-{{index}}-{{slotIdx}}" data-slot="{{slotNum}}" {{#if (lteq slotNum ../ownedCount)}}checked{{/if}}>
                 {{/each}}
               </span>
-              <label for="character-{{../_id}}-item-catalog-{{index}}-0">{{item.name}}</label>
+              <label for="character-{{../_id}}-item-catalog-{{index}}-0"{{#if item.struck}} class="struck"{{/if}} data-strike-target>{{item.name}}</label>
               <span class="item-load-icons" data-tooltip="{{localize 'BITD.Load'}}">
                 {{#if item.hasNoLoad}}
                 <i class="fa-solid fa-feather"></i>
@@ -1094,22 +1097,30 @@
                          data-item-id="{{../_id}}" {{#if (lteq useNum ../usesSpent)}}checked{{/if}}>
                   {{/each}}
                 </span>
-                <label for="character-{{../_id}}-other-item-{{item._id}}">{{item.name}}</label>
-                <span class="item-load-icons" data-tooltip="{{localize 'BITD.Load'}}">
-                  {{#if item.hasNoLoad}}
-                  <i class="fa-solid fa-feather"></i>
-                  {{else}}
-                  {{#each item.loadIndexes}}
-                  <i class="fa-solid fa-weight-hanging"></i>
-                  {{/each}}
-                  {{/if}}
-                </span>
+                <label for="character-{{../_id}}-other-item-{{item._id}}"{{#if item.struck}} class="struck"{{/if}} data-strike-target>{{item.name}}</label>
                 {{#if item.hasBonus}}
                 <input type="checkbox" class="item-bonus-toggle" data-action="bid.itemBonusToggle" id="character-{{../_id}}-other-item-{{item._id}}-bonus"
                        data-item-id="{{item._id}}" {{#if item.system.bonus_equipped}}checked{{/if}}>
                 <label class="item-bonus-label" for="character-{{../_id}}-other-item-{{item._id}}-bonus">{{item.bonusLabel}}</label>
                 {{/if}}
-                <a class="item-control other-item-delete" data-action="bid.otherItemDelete" data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
+                {{!-- Load icons sit at the far right; on row hover they fade out and the
+                      drag/delete controls fade in over the same spot. --}}
+                <span class="item-trailing">
+                  <span class="item-load-icons" data-tooltip="{{localize 'BITD.Load'}}">
+                    {{#if item.hasNoLoad}}
+                    <i class="fa-solid fa-feather"></i>
+                    {{else}}
+                    {{#each item.loadIndexes}}
+                    <i class="fa-solid fa-weight-hanging"></i>
+                    {{/each}}
+                    {{/if}}
+                  </span>
+                  <span class="item-row-controls">
+                    <a class="item-control item-drag draggable" data-tooltip="{{localize 'BITD.DragToReorder'}}"><i class="b68-drag-icon"></i></a>
+                    <a class="item-control item-post" data-action="bid.itemPost" data-tooltip="{{localize 'BITD.TitlePostItem'}}"><i class="fas fa-comment"></i></a>
+                    <a class="item-control other-item-delete" data-action="bid.otherItemDelete" data-tooltip="{{localize 'BITD.TitleDeleteItem'}}"><i class="fas fa-trash"></i></a>
+                  </span>
+                </span>
               </li>
               {{/each}}
             </ul>

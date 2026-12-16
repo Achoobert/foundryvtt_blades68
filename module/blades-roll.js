@@ -18,6 +18,7 @@ export async function bladesRoll(
   current_stress,
   current_crew_tier,
   actor,
+  source_name = "",
 ) {
   // ChatMessage.getSpeaker(controlledToken)
   let zeromode = false;
@@ -50,6 +51,7 @@ export async function bladesRoll(
     current_stress,
     current_crew_tier,
     actor,
+    source_name,
   );
 }
 
@@ -72,10 +74,13 @@ async function showChatRollMessage(
   current_stress,
   current_crew_tier,
   actor,
+  source_name = "",
 ) {
   let speaker = actor ? ChatMessage.implementation.getSpeaker({ actor }) : ChatMessage.getSpeaker();
   let rolls = r.terms[0].results;
   let attribute_label = BladesHelpers.getRollLabel(attribute_name);
+  // Action/attribute behind a downtime roll (e.g. "Prowl"), shown on the status line.
+  let source_label = source_name ? BladesHelpers.getRollLabel(source_name) : "";
 
   // Retrieve Roll status.
   let roll_status = getBladesRollStatus(rolls, zeromode);
@@ -296,6 +301,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       clear_stress: clear_stress,
       note: note,
       edge: edge,
@@ -309,6 +315,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       note: note,
       edge: edge,
     });
@@ -319,6 +326,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       note: note,
       edge: edge,
     });
@@ -331,6 +339,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       clock_text:
         attribute_name == "BITD.Healing" ? "BITD.RollHealingClock" : "BITD.RollProjectClock",
       segments: getBladesRollClockSegments(roll_status),
@@ -376,6 +385,7 @@ async function showChatRollMessage(
       method: method,
       roll_status: roll_status,
       attribute_label: attribute_label,
+      source_label: source_label,
       tier_quality: tier_quality,
       note: note,
       edge: edge,
@@ -531,35 +541,41 @@ export function getBladesRollVice(rolls, zeromode = false) {
 }
 
 /**
- * Call a Roll popup.
+ * Crew tier for a character (via its linked crew) or a crew actor.
+ *
+ * @param {Actor|null} actor
+ * @returns {number|null} Tier, or null when no crew is linked.
  */
-export async function simpleRollPopup() {
-  //get stress and tier from selected token
-  let current_stress = 0;
-  let current_tier = 0;
-  let target_actor = null;
-  let selected_tokens = canvas.tokens.controlled;
-  if (selected_tokens.length > 0) {
-    target_actor = game.actors.get(selected_tokens[0].document.actorId);
-    if (target_actor.type == "character") {
-      current_stress = parseInt(target_actor.system.stress.value);
-      try {
-        let current_crew = game.actors.get(target_actor.system.crew[0].id);
-        current_tier = parseInt(current_crew.system.tier);
-      } catch (error) {
-        console.warn("No Crew is attached to the selected Token.");
-        console.error(error);
-      }
-    }
-    if (target_actor.type == "crew") {
-      current_tier = parseInt(target_actor.system.tier);
-    }
-    console.log(
-      "For the selected token, Stress is " + current_stress + " and Tier is " + current_tier,
-    );
-  } else {
-    console.log("No Token is selected.");
+function getCrewTier(actor) {
+  if (!actor) return null;
+  if (actor.type === "crew") return parseInt(actor.system.tier) || 0;
+  if (actor.type === "character") {
+    const crewId = actor.system.crew?.[0]?.id;
+    const crew = crewId ? game.actors.get(crewId) : null;
+    if (crew) return parseInt(crew.system.tier) || 0;
   }
+  return null;
+}
+
+/**
+ * Call a Roll popup.
+ *
+ * @param {Object} [options]
+ * @param {Actor} [options.actor] - Actor rolling. Falls back to the first selected token.
+ * @param {string} [options.selection="fortune"] - Roll type radio to preselect
+ * ("fortune", "engagement", "healing").
+ */
+export async function simpleRollPopup({ actor = null, selection = "fortune" } = {}) {
+  let target_actor = actor;
+  if (!target_actor) {
+    const token = canvas.tokens?.controlled?.[0];
+    target_actor = token ? game.actors.get(token.document.actorId) : null;
+  }
+
+  const crew_tier = getCrewTier(target_actor);
+  const current_tier = crew_tier ?? 0;
+  // Default pool follows crew tier when a crew is linked; otherwise 2.
+  const base_dice = crew_tier ?? 2;
 
   const showNotes = (() => {
     try {
@@ -572,20 +588,20 @@ export async function simpleRollPopup() {
   const content = `
       <h2>${game.i18n.localize("BITD.RollSomeDice")}</h2>
       <form class="bitd-simple-roll-dialog">
-        ${buildDiceRowHtml({ base: 2, name: "qty" })}
+        ${buildDiceRowHtml({ base: base_dice, name: "qty" })}
         <fieldset class="form-group">
           <legend>${game.i18n.localize("BITD.Score")}</legend>
           <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
-            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"> ${game.i18n.localize("BITD.Engagement")}</label>
+            <label><input type="radio" id="engagement" name="rollSelection" value="engagement"${selection === "engagement" ? " checked" : ""}> ${game.i18n.localize("BITD.Engagement")}</label>
             <span style="grid-column:2 / 4;"></span>
           </div>
         </fieldset>
         <fieldset class="form-group">
           <legend>Downtime Rolls</legend>
           <div style="display:grid; grid-template-columns:auto auto auto; column-gap:0.5em; row-gap:0.4em; align-items:center;">
-            <label><input type="radio" id="fortune" name="rollSelection" value="fortune" checked=true> ${game.i18n.localize("BITD.Fortune")}</label>
+            <label><input type="radio" id="fortune" name="rollSelection" value="fortune"${selection === "fortune" ? " checked" : ""}> ${game.i18n.localize("BITD.Fortune")}</label>
             <span style="grid-column:2 / 4;"></span>
-            <label><input type="radio" id="healing" name="rollSelection" value="healing"> ${game.i18n.localize("BITD.Healing")}</label>
+            <label><input type="radio" id="healing" name="rollSelection" value="healing"${selection === "healing" ? " checked" : ""}> ${game.i18n.localize("BITD.Healing")}</label>
             <span style="grid-column:2 / 4;"></span>
           </div>
         </fieldset>
@@ -616,9 +632,9 @@ export async function simpleRollPopup() {
   let diceQty = Number(formResult.qty ?? 0) || 0;
   const tier = Number(formResult.tier ?? current_tier) || 0;
   const note = formResult.note ?? "";
-  const selection = formResult.rollSelection ?? "fortune";
+  const chosen = formResult.rollSelection ?? "fortune";
 
-  switch (selection) {
+  switch (chosen) {
     case "engagement":
       await bladesRoll(diceQty, "BITD.Engagement", "", "", note, "", undefined, target_actor);
       break;

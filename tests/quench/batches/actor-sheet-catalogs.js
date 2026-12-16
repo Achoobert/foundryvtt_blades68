@@ -239,6 +239,200 @@ export default function register(quench) {
         });
       });
 
+      describe("Strikethrough, reorder, and row controls", function () {
+        async function waitFor(check) {
+          for (let attempt = 0; attempt < 30; attempt++) {
+            if (check()) return true;
+            await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          return check();
+        }
+
+        function rightClick(el) {
+          el.dispatchEvent(
+            new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }),
+          );
+        }
+
+        it("right-click toggles strikethrough on an ability and an owned item", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Strike PC", type: "character" }),
+          );
+          const [ability, gear] = await actor.createEmbeddedDocuments("Item", [
+            { name: "Strike Ability", type: "ability" },
+            { name: "Strike Gear", type: "item", system: { load: 1 } },
+          ]);
+
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          try {
+            const abilityName = () =>
+              sheet.element.querySelector(
+                `.other-abilities [data-item-id="${ability.id}"] [data-strike-target]`,
+              );
+            const gearLabel = () =>
+              sheet.element.querySelector(
+                `.other-items [data-item-id="${gear.id}"] [data-strike-target]`,
+              );
+            assert.isOk(abilityName(), "ability name should be a strike target");
+            assert.isOk(gearLabel(), "item label should be a strike target");
+
+            rightClick(abilityName());
+            assert.isTrue(
+              await waitFor(() => abilityName()?.classList.contains("struck")),
+              "right-click should strike the ability",
+            );
+            assert.isTrue(ability.getFlag("blades68", "struck"));
+
+            rightClick(abilityName());
+            assert.isTrue(
+              await waitFor(() => abilityName() && !abilityName().classList.contains("struck")),
+              "second right-click should clear the strike",
+            );
+            assert.isFalse(ability.getFlag("blades68", "struck"));
+
+            rightClick(gearLabel());
+            assert.isTrue(
+              await waitFor(() => gearLabel()?.classList.contains("struck")),
+              "right-click should strike the item",
+            );
+            assert.isTrue(gear.getFlag("blades68", "struck"));
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("right-click strikes a loadout catalog row without owning it", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const className = `Quench Class ${foundry.utils.randomID()}`;
+          const classItem = tracker.track(await Item.create({ name: className, type: "class" }));
+          const source = tracker.track(
+            await Item.create({
+              name: "Strike Catalog Rope",
+              type: "item",
+              system: { class: className, load: 1 },
+            }),
+          );
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Strike Catalog PC", type: "character" }),
+          );
+          await actor.createEmbeddedDocuments("Item", [classItem.toObject()]);
+
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          try {
+            const label = () =>
+              sheet.element.querySelector(
+                `.items-panel [data-source-id="${source.id}"] [data-strike-target]`,
+              );
+            assert.isOk(label(), "catalog row should be a strike target");
+            rightClick(label());
+            assert.isTrue(
+              await waitFor(() => label()?.classList.contains("struck")),
+              "right-click should strike the catalog row",
+            );
+            assert.isTrue(actor.getFlag("blades68", "struckCatalog")?.[source.id]);
+            assert.lengthOf(
+              actor.items.filter((i) => i.name === "Strike Catalog Rope"),
+              0,
+              "striking a catalog row should not add the item",
+            );
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("lists abilities and items by sort and gives each row a drag handle", async function () {
+          requireSystemActive();
+
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Sort PC", type: "character" }),
+          );
+          await actor.createEmbeddedDocuments("Item", [
+            { name: "Second Ability", type: "ability", sort: 200 },
+            { name: "First Ability", type: "ability", sort: 100 },
+            { name: "Second Gear", type: "item", sort: 200 },
+            { name: "First Gear", type: "item", sort: 100 },
+          ]);
+
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          try {
+            const data = await sheet._prepareContext();
+            assert.deepEqual(
+              data.otherAbilities.map((a) => a.name),
+              ["First Ability", "Second Ability"],
+            );
+            assert.deepEqual(
+              data.otherItems.map((i) => i.name),
+              ["First Gear", "Second Gear"],
+            );
+
+            // Rows only: checkboxes inside a row also carry data-item-id.
+            const abilityRows = sheet.element.querySelectorAll(
+              ".other-abilities .item[data-item-id]",
+            );
+            const itemRows = sheet.element.querySelectorAll(".other-items li[data-item-id]");
+            assert.lengthOf(abilityRows, 2);
+            assert.lengthOf(itemRows, 2);
+            for (const row of [...abilityRows, ...itemRows]) {
+              const handle = row.querySelector(".item-drag.draggable");
+              assert.isOk(handle, "each row should have a drag handle");
+              assert.equal(handle.getAttribute("draggable"), "true");
+              assert.notProperty(
+                handle.dataset,
+                "itemId",
+                "handle must not carry data-item-id or sorting picks the wrong siblings",
+              );
+              const controls = [...row.querySelectorAll(".item-control")].map((el) =>
+                el.classList.contains("item-drag")
+                  ? "move"
+                  : el.classList.contains("item-post")
+                    ? "chat"
+                    : "delete",
+              );
+              assert.deepEqual(controls, ["move", "chat", "delete"], "row control order");
+            }
+          } finally {
+            await sheet.close();
+          }
+        });
+
+        it("sorting via drop reorders abilities", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const actor = tracker.track(
+            await Actor.create({ name: "Quench Drop Sort PC", type: "character" }),
+          );
+          const [a, b] = await actor.createEmbeddedDocuments("Item", [
+            { name: "Ability A", type: "ability", sort: 100 },
+            { name: "Ability B", type: "ability", sort: 200 },
+          ]);
+
+          const sheet = actor.sheet;
+          await sheet.render(true);
+          try {
+            const rowA = sheet.element.querySelector(`.other-abilities [data-item-id="${a.id}"]`);
+            const dropTarget = rowA.querySelector(".item-name");
+            await sheet._onDropItem({ target: dropTarget }, b);
+            assert.isBelow(b.sort, a.sort, "B should sort before A after dropping on A");
+            assert.lengthOf(
+              actor.items.filter((i) => i.type === "ability"),
+              2,
+              "sorting should not duplicate the item",
+            );
+          } finally {
+            await sheet.close();
+          }
+        });
+      });
+
       describe("Keys & Deadlocks", function () {
         it("normalizes a keys.list update given as an index-keyed object instead of an array", async function () {
           requireSystemActive();
@@ -604,8 +798,15 @@ export default function register(quench) {
         it("Healing header opens the simple roll popup", async function () {
           this.timeout(10000);
           requireSystemActive();
+          const crew = tracker.track(
+            await Actor.create({ name: "Quench Healing Crew", type: "crew", system: { tier: 3 } }),
+          );
           const actor = tracker.track(
-            await Actor.create({ name: "Quench Healing Roll PC", type: "character" }),
+            await Actor.create({
+              name: "Quench Healing Roll PC",
+              type: "character",
+              system: { crew: [{ id: crew.id, name: crew.name }] },
+            }),
           );
           const sheet = actor.sheet;
           await sheet.render(true);
@@ -618,6 +819,15 @@ export default function register(quench) {
             const dialogEl = await waitForOpenDialog();
             assert.isOk(dialogEl, "the Simple Roll dialog should open");
             assert.include(dialogEl.textContent, "Simple Roll");
+            assert.isTrue(
+              dialogEl.querySelector('input[name="rollSelection"][value="healing"]')?.checked,
+              "Healing radio should be preselected",
+            );
+            assert.equal(
+              dialogEl.querySelector('input[name="qty"]')?.value,
+              "3",
+              "Dice pool should default to the crew tier",
+            );
             dialogEl.querySelector('button[data-action="cancel"]')?.click();
             await new Promise((resolve) => setTimeout(resolve, 200));
           } finally {

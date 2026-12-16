@@ -90,6 +90,44 @@ export default function register(quench) {
           });
         }
       });
+
+      describe("downtime roll cards show the source action or attribute", function () {
+        for (const [rollName, source, sourceLabel, stress] of [
+          ["BITD.GatherInformation", "prowl", "Prowl", ""],
+          ["BITD.LongTermProject", "command", "Command", ""],
+          ["BITD.Vice", "insight", "Insight", 9],
+          ["BITD.ReduceHeat", "sway", "Sway", ""],
+          ["BITD.AcquireAsset", "consort", "Consort", ""],
+        ]) {
+          it(`${rollName} card shows "${sourceLabel}" in the small stripe`, async function () {
+            this.timeout(10000);
+            requireSystemActive();
+
+            const wait = waitForNextChatMessage();
+            await bladesRoll(2, rollName, "", "", "", stress, 1, null, source);
+            const msg = await wait;
+            tracker.track(msg);
+
+            assert.match(
+              msg.content,
+              new RegExp(`label-stripe-chat-small">\\s*${sourceLabel}\\s*</div>`),
+              `expected "${sourceLabel}" in the small label stripe`,
+            );
+          });
+        }
+
+        it("healing card has no source stripe", async function () {
+          this.timeout(10000);
+          requireSystemActive();
+
+          const wait = waitForNextChatMessage();
+          await bladesRoll(2, "BITD.Healing", "", "", "");
+          const msg = await wait;
+          tracker.track(msg);
+
+          assert.notInclude(msg.content, "label-stripe-chat-small");
+        });
+      });
     },
     { displayName: "Chat cards" },
   );

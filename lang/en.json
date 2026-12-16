@@ -29,6 +29,7 @@
   "BITD.TitleDeleteItem": "Delete item",
   "BITD.ToggleStanding": "Toggle standing for {name}, currently {standing}",
   "BITD.TitlePostItem": "Post item",
+  "BITD.DragToReorder": "Drag to reorder",
   "BITD.Vice": "Vice",
   "BITD.TAHActions": "Actions",
   "BITD.TAHAttributes": "Attributes",

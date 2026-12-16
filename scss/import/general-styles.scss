@@ -56,6 +56,34 @@ label.text-line + textarea,
   color: $red;
 }
 
+// Roll links (Stress, Healing, attributes, skills) glow on hover so they
+// read as buttons. Ones on a black bar also turn white; skills keep their
+// theme color so the light theme stays readable. blades68-theme.scss
+// repeats the hover rule to beat its own.
+.black-label.rollable-text,
+.black-white .rollable-text,
+.roll-die-attribute.rollable-text {
+  transition:
+    color $transition-period,
+    text-shadow $transition-period;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+.black-label.rollable-text:hover,
+.black-white .rollable-text:hover,
+.roll-die-attribute.rollable-text:hover {
+  text-shadow:
+    0 0 4px #e8c05b,
+    0 0 10px #e8c05b,
+    0 0 16px rgba(#e8c05b, 0.6);
+}
+.black-label.rollable-text:hover,
+.black-white .rollable-text:hover,
+.on-black-banner.rollable-text:hover {
+  color: white;
+}
+
 @at-root .dice-tooltip .dice-rolls .roll.method {
   font-size: var(--font-size-10);
   background: transparent;
@@ -193,12 +221,7 @@ prose-mirror {
 
 i {
   &.nullifier {
-    @include changeable(
-      $transition-period,
-      $hover-brightness,
-      $hover-opacity,
-      $red
-    );
+    @include changeable($transition-period, $hover-brightness, $hover-opacity, $red);
   }
 }
 

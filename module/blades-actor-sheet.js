@@ -72,7 +72,9 @@ export class BladesActorSheet extends BladesSheetV2 {
       selectedClass?.system?.experience_clues ?? "",
     );
 
-    const ownedAbilities = this.actor.items.filter((i) => i.type === "ability");
+    const ownedAbilities = this.actor.items
+      .filter((i) => i.type === "ability")
+      .sort((a, b) => a.sort - b.sort);
     const otherAbilities = ownedAbilities.map((i) => {
       const usesMax = Math.max(0, parseInt(i.system?.uses) || 0);
       const usesUsed = Math.max(0, parseInt(i.system?.uses_used) || 0);
@@ -86,6 +88,7 @@ export class BladesActorSheet extends BladesSheetV2 {
         usesUsed,
         usesText,
         usesIndexes: Array.from({ length: usesMax }, (_, idx) => idx + 1),
+        struck: Boolean(i.getFlag("blades68", "struck")),
       };
     });
     const abilityShortList = ownedAbilities
@@ -112,6 +115,7 @@ export class BladesActorSheet extends BladesSheetV2 {
         bonusLabel: `x${numAvailable}`,
         loadIndexes: Array.from({ length: loadValue }, (_, idx) => idx + 1),
         hasNoLoad: loadValue === 0,
+        struck: Boolean(i.getFlag("blades68", "struck")),
       };
     });
 
@@ -199,6 +203,10 @@ export class BladesActorSheet extends BladesSheetV2 {
 
     this._warnIfOverLoad();
 
+    this.element.querySelectorAll("[data-strike-target]").forEach((el) => {
+      el.addEventListener("contextmenu", (ev) => this._onStrikeToggle(ev));
+    });
+
     this.element.querySelectorAll(".key-select").forEach((el) => {
       el.addEventListener("change", (ev) =>
         this._updateKeySlotField(ev, "key", ev.currentTarget.value),
@@ -218,8 +226,49 @@ export class BladesActorSheet extends BladesSheetV2 {
     });
   }
 
+  /**
+   * Right-click on an ability or item name toggles a strikethrough. Owned
+   * items keep it in their own flag; catalog rows (compendium entries the
+   * actor may not own) keep it on the actor, keyed by compendium id.
+   */
+  async _onStrikeToggle(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!this.actor.isOwner) return;
+    const target = event.currentTarget;
+    const itemId = target.closest("[data-item-id]")?.dataset.itemId;
+    if (itemId) {
+      const item = this.actor.items.get(itemId);
+      if (!item) return;
+      await item.setFlag("blades68", "struck", !item.getFlag("blades68", "struck"));
+      return;
+    }
+    const sourceId = target.closest("[data-source-id]")?.dataset.sourceId;
+    if (!sourceId) return;
+    const struck = this.actor.getFlag("blades68", "struckCatalog")?.[sourceId];
+    await this.actor.setFlag("blades68", `struckCatalog.${sourceId}`, !struck);
+  }
+
+  /**
+   * Drag handles sit inside the item row. Resolve the item from the row
+   * (the handle carries no data-item-id, so ActorSheetV2._onSortItem finds
+   * the row as drop target and its list as siblings) and drag the whole row.
+   */
+  async _onDragStart(event) {
+    const handle = event.currentTarget;
+    if (!handle.classList?.contains("item-drag")) return super._onDragStart(event);
+    const row = handle.closest("[data-item-id]");
+    const item = this.actor.items.get(row?.dataset.itemId);
+    if (!item) return;
+    event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+    event.dataTransfer.setDragImage(row, 0, 0);
+  }
+
   async _buildCatalog(itemType, selectedClass, { slotsField } = {}) {
-    const owned = this.actor.items.filter((i) => i.type === itemType);
+    const owned = this.actor.items
+      .filter((i) => i.type === itemType)
+      .sort((a, b) => a.sort - b.sort);
+    const struckCatalog = this.actor.getFlag("blades68", "struckCatalog") ?? {};
 
     if (!selectedClass) {
       return { catalog: [], other: owned };
@@ -250,6 +299,7 @@ export class BladesActorSheet extends BladesSheetV2 {
         ownedCount: ownedMatches.length,
         loadIndexes: Array.from({ length: loadValue }, (_, i) => i + 1),
         hasNoLoad: loadValue === 0,
+        struck: Boolean(struckCatalog[source.id]),
       });
     }
     catalog.sort((a, b) => a.name.localeCompare(b.name));
@@ -279,6 +329,7 @@ export class BladesActorSheet extends BladesSheetV2 {
   }
 
   async _onDropItem(event, data) {
+    if (data?.parent?.uuid === this.actor.uuid) return super._onDropItem(event, data);
     const allowed = await super._onDropItem?.(event, data);
     if (allowed === false) return false;
     if (!this.actor.isOwner) {
@@ -336,9 +387,9 @@ export class BladesActorSheet extends BladesSheetV2 {
     }
   }
 
-  static async _onRollQuickPopup(event) {
+  static async _onRollQuickPopup(event, target) {
     event.preventDefault();
-    await simpleRollPopup();
+    await simpleRollPopup({ actor: this.actor, selection: target?.dataset?.rollSelection });
   }
 
   // Stress header: open the normal attribute roll for the lowest of
@@ -346,9 +397,7 @@ export class BladesActorSheet extends BladesSheetV2 {
   static async _onRollWeakestAttribute(event) {
     event.preventDefault();
     const dice = this.actor.getRollData()?.dice_amount ?? {};
-    const weakest = ["insight", "prowess", "resolve"].reduce((low, name) =>
-      Number(dice[name] ?? 0) < Number(dice[low] ?? 0) ? name : low,
-    );
+    const weakest = this.actor.getWeakestAttribute();
     await this.actor.rollAttributePopup(weakest, Number(dice[weakest] ?? 0));
   }
 

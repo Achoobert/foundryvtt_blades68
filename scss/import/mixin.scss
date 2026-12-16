@@ -3,7 +3,12 @@
 /*
 *  Elements that can be changed will hint this by dimming and fading a little on hover
 */
-@mixin changeable($transition-period, $hover-brightness, $hover-opacity, $hover-color: null) {
+@mixin changeable(
+  $transition-period,
+  $hover-brightness,
+  $hover-opacity,
+  $hover-color: null
+) {
   transition: filter $transition-period;
   cursor: pointer;
 
@@ -22,7 +27,13 @@
 /*
  * Toothradio. Some (eg trauma) are not changeable, hence the option.
  */
-@mixin toothradio($width, $height, $unchecked_background, $checked_background, $changeable: true) {
+@mixin toothradio(
+  $width,
+  $height,
+  $unchecked_background,
+  $checked_background,
+  $changeable: true
+) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;
@@ -265,7 +276,13 @@
 /*
  * Create Clock
  */
-@mixin clock($segments, $size, $default_color: null, $accent_color: null, $skew_override: null) {
+@mixin clock(
+  $segments,
+  $size,
+  $default_color: null,
+  $accent_color: null,
+  $skew_override: null
+) {
   $angle: calc(360 / $segments);
   $skew: if($skew_override != null, $skew_override, 90 + $angle);
   $border_width: 3;
@@ -437,7 +454,12 @@
 /*
  * Toothradio single elements
  */
-@mixin toothradio_single($width, $height, $unchecked_background, $checked_background) {
+@mixin toothradio_single(
+  $width,
+  $height,
+  $unchecked_background,
+  $checked_background
+) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;
@@ -500,6 +522,10 @@ $key_icon: url("assets/icons/key.svg");
     background-color: var(--pip-color);
     mask: $icon no-repeat center / contain;
     pointer-events: none;
+    // 1px in from the edge; mask stays on the border box, icon is unchanged.
+    box-sizing: border-box;
+    padding: 1px;
+    background-clip: content-box;
   }
 }
 
@@ -617,7 +643,12 @@ $key_icon: url("assets/icons/key.svg");
 /*
  * Custom Radio Round
  */
-@mixin custom_radio_round($diameter, $circle_border_color, $default_color, $accent_color) {
+@mixin custom_radio_round(
+  $diameter,
+  $circle_border_color,
+  $default_color,
+  $accent_color
+) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;

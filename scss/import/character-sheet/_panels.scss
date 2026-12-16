@@ -1,3 +1,21 @@
+// Row controls (drag, trash, post) stay hidden until the row is hovered or
+// focused, like the Heritage/Background rows. opacity keeps layout stable.
+@mixin hover-reveal-controls {
+  .item-control {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease-in-out;
+  }
+
+  &:hover,
+  &:focus-within {
+    .item-control {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
 & * {
   .special-abilities-panel {
     .hint {
@@ -10,9 +28,20 @@
 
       .item {
         align-items: flex-start;
+        @include hover-reveal-controls;
 
-        .item-delete {
-          max-width: 15px;
+        // Drag / delete / post stacked in a narrow column at the row's right.
+        .item-controls-stack {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          flex: 0 0 auto;
+          margin-left: 6px;
+
+          .item-control {
+            margin-left: 0;
+          }
         }
 
         .item-name-row {
@@ -113,14 +142,64 @@
           white-space: nowrap;
         }
 
-        .other-item-delete {
-          opacity: 0.6;
+        @include hover-reveal-controls;
 
-          &:hover {
-            opacity: 1;
+        // Load icons and row controls share one slot at the far right. The
+        // controls overlay the icons; hover swaps which one is visible.
+        .item-trailing {
+          position: relative;
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          flex-shrink: 0;
+          min-width: 56px;
+          margin-left: auto;
+        }
+
+        .item-load-icons {
+          transition: opacity 0.15s ease-in-out;
+        }
+
+        .item-row-controls {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          display: flex;
+          gap: 6px;
+        }
+
+        &:hover,
+        &:focus-within {
+          .item-load-icons {
+            opacity: 0;
           }
         }
       }
+    }
+  }
+
+  .struck {
+    text-decoration: line-through;
+    opacity: 0.55;
+  }
+
+  .item-drag {
+    cursor: grab;
+
+    // Hamburger SVG as a mask so it takes the link's text color, like the
+    // Font Awesome icons next to it.
+    .b68-drag-icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+      background-color: currentColor;
+      mask: url("assets/icons/hamburger-menu.svg") center / contain no-repeat;
+    }
+
+    &:active {
+      cursor: grabbing;
     }
   }
 

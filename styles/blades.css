@@ -158,6 +158,28 @@
   cursor: pointer;
   color: red;
 }
+.blades68 .black-label.rollable-text,
+.blades68 .black-white .rollable-text,
+.blades68 .roll-die-attribute.rollable-text {
+  transition: color 0.2s, text-shadow 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blades68 .black-label.rollable-text,
+  .blades68 .black-white .rollable-text,
+  .blades68 .roll-die-attribute.rollable-text {
+    transition: none;
+  }
+}
+.blades68 .black-label.rollable-text:hover,
+.blades68 .black-white .rollable-text:hover,
+.blades68 .roll-die-attribute.rollable-text:hover {
+  text-shadow: 0 0 4px #e8c05b, 0 0 10px #e8c05b, 0 0 16px rgba(232, 192, 91, 0.6);
+}
+.blades68 .black-label.rollable-text:hover,
+.blades68 .black-white .rollable-text:hover,
+.blades68 .on-black-banner.rollable-text:hover {
+  color: white;
+}
 .dice-tooltip .dice-rolls .roll.method {
   font-size: var(--font-size-10);
   background: transparent;
@@ -1019,6 +1041,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .crew-reputation label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1383,6 +1408,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .crew-hold label {
   --pip-color: #666;
@@ -1573,6 +1601,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .big-teeth-section .big-teeth label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1630,6 +1661,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.crew.sheet .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1802,6 +1836,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .big-teeth-section .big-teeth label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -1859,6 +1896,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .big-teeth-section .small-teeth-container .small-teeth-wrap label {
   --pip-color: #666;
@@ -1980,6 +2020,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .teeth-experience label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -2143,6 +2186,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .attributes .attributes-exp .stripe-tooth-body label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -2434,8 +2480,25 @@
 .blades68.actor.pc * .special-abilities-panel .other-abilities .item {
   align-items: flex-start;
 }
-.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-delete {
-  max-width: 15px;
+.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-control {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out;
+}
+.blades68.actor.pc * .special-abilities-panel .other-abilities .item:hover .item-control, .blades68.actor.pc * .special-abilities-panel .other-abilities .item:focus-within .item-control {
+  opacity: 1;
+  pointer-events: auto;
+}
+.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin-left: 6px;
+}
+.blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-controls-stack .item-control {
+  margin-left: 0;
 }
 .blades68.actor.pc * .special-abilities-panel .other-abilities .item .item-name-row {
   display: flex;
@@ -2512,11 +2575,55 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .other-item-delete {
-  opacity: 0.6;
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-control {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out;
 }
-.blades68.actor.pc * .items-panel .other-items .item-catalog-item .other-item-delete:hover {
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-control, .blades68.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-control {
   opacity: 1;
+  pointer-events: auto;
+}
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-trailing {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 56px;
+  margin-left: auto;
+}
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-load-icons {
+  transition: opacity 0.15s ease-in-out;
+}
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item .item-row-controls {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+.blades68.actor.pc * .items-panel .other-items .item-catalog-item:hover .item-load-icons, .blades68.actor.pc * .items-panel .other-items .item-catalog-item:focus-within .item-load-icons {
+  opacity: 0;
+}
+.blades68.actor.pc * .struck {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.blades68.actor.pc * .item-drag {
+  cursor: grab;
+}
+.blades68.actor.pc * .item-drag .b68-drag-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  mask: url("assets/icons/hamburger-menu.svg") center/contain no-repeat;
+}
+.blades68.actor.pc * .item-drag:active {
+  cursor: grabbing;
 }
 .blades68.actor.pc * .item.compact .item-body img {
   width: 20px;
@@ -2595,6 +2702,9 @@
   background-color: var(--pip-color);
   mask: url("assets/icons/key.svg") no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.pc * .keys-container .key-slot .key-marks label {
   --pip-color: var(--b68-pill-fill, #e2571e);
@@ -3213,6 +3323,9 @@
   background-color: var(--pip-color);
   mask: var(--b68-pill-icon, url("assets/icons/pill.svg")) no-repeat center/contain;
   pointer-events: none;
+  box-sizing: border-box;
+  padding: 1px;
+  background-clip: content-box;
 }
 .blades68.actor.faction .faction-status-meter label {
   --pip-color: #666;
@@ -3393,6 +3506,16 @@
 .blades68.blades68-theme .black-label.rollable-text:not(:hover),
 .blades68.blades68-theme .black-white .rollable-text:not(:hover) {
   color: inherit;
+}
+.blades68.blades68-theme .black-label.rollable-text:hover,
+.blades68.blades68-theme .black-white .rollable-text:hover,
+.blades68.blades68-theme .roll-die-attribute.rollable-text:hover {
+  text-shadow: 0 0 4px #e8c05b, 0 0 10px #e8c05b, 0 0 16px rgba(232, 192, 91, 0.6);
+}
+.blades68.blades68-theme .black-label.rollable-text:hover,
+.blades68.blades68-theme .black-white .rollable-text:hover,
+.blades68.blades68-theme .on-black-banner.rollable-text:hover {
+  color: white;
 }
 .blades68.blades68-theme input[type=text],
 .blades68.blades68-theme input[type=number],

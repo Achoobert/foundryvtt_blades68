@@ -28,6 +28,18 @@ export class BladesActor extends Actor {
     return rollData;
   }
 
+  /**
+   * Lowest of insight/prowess/resolve (first one wins on a tie). Indulge
+   * Vice rolls this attribute.
+   * @returns {string}
+   */
+  getWeakestAttribute() {
+    const dice = this.getAttributeDiceToThrow();
+    return ["insight", "prowess", "resolve"].reduce((low, name) =>
+      Number(dice[name] ?? 0) < Number(dice[low] ?? 0) ? name : low,
+    );
+  }
+
   getAttributeDiceToThrow() {
     let dice_amount = {};
     dice_amount["BITD.Vice"] = 4;
@@ -259,7 +271,17 @@ export class BladesActor extends Actor {
       if (rollSelection === "indulgeVice") {
         // The dice row already holds the final pool for this one.
         const vicePool = Number(dialogResult.dicePool ?? 0) || 0;
-        await bladesRoll(vicePool, "BITD.Vice", "", "", note, stress, undefined, this);
+        await bladesRoll(
+          vicePool,
+          "BITD.Vice",
+          "",
+          "",
+          note,
+          stress,
+          undefined,
+          this,
+          attribute_name,
+        );
         return;
       }
       await this.rollAttribute(attribute_name, modifier, "", "", note);
@@ -301,10 +323,21 @@ export class BladesActor extends Actor {
           "",
           undefined,
           this,
+          attribute_name,
         );
         break;
       case "reduceHeat":
-        await bladesRoll(actionDiceAmount, "BITD.ReduceHeat", "", "", note, "", undefined, this);
+        await bladesRoll(
+          actionDiceAmount,
+          "BITD.ReduceHeat",
+          "",
+          "",
+          note,
+          "",
+          undefined,
+          this,
+          attribute_name,
+        );
         break;
       case "longTermProject":
         await bladesRoll(
@@ -316,10 +349,21 @@ export class BladesActor extends Actor {
           "",
           undefined,
           this,
+          attribute_name,
         );
         break;
       case "indulgeVice":
-        await bladesRoll(viceDiceAmount, "BITD.Vice", "", "", note, stress, undefined, this);
+        await bladesRoll(
+          viceDiceAmount,
+          "BITD.Vice",
+          "",
+          "",
+          note,
+          stress,
+          undefined,
+          this,
+          this.getWeakestAttribute(),
+        );
         break;
       case "engagement": {
         const engagementDice = Number(dialogResult.qty ?? sanitizedDefaultDice) || 0;
@@ -329,7 +373,17 @@ export class BladesActor extends Actor {
       case "acquireAsset": {
         const tier = Number(dialogResult.tier ?? current_tier) || 0;
         const assetDice = tier + modifier;
-        await bladesRoll(assetDice, "BITD.AcquireAsset", "", "", note, "", tier, this);
+        await bladesRoll(
+          assetDice,
+          "BITD.AcquireAsset",
+          "",
+          "",
+          note,
+          "",
+          tier,
+          this,
+          attribute_name,
+        );
         break;
       }
       default:
@@ -526,6 +580,7 @@ export class BladesActor extends Actor {
       this.system.stress.value,
       undefined,
       this,
+      attribute_name === "BITD.Vice" ? this.getWeakestAttribute() : "",
     );
   }
 

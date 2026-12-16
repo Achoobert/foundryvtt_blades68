@@ -57,6 +57,20 @@ $b68-border: #795c4a;
   .black-white .rollable-text:not(:hover) {
     color: inherit;
   }
+  // Roll links keep the glow from general-styles.scss.
+  .black-label.rollable-text:hover,
+  .black-white .rollable-text:hover,
+  .roll-die-attribute.rollable-text:hover {
+    text-shadow:
+      0 0 4px $b68-gold,
+      0 0 10px $b68-gold,
+      0 0 16px rgba($b68-gold, 0.6);
+  }
+  .black-label.rollable-text:hover,
+  .black-white .rollable-text:hover,
+  .on-black-banner.rollable-text:hover {
+    color: white;
+  }
 
   input[type="text"],
   input[type="number"],

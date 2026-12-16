@@ -143,7 +143,7 @@ export class BladesCrewSheet extends BladesSheetV2 {
 
   static async _onRollQuickPopup(event, target) {
     event.preventDefault();
-    await simpleRollPopup();
+    await simpleRollPopup({ actor: this.actor, selection: target?.dataset?.rollSelection });
   }
 
   static async _onAddCohort(event, target) {
