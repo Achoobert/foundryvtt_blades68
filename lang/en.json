@@ -738,7 +738,7 @@
     },
     "SheetTheme": {
       "Name": "Sheet Theme",
-      "Hint": "Visual look of character, crew, NPC, faction, and item sheet windows. Independent of the Rules & Compendium Source setting above.",
+      "Hint": "Visual look of character, crew, NPC, faction, and item sheet windows. Independent of the Rules & Compendium Source setting.",
       "Classic": "Classic (parchment)",
       "Light": "Light (customizable color)",
       "Dark": "Dark (customizable color)"
@@ -750,7 +750,7 @@
     },
     "PipIconStyle": {
       "Name": "Pip Icon Style",
-      "Hint": "The icon used for stress, trauma, XP, and reputation pips.",
+      "Hint": "The icon used for stress, trauma, XP, and reputation pips. Custom uses an image you pick below.",
       "Pill": "Pill",
       "Sharp": "Sharp (knife)",
       "Meat": "Meat",
@@ -764,6 +764,31 @@
     "SheetBackgroundOpacity": {
       "Name": "Sheet Background Opacity",
       "Hint": "How transparent the Sheet Background Color is (Light and Dark Sheet Theme options only). 0 is fully transparent, 1 is fully opaque."
+    },
+    "Custom": "Custom image",
+    "HighlightColor": {
+      "Name": "Highlight Color",
+      "Hint": "Color of filled pips and coins. Leave empty to use the theme's own color. Has no effect on the Plain and Square pip styles, which are pictures."
+    },
+    "TextColor": {
+      "Name": "Text Color",
+      "Hint": "Main text color on sheets. Leave empty to use the theme's own color."
+    },
+    "PipIconCustom": {
+      "Name": "Custom Pip Icon",
+      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Highlight Color fills it."
+    },
+    "CoinIconStyle": {
+      "Name": "Coin Icon",
+      "Hint": "The icon used for coin and stash pips. Auto picks meat for Dogs in the Bark, a gold bar for Blades in the Dark, and a money stack otherwise.",
+      "Auto": "Auto (match game mode)",
+      "Stack": "Money stack",
+      "Bar": "Gold bar",
+      "Meat": "Meat"
+    },
+    "CoinIconCustom": {
+      "Name": "Custom Coin Icon",
+      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Highlight Color fills it."
     },
     "PauseAnimation": {
       "Name": "Pause Screen Animation",
@@ -790,5 +815,15 @@
   "B68.Passing": "Passing",
   "B68.RESOURCES": "Resources",
   "B68.Stacks": "Stacks",
-  "B68.Bank": "Bank"
+  "B68.Bank": "Bank",
+  "BITD.SheetTheme": {
+    "Title": "Sheet Theme",
+    "Button": "Edit Sheet Theme",
+    "MenuHint": "Colors, background, clocks, and pip and coin icons for character, crew, NPC, faction, and item sheets.",
+    "Hint": "Changes apply to every sheet in this world when you save.",
+    "Colors": "Colors",
+    "Icons": "Icons",
+    "Reset": "Reset to defaults",
+    "Save": "Save"
+  }
 }

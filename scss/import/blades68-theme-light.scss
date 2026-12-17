@@ -1,0 +1,4 @@
+// Light theme: Foundry's own text color unless the GM set a Text Color.
+& {
+  color: var(--b68-text);
+}

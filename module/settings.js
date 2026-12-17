@@ -1,5 +1,10 @@
 import { attachExistingImportedImages } from "./pdf-import/attach-existing-images.js";
 import { ensureXpTriggersJournal, rerenderBlades68Sheets } from "./xp-triggers.js";
+import {
+  COIN_ICON_CHOICES,
+  PIP_ICON_CHOICES,
+  SheetThemeConfig,
+} from "./apps/sheet-theme-config.js";
 
 export const registerSystemSettings = function () {
   game.settings.register("blades68", "Blades68Mode", {
@@ -28,103 +33,7 @@ export const registerSystemSettings = function () {
     requiresReload: true,
   });
 
-  game.settings.register("blades68", "SheetTheme", {
-    name: game.i18n.localize("BITD.Settings.SheetTheme.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetTheme.Hint"),
-    config: true,
-    scope: "world",
-    type: String,
-    choices: {
-      classic: game.i18n.localize("BITD.Settings.SheetTheme.Classic"),
-      light: game.i18n.localize("BITD.Settings.SheetTheme.Light"),
-      dark: game.i18n.localize("BITD.Settings.SheetTheme.Dark"),
-    },
-    default: "dark",
-    onChange: () => {
-      for (const app of Object.values(ui.windows).concat(
-        Array.from(foundry.applications.instances?.values?.() ?? []),
-      )) {
-        const el = app.element;
-        const hasBlades68Class =
-          el?.classList?.contains?.("blades68") ?? el?.hasClass?.("blades68");
-        if (hasBlades68Class) app.render(false);
-      }
-    },
-  });
-
-  game.settings.register("blades68", "SheetBackgroundColor", {
-    name: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Hint"),
-    config: true,
-    scope: "world",
-    type: new foundry.data.fields.ColorField({ initial: "#3b3b3b" }),
-    onChange: applySheetBackgroundColor,
-  });
-
-  game.settings.register("blades68", "SheetBackgroundOpacity", {
-    name: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Name"),
-    hint: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Hint"),
-    config: true,
-    scope: "world",
-    type: Number,
-    range: { min: 0, max: 1, step: 0.05 },
-    default: 0.65,
-    onChange: applySheetBackgroundColor,
-  });
-
-  game.settings.register("blades68", "PipIconStyle", {
-    name: game.i18n.localize("BITD.Settings.PipIconStyle.Name"),
-    hint: game.i18n.localize("BITD.Settings.PipIconStyle.Hint"),
-    config: true,
-    scope: "world",
-    type: String,
-    choices: {
-      pill: game.i18n.localize("BITD.Settings.PipIconStyle.Pill"),
-      sharp: game.i18n.localize("BITD.Settings.PipIconStyle.Sharp"),
-      meat: game.i18n.localize("BITD.Settings.PipIconStyle.Meat"),
-      plain: game.i18n.localize("BITD.Settings.PipIconStyle.Plain"),
-      square: game.i18n.localize("BITD.Settings.PipIconStyle.Square"),
-    },
-    default: "pill",
-    onChange: () => {
-      for (const app of Object.values(ui.windows).concat(
-        Array.from(foundry.applications.instances?.values?.() ?? []),
-      )) {
-        const el = app.element;
-        const hasBlades68Class =
-          el?.classList?.contains?.("blades68") ?? el?.hasClass?.("blades68");
-        if (hasBlades68Class) app.render(false);
-      }
-    },
-  });
-  game.settings.register("blades68", "ClockColor", {
-    name: game.i18n.localize("BITD.Settings.ClockColor.Name"),
-    hint: game.i18n.localize("BITD.Settings.ClockColor.Hint"),
-    config: true,
-    scope: "world",
-    type: String,
-    choices: {
-      auto: game.i18n.localize("BITD.Settings.ClockColor.Auto"),
-      black: game.i18n.localize("BITD.Colors.Black"),
-      blue: game.i18n.localize("BITD.Colors.Blue"),
-      green: game.i18n.localize("BITD.Colors.Green"),
-      grey: game.i18n.localize("BITD.Colors.Grey"),
-      red: game.i18n.localize("BITD.Colors.Red"),
-      white: game.i18n.localize("BITD.Colors.White"),
-      yellow: game.i18n.localize("BITD.Colors.Yellow"),
-    },
-    default: "auto",
-    onChange: () => {
-      for (const app of Object.values(ui.windows).concat(
-        Array.from(foundry.applications.instances?.values?.() ?? []),
-      )) {
-        const el = app.element;
-        const hasBlades68Class =
-          el?.classList?.contains?.("blades68") ?? el?.hasClass?.("blades68");
-        if (hasBlades68Class) app.render(false);
-      }
-    },
-  });
+  registerSheetThemeSettings();
 
   game.settings.register("blades68", "tokenAutoRotateDefaultApplied", {
     scope: "world",
@@ -253,11 +162,193 @@ export const registerSystemSettings = function () {
   });
 };
 
-export function applySheetBackgroundColor() {
-  const hex = game.settings.get("blades68", "SheetBackgroundColor") || "#3b3b3b";
-  const opacity = game.settings.get("blades68", "SheetBackgroundOpacity") ?? 0.65;
-  const rgba = foundry.utils.Color.from(hex).toRGBA(opacity);
-  document.documentElement.style.setProperty("--blades68-sheet-bg", rgba);
+/** Sheets redraw once after a burst of setting changes (the theme window saves several). */
+const rerenderThemedSheets = foundry.utils.debounce(rerenderBlades68Sheets, 50);
+
+function onThemeChange() {
+  applySheetTheme();
+  rerenderThemedSheets();
+}
+
+/**
+ * Sheet look: theme, colors, clock color, and pip and coin icons. None of these
+ * show in the plain settings list; the GM edits them in the Sheet Theme window.
+ */
+function registerSheetThemeSettings() {
+  const { ColorField } = foundry.data.fields;
+  const localizeChoices = (choices) =>
+    Object.fromEntries(Object.entries(choices).map(([k, v]) => [k, game.i18n.localize(v)]));
+
+  game.settings.registerMenu("blades68", "sheetThemeMenu", {
+    name: game.i18n.localize("BITD.SheetTheme.Title"),
+    label: game.i18n.localize("BITD.SheetTheme.Button"),
+    hint: game.i18n.localize("BITD.SheetTheme.MenuHint"),
+    icon: "fas fa-palette",
+    type: SheetThemeConfig,
+    restricted: true,
+  });
+
+  game.settings.register("blades68", "SheetTheme", {
+    name: game.i18n.localize("BITD.Settings.SheetTheme.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetTheme.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: {
+      classic: game.i18n.localize("BITD.Settings.SheetTheme.Classic"),
+      light: game.i18n.localize("BITD.Settings.SheetTheme.Light"),
+      dark: game.i18n.localize("BITD.Settings.SheetTheme.Dark"),
+    },
+    default: "dark",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "SheetBackgroundColor", {
+    name: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetBackgroundColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ initial: "#3b3b3b" }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "SheetBackgroundOpacity", {
+    name: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Name"),
+    hint: game.i18n.localize("BITD.Settings.SheetBackgroundOpacity.Hint"),
+    config: false,
+    scope: "world",
+    type: Number,
+    range: { min: 0, max: 1, step: 0.05 },
+    default: 0.65,
+    onChange: onThemeChange,
+  });
+
+  // Empty means "use the theme's own color".
+  game.settings.register("blades68", "HighlightColor", {
+    name: game.i18n.localize("BITD.Settings.HighlightColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.HighlightColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ nullable: true, initial: null }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "TextColor", {
+    name: game.i18n.localize("BITD.Settings.TextColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.TextColor.Hint"),
+    config: false,
+    scope: "world",
+    type: new ColorField({ nullable: true, initial: null }),
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "ClockColor", {
+    name: game.i18n.localize("BITD.Settings.ClockColor.Name"),
+    hint: game.i18n.localize("BITD.Settings.ClockColor.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: {
+      auto: game.i18n.localize("BITD.Settings.ClockColor.Auto"),
+      black: game.i18n.localize("BITD.Colors.Black"),
+      blue: game.i18n.localize("BITD.Colors.Blue"),
+      green: game.i18n.localize("BITD.Colors.Green"),
+      grey: game.i18n.localize("BITD.Colors.Grey"),
+      red: game.i18n.localize("BITD.Colors.Red"),
+      white: game.i18n.localize("BITD.Colors.White"),
+      yellow: game.i18n.localize("BITD.Colors.Yellow"),
+    },
+    default: "auto",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "PipIconStyle", {
+    name: game.i18n.localize("BITD.Settings.PipIconStyle.Name"),
+    hint: game.i18n.localize("BITD.Settings.PipIconStyle.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: localizeChoices(PIP_ICON_CHOICES),
+    default: "pill",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "PipIconCustom", {
+    name: game.i18n.localize("BITD.Settings.PipIconCustom.Name"),
+    hint: game.i18n.localize("BITD.Settings.PipIconCustom.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    default: "",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "CoinIconStyle", {
+    name: game.i18n.localize("BITD.Settings.CoinIconStyle.Name"),
+    hint: game.i18n.localize("BITD.Settings.CoinIconStyle.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    choices: localizeChoices(COIN_ICON_CHOICES),
+    default: "auto",
+    onChange: onThemeChange,
+  });
+
+  game.settings.register("blades68", "CoinIconCustom", {
+    name: game.i18n.localize("BITD.Settings.CoinIconCustom.Name"),
+    hint: game.i18n.localize("BITD.Settings.CoinIconCustom.Hint"),
+    config: false,
+    scope: "world",
+    type: String,
+    default: "",
+    onChange: onThemeChange,
+  });
+}
+
+const COIN_ICON_PATHS = {
+  stack: "systems/blades68/styles/assets/icons/money-stack.svg",
+  bar: "systems/blades68/styles/assets/icons/gold-bar.svg",
+  meat: "systems/blades68/styles/assets/icons/meat.svg",
+};
+
+/**
+ * CSS url() for a file path. Made absolute so it resolves against the server
+ * root, not the system stylesheet that reads the custom property.
+ */
+function cssUrl(path) {
+  if (!path) return null;
+  const href = /^(https?:|data:|\/)/.test(path) ? path : foundry.utils.getRoute(path);
+  return `url("${href.replace(/"/g, "%22")}")`;
+}
+
+function setRootVar(name, value) {
+  const root = document.documentElement.style;
+  if (value) root.setProperty(name, value);
+  else root.removeProperty(name);
+}
+
+/**
+ * Push the theme settings into CSS custom properties on the page root, where
+ * every system sheet reads them (see scss/import/mixin.scss, coins.scss and the
+ * theme files).
+ */
+export function applySheetTheme() {
+  const get = (key) => game.settings.get("blades68", key);
+
+  const hex = get("SheetBackgroundColor") || "#3b3b3b";
+  const opacity = get("SheetBackgroundOpacity") ?? 0.65;
+  setRootVar("--blades68-sheet-bg", foundry.utils.Color.from(hex).toRGBA(opacity));
+
+  setRootVar("--b68-highlight", get("HighlightColor") || null);
+  setRootVar("--b68-text", get("TextColor") || null);
+
+  const pipCustom = get("PipIconStyle") === "custom" ? get("PipIconCustom") : "";
+  setRootVar("--b68-custom-pip-icon", cssUrl(pipCustom));
+
+  // "auto" leaves it unset so the per-mode coin in coin-icons.scss shows.
+  const coinStyle = get("CoinIconStyle");
+  const coinPath = coinStyle === "custom" ? get("CoinIconCustom") : COIN_ICON_PATHS[coinStyle];
+  setRootVar("--b68-coin-icon-choice", cssUrl(coinPath));
 }
 
 export function overrideTokenAutoRotateDefault() {

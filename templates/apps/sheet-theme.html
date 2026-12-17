@@ -1,0 +1,105 @@
+<div class="sheet-theme-body standard-form">
+  <p class="hint">{{localize "BITD.SheetTheme.Hint"}}</p>
+
+  <fieldset>
+    <legend>{{localize "BITD.SheetTheme.Colors"}}</legend>
+
+    <div class="form-group">
+      <label for="b68-theme-{{sheetTheme.name}}">{{sheetTheme.label}}</label>
+      <div class="form-fields">
+        <select id="b68-theme-{{sheetTheme.name}}" name="{{sheetTheme.name}}">
+          {{selectOptions sheetTheme.choices selected=sheetTheme.value}}
+        </select>
+      </div>
+      <p class="hint">{{sheetTheme.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{backgroundColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{backgroundColor.name}}" value="{{backgroundColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{backgroundColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{backgroundOpacity.label}}</label>
+      <div class="form-fields">
+        <range-picker name="{{backgroundOpacity.name}}" value="{{backgroundOpacity.value}}"
+          min="{{backgroundOpacity.min}}" max="{{backgroundOpacity.max}}" step="{{backgroundOpacity.step}}"></range-picker>
+      </div>
+      <p class="hint">{{backgroundOpacity.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{highlightColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{highlightColor.name}}" value="{{highlightColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{highlightColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{textColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{textColor.name}}" value="{{textColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{textColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label for="b68-theme-{{clockColor.name}}">{{clockColor.label}}</label>
+      <div class="form-fields">
+        <select id="b68-theme-{{clockColor.name}}" name="{{clockColor.name}}">
+          {{selectOptions clockColor.choices selected=clockColor.value}}
+        </select>
+      </div>
+      <p class="hint">{{clockColor.hint}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BITD.SheetTheme.Icons"}}</legend>
+
+    <div class="form-group">
+      <label for="b68-theme-{{pipIcon.name}}">{{pipIcon.label}}</label>
+      <div class="form-fields">
+        <select id="b68-theme-{{pipIcon.name}}" name="{{pipIcon.name}}">
+          {{selectOptions pipIcon.choices selected=pipIcon.value localize=true}}
+        </select>
+      </div>
+      <p class="hint">{{pipIcon.hint}}</p>
+    </div>
+
+    <div class="form-group {{#if pipCustom.hidden}}hidden{{/if}}" data-custom-for="{{pipIcon.name}}">
+      <label>{{pipCustom.label}}</label>
+      <div class="form-fields">
+        <file-picker name="{{pipCustom.name}}" type="image" value="{{pipCustom.value}}"></file-picker>
+      </div>
+      <p class="hint">{{pipCustom.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label for="b68-theme-{{coinIcon.name}}">{{coinIcon.label}}</label>
+      <div class="form-fields">
+        <select id="b68-theme-{{coinIcon.name}}" name="{{coinIcon.name}}">
+          {{selectOptions coinIcon.choices selected=coinIcon.value localize=true}}
+        </select>
+      </div>
+      <p class="hint">{{coinIcon.hint}}</p>
+    </div>
+
+    <div class="form-group {{#if coinCustom.hidden}}hidden{{/if}}" data-custom-for="{{coinIcon.name}}">
+      <label>{{coinCustom.label}}</label>
+      <div class="form-fields">
+        <file-picker name="{{coinCustom.name}}" type="image" value="{{coinCustom.value}}"></file-picker>
+      </div>
+      <p class="hint">{{coinCustom.hint}}</p>
+    </div>
+  </fieldset>
+
+  <footer class="form-footer">
+    <button type="button" data-action="resetDefault"><i class="fas fa-undo"></i> {{localize "BITD.SheetTheme.Reset"}}</button>
+    <button type="submit"><i class="fas fa-save"></i> {{localize "BITD.SheetTheme.Save"}}</button>
+  </footer>
+</div>

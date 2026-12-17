@@ -13,10 +13,10 @@ $b68-border: #795c4a;
 
 & {
   background-color: $b68-bg;
-  color: $b68-ink;
+  color: var(--b68-text, #{$b68-ink});
 
   --b68-pill-fill: #{$b68-pip};
-  --b68-ink: #{$b68-ink};
+  --b68-ink: var(--b68-text, #{$b68-ink});
 
   .window-content {
     background-color: $b68-bg;

@@ -71,7 +71,13 @@ $hover-brightness: 0.8;
   &.square-icons {
     @import "import/square-icons.scss";
   }
+
+  &.custom-icons {
+    @import "import/custom-icons.scss";
+  }
 }
+
+@import "import/sheet-theme.scss";
 
 @import "import/chat.scss";
 @import "import/dialogs.scss";

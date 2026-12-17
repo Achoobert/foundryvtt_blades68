@@ -1,0 +1,13 @@
+/*
+ * Custom pip icon style: an image the GM picked in the Sheet Theme window.
+ * Applied only when the sheet root also carries .custom-icons. The path comes
+ * from --b68-custom-pip-icon, set on the page root by applySheetTheme
+ * (module/settings.js). The image is drawn as a mask, so only its shape
+ * counts; color comes from the highlight color. Key pips keep their key icon.
+ */
+
+& {
+  --b68-pill-icon: var(--b68-custom-pip-icon, url("assets/icons/pill.svg"));
+  --b68-pill-rotate: 0deg;
+  --b68-pill-scale: 1;
+}
