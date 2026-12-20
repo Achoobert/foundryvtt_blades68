@@ -15,6 +15,7 @@ import registerFactionSheet from "./batches/faction-sheet.js";
 import registerDogsInTheBark from "./batches/dogs-in-the-bark.js";
 import registerRestoreArtMacro from "./batches/restore-art-macro.js";
 import registerBlades68Cohorts from "./batches/blades68-cohorts.js";
+import registerSheetTheme from "./batches/sheet-theme.js";
 
 const BATCH_REGISTRARS = [
   registerSystem,
@@ -33,6 +34,7 @@ const BATCH_REGISTRARS = [
   registerDogsInTheBark,
   registerRestoreArtMacro,
   registerBlades68Cohorts,
+  registerSheetTheme,
 ];
 
 // Mocha's 2s default is too tight for tests that round-trip several document

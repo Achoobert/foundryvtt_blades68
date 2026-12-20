@@ -1,0 +1,28 @@
+// GM window for the sheet look (module/apps/sheet-theme-config.js).
+.blades68-sheet-theme {
+  // Too many fields for most screens: the content scrolls.
+  max-height: 95vh;
+
+  .window-content {
+    overflow-y: auto;
+  }
+
+  .sheet-theme-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    > .hint {
+      margin: 0;
+    }
+  }
+
+  .form-footer {
+    display: flex;
+    gap: 6px;
+
+    button {
+      flex: 1;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { BladesActiveEffect } from "./blades-active-effect.js";
 import { BladesHelpers } from "./blades-helpers.js";
-import { getActorSheetClass } from "./compat.js";
+import { applyBladesThemeClasses, getActorSheetClass } from "./compat.js";
 import { openFormDialog } from "./lib/dialog-compat.js";
 
 const BaseActorSheet = getActorSheetClass();
@@ -8,29 +8,7 @@ const BaseActorSheet = getActorSheetClass();
 export class BladesSheet extends BaseActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
-    const sheetTheme = game.settings.get("blades68", "SheetTheme");
-    this.element.toggleClass("blades68-theme", sheetTheme === "classic");
-    this.element.toggleClass("blades68-theme-light", sheetTheme === "light");
-    this.element.toggleClass("blades68-theme-dark", sheetTheme === "dark");
-    const rulesMode = game.settings.get("blades68", "Blades68Mode");
-    this.element.toggleClass("dogs-mode", rulesMode === "dogs");
-    this.element.toggleClass("bitd-mode", rulesMode === "bitd");
-    this.element.toggleClass(
-      "sharp-icons",
-      game.settings.get("blades68", "PipIconStyle") === "sharp",
-    );
-    this.element.toggleClass(
-      "meat-icons",
-      game.settings.get("blades68", "PipIconStyle") === "meat",
-    );
-    this.element.toggleClass(
-      "plain-icons",
-      game.settings.get("blades68", "PipIconStyle") === "plain",
-    );
-    this.element.toggleClass(
-      "square-icons",
-      game.settings.get("blades68", "PipIconStyle") === "square",
-    );
+    applyBladesThemeClasses(this.element);
     html.find(".item-add-popup").click(this._onItemAddClick.bind(this));
     html.find(".update-box").click(this._onUpdateBoxClick.bind(this));
 

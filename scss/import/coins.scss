@@ -6,15 +6,20 @@ $coin_icon: url("assets/icons/money-stack.svg");
 /*
  * Coin / stack pips. The money-stack SVG is used as a mask so its color comes
  * from --pip-color: filled up to the checked value, empty after it.
- * The icon follows the Blades68Mode setting via --b68-coin-icon (see
+ * The icon is the GM's Coin Icon choice (--b68-coin-icon-choice, set on the
+ * page root by applySheetTheme in module/settings.js). On Auto that is unset,
+ * and the icon follows the Blades68Mode setting via --b68-coin-icon (see
  * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+ * The fill is the GM's Coin Color (--b68-coin); empty follows the pip color.
  */
+$coin_filled_color: var(--b68-coin, #{$pip_filled_color});
+
 @mixin coin_stacks {
   display: flex;
   flex-wrap: wrap;
 
   label {
-    --pip-color: #{$pip_filled_color};
+    --pip-color: #{$coin_filled_color};
     height: $coin_height;
     width: $coin_width;
     border: none;
@@ -23,7 +28,8 @@ $coin_icon: url("assets/icons/money-stack.svg");
     vertical-align: middle;
     background-image: none;
     background-color: var(--pip-color);
-    mask: var(--b68-coin-icon, #{$coin_icon}) no-repeat center / contain;
+    mask: var(--b68-coin-icon-choice, var(--b68-coin-icon, #{$coin_icon})) no-repeat center /
+      contain;
     @include changeable($transition-period, $hover-brightness, $hover-opacity);
   }
 
@@ -36,7 +42,7 @@ $coin_icon: url("assets/icons/money-stack.svg");
       }
 
       & + label {
-        --pip-color: #{$pip_filled_color};
+        --pip-color: #{$coin_filled_color};
       }
     }
   }

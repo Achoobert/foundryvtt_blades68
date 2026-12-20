@@ -3,12 +3,7 @@
 /*
 *  Elements that can be changed will hint this by dimming and fading a little on hover
 */
-@mixin changeable(
-  $transition-period,
-  $hover-brightness,
-  $hover-opacity,
-  $hover-color: null
-) {
+@mixin changeable($transition-period, $hover-brightness, $hover-opacity, $hover-color: null) {
   transition: filter $transition-period;
   cursor: pointer;
 
@@ -27,13 +22,7 @@
 /*
  * Toothradio. Some (eg trauma) are not changeable, hence the option.
  */
-@mixin toothradio(
-  $width,
-  $height,
-  $unchecked_background,
-  $checked_background,
-  $changeable: true
-) {
+@mixin toothradio($width, $height, $unchecked_background, $checked_background, $changeable: true) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;
@@ -276,13 +265,7 @@
 /*
  * Create Clock
  */
-@mixin clock(
-  $segments,
-  $size,
-  $default_color: null,
-  $accent_color: null,
-  $skew_override: null
-) {
+@mixin clock($segments, $size, $default_color: null, $accent_color: null, $skew_override: null) {
   $angle: calc(360 / $segments);
   $skew: if($skew_override != null, $skew_override, 90 + $angle);
   $border_width: 3;
@@ -454,12 +437,7 @@
 /*
  * Toothradio single elements
  */
-@mixin toothradio_single(
-  $width,
-  $height,
-  $unchecked_background,
-  $checked_background
-) {
+@mixin toothradio_single($width, $height, $unchecked_background, $checked_background) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;
@@ -498,9 +476,12 @@
  * can be rotated without rotating the clickable label box.
  *
  * The pill pip reads its icon, angle and scale from --b68-pill-* custom
- * properties so a sheet class can swap it (see sharp-icons.scss).
+ * properties so a sheet class can swap it (see sharp-icons.scss and
+ * custom-icons.scss).
  */
-$pip_filled_color: var(--b68-pill-fill, #{$orange});
+// --b68-highlight is the GM's Highlight Color (Sheet Theme window); it wins
+// over the theme's own pip color.
+$pip_filled_color: var(--b68-highlight, var(--b68-pill-fill, #{$orange}));
 $pip_empty_color: $darkgray;
 $pill_icon: var(--b68-pill-icon, url("assets/icons/pill.svg"));
 $pill_rotate: var(--b68-pill-rotate, -50deg);
@@ -643,12 +624,7 @@ $key_icon: url("assets/icons/key.svg");
 /*
  * Custom Radio Round
  */
-@mixin custom_radio_round(
-  $diameter,
-  $circle_border_color,
-  $default_color,
-  $accent_color
-) {
+@mixin custom_radio_round($diameter, $circle_border_color, $default_color, $accent_color) {
   display: flex;
   /* Hide the browser's default checkbox */
   @content;
