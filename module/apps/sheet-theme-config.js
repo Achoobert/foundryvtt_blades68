@@ -6,12 +6,26 @@ export const SHEET_THEME_SETTINGS = [
   "SheetBackgroundColor",
   "SheetBackgroundOpacity",
   "HighlightColor",
+  "CoinColor",
   "TextColor",
+  "FieldColor",
+  "FieldTextColor",
+  "CheckboxColor",
   "ClockColor",
   "PipIconStyle",
   "PipIconCustom",
   "CoinIconStyle",
   "CoinIconCustom",
+];
+
+/** Color settings where empty means "use the theme's own color". */
+const NULLABLE_COLORS = [
+  "HighlightColor",
+  "CoinColor",
+  "TextColor",
+  "FieldColor",
+  "FieldTextColor",
+  "CheckboxColor",
 ];
 
 export const PIP_ICON_CHOICES = {
@@ -35,8 +49,8 @@ export const COIN_ICON_CHOICES = {
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * GM window for the sheet look: theme, background, highlight and text colors,
- * clock color, and the pip and coin icons. Save writes every setting at once;
+ * GM window for the sheet look: theme, background, highlight, coin and text
+ * colors, text box and checkbox colors, clock color, and the pip and coin icons. Save writes every setting at once;
  * open sheets redraw through each setting's onChange.
  */
 export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -49,7 +63,8 @@ export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) 
       icon: "fas fa-palette",
       resizable: true,
     },
-    position: { width: 560, height: "auto" },
+    // Fixed height; the content scrolls (see scss/import/sheet-theme.scss).
+    position: { width: 560, height: 720 },
     form: {
       handler: SheetThemeConfig._onSubmit,
       submitOnChange: false,
@@ -72,19 +87,28 @@ export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const setting = (key) => game.settings.settings.get(`${SYSTEM_ID}.${key}`);
+    // Settings register during init, which can run before translations load,
+    // so names, hints and choices may still be keys. Localize them here.
+    const t = (text) => (text ? game.i18n.localize(text) : "");
+    const choices = (key) =>
+      Object.fromEntries(Object.entries(setting(key).choices).map(([k, v]) => [k, t(v)]));
     const field = (key) => {
       const s = setting(key);
-      return { name: key, label: s.name, hint: s.hint, value: this.values[key] ?? "" };
+      return { name: key, label: t(s.name), hint: t(s.hint), value: this.values[key] ?? "" };
     };
     const opacity = setting("SheetBackgroundOpacity");
     return {
       ...context,
-      sheetTheme: { ...field("SheetTheme"), choices: setting("SheetTheme").choices },
+      sheetTheme: { ...field("SheetTheme"), choices: choices("SheetTheme") },
       backgroundColor: field("SheetBackgroundColor"),
       backgroundOpacity: { ...field("SheetBackgroundOpacity"), ...opacity.range },
       highlightColor: field("HighlightColor"),
+      coinColor: field("CoinColor"),
       textColor: field("TextColor"),
-      clockColor: { ...field("ClockColor"), choices: setting("ClockColor").choices },
+      fieldColor: field("FieldColor"),
+      fieldTextColor: field("FieldTextColor"),
+      checkboxColor: field("CheckboxColor"),
+      clockColor: { ...field("ClockColor"), choices: choices("ClockColor") },
       pipIcon: { ...field("PipIconStyle"), choices: PIP_ICON_CHOICES },
       pipCustom: { ...field("PipIconCustom"), hidden: this.values.PipIconStyle !== "custom" },
       coinIcon: { ...field("CoinIconStyle"), choices: COIN_ICON_CHOICES },
@@ -100,7 +124,6 @@ export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) 
       const group = this.element.querySelector(`[data-custom-for="${styleName}"]`);
       select?.addEventListener("change", () => {
         group?.classList.toggle("hidden", select.value !== "custom");
-        this.setPosition({ height: "auto" });
       });
     }
   }
@@ -111,8 +134,7 @@ export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) 
     }
     // ColorField settings keep their default on the field, not the setting.
     this.values.SheetBackgroundColor = "#3b3b3b";
-    this.values.HighlightColor = "";
-    this.values.TextColor = "";
+    for (const key of NULLABLE_COLORS) this.values[key] = "";
     this.render();
   }
 
@@ -123,8 +145,7 @@ export class SheetThemeConfig extends HandlebarsApplicationMixin(ApplicationV2) 
       SheetTheme: data.SheetTheme,
       SheetBackgroundColor: color(data.SheetBackgroundColor) ?? "#3b3b3b",
       SheetBackgroundOpacity: Number(data.SheetBackgroundOpacity),
-      HighlightColor: color(data.HighlightColor),
-      TextColor: color(data.TextColor),
+      ...Object.fromEntries(NULLABLE_COLORS.map((key) => [key, color(data[key])])),
       ClockColor: data.ClockColor,
       PipIconStyle: data.PipIconStyle,
       PipIconCustom: data.PipIconCustom ?? "",

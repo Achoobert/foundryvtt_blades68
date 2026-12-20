@@ -40,6 +40,14 @@
     </div>
 
     <div class="form-group">
+      <label>{{coinColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{coinColor.name}}" value="{{coinColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{coinColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
       <label>{{textColor.label}}</label>
       <div class="form-fields">
         <color-picker name="{{textColor.name}}" value="{{textColor.value}}"></color-picker>
@@ -55,6 +63,34 @@
         </select>
       </div>
       <p class="hint">{{clockColor.hint}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BITD.SheetTheme.Fields"}}</legend>
+
+    <div class="form-group">
+      <label>{{fieldColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{fieldColor.name}}" value="{{fieldColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{fieldColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{fieldTextColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{fieldTextColor.name}}" value="{{fieldTextColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{fieldTextColor.hint}}</p>
+    </div>
+
+    <div class="form-group">
+      <label>{{checkboxColor.label}}</label>
+      <div class="form-fields">
+        <color-picker name="{{checkboxColor.name}}" value="{{checkboxColor.value}}"></color-picker>
+      </div>
+      <p class="hint">{{checkboxColor.hint}}</p>
     </div>
   </fieldset>
 

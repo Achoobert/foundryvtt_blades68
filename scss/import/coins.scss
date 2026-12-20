@@ -10,13 +10,16 @@ $coin_icon: url("assets/icons/money-stack.svg");
  * page root by applySheetTheme in module/settings.js). On Auto that is unset,
  * and the icon follows the Blades68Mode setting via --b68-coin-icon (see
  * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+ * The fill is the GM's Coin Color (--b68-coin); empty follows the pip color.
  */
+$coin_filled_color: var(--b68-coin, #{$pip_filled_color});
+
 @mixin coin_stacks {
   display: flex;
   flex-wrap: wrap;
 
   label {
-    --pip-color: #{$pip_filled_color};
+    --pip-color: #{$coin_filled_color};
     height: $coin_height;
     width: $coin_width;
     border: none;
@@ -39,7 +42,7 @@ $coin_icon: url("assets/icons/money-stack.svg");
       }
 
       & + label {
-        --pip-color: #{$pip_filled_color};
+        --pip-color: #{$coin_filled_color};
       }
     }
   }

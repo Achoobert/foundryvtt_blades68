@@ -1,0 +1,31 @@
+/*
+ * GM's text box and checkbox colors (Sheet Theme window). Sheets draw these
+ * from Foundry's own --input-* and --checkbox-* properties, which core sets on
+ * each input (for example `.theme-dark .standard-form input:focus`). So we set
+ * them on the inputs too, with a :root class and .window-content to outrank
+ * core, and only while applySheetTheme (module/settings.js) has set the
+ * matching root class. Unset, the theme's own colors stay.
+ */
+$b68-fields: "input, select, textarea";
+
+:root.b68-has-field-bg body .blades68 .window-content {
+  :is(#{$b68-fields}) {
+    --input-background-color: var(--b68-field-bg);
+  }
+
+  input[type="checkbox"] {
+    --checkbox-background-color: var(--b68-field-bg);
+  }
+}
+
+:root.b68-has-field-text body .blades68 .window-content {
+  :is(#{$b68-fields}) {
+    --input-text-color: var(--b68-field-text);
+  }
+}
+
+:root.b68-has-checkbox body .blades68 .window-content {
+  input[type="checkbox"] {
+    --checkbox-checked-color: var(--b68-checkbox);
+  }
+}

@@ -233,14 +233,18 @@ function registerSheetThemeSettings() {
     onChange: onThemeChange,
   });
 
-  game.settings.register("blades68", "TextColor", {
-    name: game.i18n.localize("BITD.Settings.TextColor.Name"),
-    hint: game.i18n.localize("BITD.Settings.TextColor.Hint"),
-    config: false,
-    scope: "world",
-    type: new ColorField({ nullable: true, initial: null }),
-    onChange: onThemeChange,
-  });
+  // Coins, text boxes and checkboxes. Empty means "use the theme's own color";
+  // an empty Coin Color follows the Pip Color (HighlightColor).
+  for (const key of ["CoinColor", "TextColor", "FieldColor", "FieldTextColor", "CheckboxColor"]) {
+    game.settings.register("blades68", key, {
+      name: game.i18n.localize(`BITD.Settings.${key}.Name`),
+      hint: game.i18n.localize(`BITD.Settings.${key}.Hint`),
+      config: false,
+      scope: "world",
+      type: new ColorField({ nullable: true, initial: null }),
+      onChange: onThemeChange,
+    });
+  }
 
   game.settings.register("blades68", "ClockColor", {
     name: game.i18n.localize("BITD.Settings.ClockColor.Name"),
@@ -321,6 +325,13 @@ function cssUrl(path) {
   return `url("${href.replace(/"/g, "%22")}")`;
 }
 
+/** [setting, root custom property, root class] for text box and checkbox colors. */
+const FIELD_COLORS = [
+  ["FieldColor", "--b68-field-bg", "b68-has-field-bg"],
+  ["FieldTextColor", "--b68-field-text", "b68-has-field-text"],
+  ["CheckboxColor", "--b68-checkbox", "b68-has-checkbox"],
+];
+
 function setRootVar(name, value) {
   const root = document.documentElement.style;
   if (value) root.setProperty(name, value);
@@ -341,6 +352,17 @@ export function applySheetTheme() {
 
   setRootVar("--b68-highlight", get("HighlightColor") || null);
   setRootVar("--b68-text", get("TextColor") || null);
+  setRootVar("--b68-coin", get("CoinColor") || null);
+
+  // Text boxes and checkboxes take their color from Foundry's own --input-*
+  // and --checkbox-* properties, which have no fallback we can name. So the
+  // override in field-colors.scss only turns on while its root class is set.
+  const root = document.documentElement;
+  for (const [key, cssVar, cls] of FIELD_COLORS) {
+    const value = get(key) || null;
+    setRootVar(cssVar, value);
+    root.classList.toggle(cls, !!value);
+  }
 
   const pipCustom = get("PipIconStyle") === "custom" ? get("PipIconCustom") : "";
   setRootVar("--b68-custom-pip-icon", cssUrl(pipCustom));

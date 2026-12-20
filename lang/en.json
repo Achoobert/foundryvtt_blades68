@@ -767,8 +767,24 @@
     },
     "Custom": "Custom image",
     "HighlightColor": {
-      "Name": "Highlight Color",
-      "Hint": "Color of filled pips and coins. Leave empty to use the theme's own color. Has no effect on the Plain and Square pip styles, which are pictures."
+      "Name": "Pip Color",
+      "Hint": "Color of filled pips (pills). Leave empty to use the theme's own color. Has no effect on the Plain and Square pip styles, which are pictures."
+    },
+    "CoinColor": {
+      "Name": "Coin Color",
+      "Hint": "Color of filled coins and stash. Leave empty to use the Pip Color."
+    },
+    "FieldColor": {
+      "Name": "Text Box Color",
+      "Hint": "Background of text boxes and empty checkboxes on sheets. Leave empty to use the theme's own color."
+    },
+    "FieldTextColor": {
+      "Name": "Text Box Text Color",
+      "Hint": "Color of the text you type in text boxes on sheets. Leave empty to use the theme's own color."
+    },
+    "CheckboxColor": {
+      "Name": "Checked Box Color",
+      "Hint": "Fill of checked checkboxes on sheets. Leave empty to use the theme's own color."
     },
     "TextColor": {
       "Name": "Text Color",
@@ -776,7 +792,7 @@
     },
     "PipIconCustom": {
       "Name": "Custom Pip Icon",
-      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Highlight Color fills it."
+      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Pip Color fills it."
     },
     "CoinIconStyle": {
       "Name": "Coin Icon",
@@ -788,7 +804,7 @@
     },
     "CoinIconCustom": {
       "Name": "Custom Coin Icon",
-      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Highlight Color fills it."
+      "Hint": "An SVG (or PNG with transparency). Only its shape is used; the Coin Color fills it."
     },
     "PauseAnimation": {
       "Name": "Pause Screen Animation",
@@ -823,6 +839,7 @@
     "Hint": "Changes apply to every sheet in this world when you save.",
     "Colors": "Colors",
     "Icons": "Icons",
+    "Fields": "Text Boxes and Checkboxes",
     "Reset": "Reset to defaults",
     "Save": "Save"
   }

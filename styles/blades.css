@@ -766,6 +766,7 @@
    * page root by applySheetTheme in module/settings.js). On Auto that is unset,
    * and the icon follows the Blades68Mode setting via --b68-coin-icon (see
    * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+   * The fill is the GM's Coin Color (--b68-coin); empty follows the pip color.
    */
 }
 .blades68.crew.sheet .coins {
@@ -773,7 +774,7 @@
   flex-wrap: wrap;
 }
 .blades68.crew.sheet .coins label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
   height: 20px;
   width: 20px;
   border: none;
@@ -802,7 +803,7 @@
   --pip-color: #666;
 }
 .blades68.crew.sheet .coins input:checked + label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
 }
 .blades68.crew.sheet .coins.coins-hands {
   width: 46px;
@@ -952,7 +953,7 @@
   flex-wrap: wrap;
 }
 .blades68.crew.sheet .crew-coins label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
   height: 20px;
   width: 20px;
   border: none;
@@ -981,7 +982,7 @@
   --pip-color: #666;
 }
 .blades68.crew.sheet .crew-coins input:checked + label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
 }
 .blades68.crew.sheet .crew-coins {
   max-width: 92px;
@@ -2319,6 +2320,7 @@
    * page root by applySheetTheme in module/settings.js). On Auto that is unset,
    * and the icon follows the Blades68Mode setting via --b68-coin-icon (see
    * coin-icons.scss): meat in Dogs in the Bark, gold bar in Blades in the Dark.
+   * The fill is the GM's Coin Color (--b68-coin); empty follows the pip color.
    */
 }
 .blades68.actor.pc * .coins {
@@ -2326,7 +2328,7 @@
   flex-wrap: wrap;
 }
 .blades68.actor.pc * .coins label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
   height: 20px;
   width: 20px;
   border: none;
@@ -2355,7 +2357,7 @@
   --pip-color: #666;
 }
 .blades68.actor.pc * .coins input:checked + label {
-  --pip-color: var(--b68-highlight, var(--b68-pill-fill, #e2571e));
+  --pip-color: var(--b68-coin, var(--b68-highlight, var(--b68-pill-fill, #e2571e)));
 }
 .blades68.actor.pc * .coins.coins-hands {
   width: 46px;
@@ -3527,8 +3529,8 @@
 .blades68.blades68-theme input[type=number],
 .blades68.blades68-theme textarea,
 .blades68.blades68-theme select {
-  background-color: #ddd7be;
-  color: #220e10;
+  background-color: var(--b68-field-bg, #ddd7be);
+  color: var(--b68-field-text, #220e10);
   border-color: #795c4a;
 }
 .blades68.blades68-theme .section-header {
@@ -3999,6 +4001,35 @@
   --b68-pill-scale: 1;
 }
 
+/*
+ * GM's text box and checkbox colors (Sheet Theme window). Sheets draw these
+ * from Foundry's own --input-* and --checkbox-* properties, which core sets on
+ * each input (for example `.theme-dark .standard-form input:focus`). So we set
+ * them on the inputs too, with a :root class and .window-content to outrank
+ * core, and only while applySheetTheme (module/settings.js) has set the
+ * matching root class. Unset, the theme's own colors stay.
+ */
+:root.b68-has-field-bg body .blades68 .window-content :is(input, select, textarea) {
+  --input-background-color: var(--b68-field-bg);
+}
+:root.b68-has-field-bg body .blades68 .window-content input[type=checkbox] {
+  --checkbox-background-color: var(--b68-field-bg);
+}
+
+:root.b68-has-field-text body .blades68 .window-content :is(input, select, textarea) {
+  --input-text-color: var(--b68-field-text);
+}
+
+:root.b68-has-checkbox body .blades68 .window-content input[type=checkbox] {
+  --checkbox-checked-color: var(--b68-checkbox);
+}
+
+.blades68-sheet-theme {
+  max-height: 95vh;
+}
+.blades68-sheet-theme .window-content {
+  overflow-y: auto;
+}
 .blades68-sheet-theme .sheet-theme-body {
   display: flex;
   flex-direction: column;

@@ -20,10 +20,13 @@ export default function register(quench) {
         for (const key of SHEET_THEME_SETTINGS) saved[key] = game.settings.get(SYSTEM_ID, key);
       });
 
-      after(async () => {
-        for (const [key, value] of Object.entries(saved)) {
-          await game.settings.set(SYSTEM_ID, key, value);
-        }
+      after(async function () {
+        // Each write is a server round trip, so restore what changed in parallel.
+        await Promise.all(
+          Object.entries(saved)
+            .filter(([key, value]) => String(game.settings.get(SYSTEM_ID, key)) !== String(value))
+            .map(([key, value]) => game.settings.set(SYSTEM_ID, key, value)),
+        );
         await tracker.cleanup();
       });
 
@@ -47,8 +50,30 @@ export default function register(quench) {
             for (const key of SHEET_THEME_SETTINGS) {
               assert.isOk(app.element.querySelector(`[name="${key}"]`), `${key} field`);
             }
+            const text = [...app.element.querySelectorAll("label, .hint, option, legend")]
+              .map((node) => node.textContent.trim())
+              .filter((line) => line.startsWith("BITD."));
+            assert.isEmpty(text, "labels, hints and choices are localized");
           } finally {
             await app.close();
+          }
+        });
+
+        it("Reset empties the coin, text box and checkbox colors", async function () {
+          await game.settings.set(SYSTEM_ID, "CoinColor", "#ff0000");
+          await game.settings.set(SYSTEM_ID, "FieldColor", "#0000ff");
+          const app = new SheetThemeConfig();
+          await app.render(true);
+          try {
+            assert.equal(String(app.values.CoinColor), "#ff0000");
+            await SheetThemeConfig._onResetDefault.call(app);
+            for (const key of ["CoinColor", "FieldColor", "FieldTextColor", "CheckboxColor"]) {
+              assert.equal(app.values[key], "", key);
+            }
+          } finally {
+            await app.close();
+            await game.settings.set(SYSTEM_ID, "CoinColor", null);
+            await game.settings.set(SYSTEM_ID, "FieldColor", null);
           }
         });
 
@@ -81,6 +106,85 @@ export default function register(quench) {
           assert.equal(rootVar("--b68-text"), "");
         });
 
+        it("sets and clears the coin, text box and checkbox colors", async function () {
+          const fields = [
+            ["FieldColor", "--b68-field-bg", "b68-has-field-bg", "#101010"],
+            ["FieldTextColor", "--b68-field-text", "b68-has-field-text", "#202020"],
+            ["CheckboxColor", "--b68-checkbox", "b68-has-checkbox", "#303030"],
+          ];
+          const root = document.documentElement;
+          await game.settings.set(SYSTEM_ID, "CoinColor", "#ff0000");
+          assert.equal(rootVar("--b68-coin"), "#ff0000");
+          for (const [key, cssVar, cls, value] of fields) {
+            await game.settings.set(SYSTEM_ID, key, value);
+            assert.equal(rootVar(cssVar), value, cssVar);
+            assert.isTrue(root.classList.contains(cls), cls);
+          }
+          await game.settings.set(SYSTEM_ID, "CoinColor", null);
+          assert.equal(rootVar("--b68-coin"), "");
+          for (const [key, cssVar, cls] of fields) {
+            await game.settings.set(SYSTEM_ID, key, null);
+            assert.equal(rootVar(cssVar), "", cssVar);
+            assert.isFalse(root.classList.contains(cls), cls);
+          }
+        });
+
+        it("colors coins apart from pips, and text boxes and checkboxes", async function () {
+          await game.settings.set(SYSTEM_ID, "SheetTheme", "dark");
+          await game.settings.set(SYSTEM_ID, "PipIconStyle", "pill");
+          await game.settings.set(SYSTEM_ID, "HighlightColor", "#00ff00");
+          await game.settings.set(SYSTEM_ID, "CoinColor", "#ff0000");
+          await game.settings.set(SYSTEM_ID, "FieldColor", "#0000ff");
+          await game.settings.set(SYSTEM_ID, "FieldTextColor", "#ffff00");
+          await game.settings.set(SYSTEM_ID, "CheckboxColor", "#ff00ff");
+          const actor = tracker.track(
+            await Actor.create({
+              name: "Quench Theme Colors PC",
+              type: "character",
+              system: { coins: 1, stress: { value: 1 } },
+            }),
+          );
+          await actor.sheet.render(true);
+          try {
+            const el = actor.sheet.element;
+            const css = (sel, prop) => {
+              const node = el.querySelector(sel);
+              assert.isOk(node, sel);
+              return getComputedStyle(node).getPropertyValue(prop).trim();
+            };
+            assert.equal(css('.coins-hands label[for$="-hands-1"]', "--pip-color"), "#ff0000");
+            assert.equal(
+              css('.character-stress label[for$="-stress-1"]', "--pip-color"),
+              "#00ff00",
+            );
+            const harm = el.querySelector('input[name="system.harm.light.one"]');
+            assert.isOk(harm, "harm text box");
+            assert.equal(getComputedStyle(harm).backgroundColor, "rgb(0, 0, 255)");
+            assert.equal(getComputedStyle(harm).color, "rgb(255, 255, 0)");
+            const box = el.querySelector('input[type="checkbox"]');
+            assert.isOk(box, "a checkbox");
+            assert.equal(
+              getComputedStyle(box).getPropertyValue("--checkbox-checked-color").trim(),
+              "#ff00ff",
+            );
+            assert.equal(
+              getComputedStyle(box).getPropertyValue("--checkbox-background-color").trim(),
+              "#0000ff",
+            );
+          } finally {
+            await actor.sheet.close();
+          }
+          for (const key of [
+            "HighlightColor",
+            "CoinColor",
+            "FieldColor",
+            "FieldTextColor",
+            "CheckboxColor",
+          ]) {
+            await game.settings.set(SYSTEM_ID, key, null);
+          }
+        });
+
         it("uses a custom coin icon only when Coin Icon is Custom", async function () {
           await game.settings.set(SYSTEM_ID, "CoinIconCustom", "icons/svg/coins.svg");
           await game.settings.set(SYSTEM_ID, "CoinIconStyle", "bar");
@@ -105,7 +209,7 @@ export default function register(quench) {
           );
           await actor.sheet.render(true);
           try {
-            const el = actor.sheet.element[0] ?? actor.sheet.element;
+            const el = actor.sheet.element;
             assert.isTrue(el.classList.contains("custom-icons"));
             assert.isFalse(el.classList.contains("sharp-icons"));
           } finally {

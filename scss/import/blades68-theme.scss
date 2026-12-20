@@ -76,8 +76,8 @@ $b68-border: #795c4a;
   input[type="number"],
   textarea,
   select {
-    background-color: $b68-bg-alt;
-    color: $b68-ink;
+    background-color: var(--b68-field-bg, #{$b68-bg-alt});
+    color: var(--b68-field-text, #{$b68-ink});
     border-color: $b68-border;
   }
 
